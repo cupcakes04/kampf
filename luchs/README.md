@@ -1,38 +1,67 @@
-# luchs
+# luchs: spec sheet
 
-A small two-wheeled AMR (autonomous mobile robot), built DIY.
+AMR (autonomous mobile robot): two driven wheels, one caster, lidar, camera.
 
-**Rule:** print what can be 3D printed, buy the rest online.
+**Build rule:** 3D print what can be printed, buy the rest online.
 
-What to buy and print: [parts.md](parts.md)
+The numbers are the simulated robot's, from the FYP: repo `y4_ee`, commit `bbbef8d`, folder `modules/EEEE4077_mechatronics_proj/ws/src`, files `fyp_description/urdf/params.xacro` and `fyp_bringup/config/nav2_params.yaml`. Nothing has been measured on a real robot.
 
-## Starting point
+**Source column:** *kit* = Maker's Pet Mini files, *listing* = reseller listing, not confirmed, *choice* = our own pick or estimate, *calculated* = worked out from the other numbers.
 
-The simulated robot in my FYP (`y4_ee` repo, `modules/EEEE4077_mechatronics_proj`) copies the size of the Maker's Pet Mini, a 120 mm robot kit with free print files. Building that body keeps the real robot close to the simulated one.
+## Body
 
-| | Simulated robot |
-|---|---|
-| Body | round, 124 mm across |
-| Drive | 2 driven wheels + 1 caster at the back |
-| Wheels | 43 mm diameter, 105 mm apart |
-| Top speed | 0.41 m/s (180 rpm) |
-| Lidar | LDROBOT LD14P, scanning 85 mm above the floor |
-| Camera | 250 mm above the floor, on a mast |
-| Mass | 0.86 kg |
+| | Value | Source |
+|---|---|---|
+| Shape | round, one cylinder | kit, simplified |
+| Diameter | 124 mm | kit |
+| Body height | 70.8 mm | kit |
+| Floor clearance | 14.9 mm | kit |
+| Radius used for navigation | 75 mm (the wheels reach past the body) | calculated |
+| Total mass | 0.86 kg | calculated |
+| Body mass | 0.45 kg | kit |
+| Body centre of mass | 15 mm behind the axle | choice |
 
-## How the kit works
+## Drive
 
-The ESP32 on the robot runs the motors and reads the lidar. It sends the data over 2.4 GHz Wi-Fi to a PC, which runs ROS 2 and does the mapping and navigation. There is no Raspberry Pi and no camera on the kit.
+| | Value | Source |
+|---|---|---|
+| Type | differential: 2 driven wheels, 1 caster at the back | kit |
+| Wheel diameter | 43 mm | kit |
+| Wheel width | 5.5 mm | kit |
+| Distance between wheels, centre to centre | 105.043 mm | kit |
+| Wheel mass | 0.05 kg each | kit |
+| Caster diameter | 17 mm | kit |
+| Caster centre | 11 mm in from the back edge | kit |
+| Caster mass | 0.05 kg | kit |
+| Top wheel speed | 180 rpm | kit |
+| Top speed | 0.41 m/s | calculated |
+| Acceleration | 2.0 m/s² | kit |
+| Braking | 2.0 m/s² | choice |
+| Turn rate limit in navigation | 1.9 rad/s | navigation settings |
+| Wheel odometry rate | 20 Hz | kit |
 
-## To decide
+## Lidar
 
-1. **Buy the kit without printed parts, or buy each part separately?** See [parts.md](parts.md).
-2. **Camera and computer.** The FYP hardware page wants a Pi-class board and a USB camera. The kit has neither, so they need space, power and a mast that needs designing. Option: get it driving with lidar only, then add the camera.
-3. **Battery.** The kit is designed for 6 AA alkaline cells. Two 18650 lithium cells also fit, but the seller says that is at your own risk, and they need protected cells and a proper charger.
-4. **Budget.** Not set. The FYP notes mention about RM 700 as the usual project cap.
+| | Value | Source |
+|---|---|---|
+| Model | LDROBOT LD14P | kit |
+| Scan height above the floor | 85.3 mm | kit |
+| Position | centred on the turning axis | simulation |
+| Range | 0.10 to 8.0 m | listing |
+| Scan rate | 6 Hz | listing |
+| Points per scan | 667 (one every 0.54°) | listing |
+| Noise | 10 mm | choice |
+| Mass | 0.20 kg with its motor | kit |
 
-## To check
+The kit mounts the lidar upside down. The simulation has it upright.
 
-- **Motor voltage.** The motors are 12 V, 200 rpm with no load. 6 AA cells give about 9 V. If the driver board doesn't raise that to 12 V, top speed is nearer 0.34 m/s than 0.41 (my estimate). Ask the seller or measure it.
-- **Weight.** The seller lists the kit at about 0.34 to 0.37 kg, and batteries aren't included. The simulated robot is 0.86 kg. The lidar is listed at about 100 g, but is 200 g in the simulation. Weigh the real one, then correct the simulation.
-- **Tipping when braking.** By calculation, the simulated robot starts to lift its caster above about 1.7 m/s² of braking, and the FYP allows 2.0. Put the battery low and towards the back. Not tested yet.
+## Camera
+
+| | Value | Source |
+|---|---|---|
+| Height above the floor | 250 mm, on a mast | choice |
+| Mast | 164 mm long, 10 mm diameter, 0.03 kg | choice |
+| Direction | forward, level | choice |
+| Field of view | 90° horizontal | choice |
+| Image | 640 × 480 at 10 Hz | choice |
+| Mass | 0.03 kg | choice |
