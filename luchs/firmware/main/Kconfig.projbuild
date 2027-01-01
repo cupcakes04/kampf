@@ -1,0 +1,7 @@
+config LUCHS_SIMULATED_BOARD
+    bool "Simulated motors, for a bare ESP32"
+    default n
+
+config LUCHS_CRASH_TEST
+    bool "Freeze on purpose after 3 s of driving, to test the watchdog"
+    default n

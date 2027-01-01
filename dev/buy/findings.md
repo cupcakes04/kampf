@@ -16,7 +16,6 @@ Results of searching Shopee, Lazada and Cytron for the "To buy" tables in the [l
 | | RM |
 |---|---|
 | Parts below, with the 8 GB Raspberry Pi 5 | about 1,483 |
-| The same, with the 4 GB Raspberry Pi 5 | about 1,195 |
 
 Not included: shipping, SST, memory card, converter, hub, small wiring parts, the "Buy last" table, filament, and the missing parts listed in A8.
 
@@ -24,33 +23,32 @@ These totals count one front camera. They are over the RM 1,000 guide. The compu
 
 **Settle first**
 
-1. Computer: it will be a Raspberry Pi 5 (owner, reported by the WSL session). 8 GB or 4 GB is still open (A6, A7).
-2. Battery: get the seller's answers, because its size affects the 3D model.
-3. Lidar: the X3 is 0.5 mm taller than the 40 mm limit. Accept it, or pay more for one that fits. See [Lidar](#lidar).
+1. Battery: no listing found meets the safety requirements. See [Battery](#battery).
+2. Charger: none found names a certificate. See [Charger](#charger).
+3. Lidar: the X3's beam height. See [Lidar](#lidar).
 4. 5 V converter: settled in the design as the AOKIN 15 A, with the robot shutting down at 10.5 V. Still ask the seller about continuous current.
 
 ## Buy first
 
 | Part | Candidate | Price | Page |
 |---|---|---|---|
-| Computer | [Raspberry Pi 5, 8 GB, Cytron](https://my.cytron.io/p-raspberry-pi-5-with-8gb-ram) | 776.00 | Opened, 48 in stock |
+| Computer, **chosen** | [Raspberry Pi 5, 8 GB, Cytron](https://my.cytron.io/p-raspberry-pi-5-with-8gb-ram) | 776.00 | Opened, 48 in stock |
 | Cooler | [Raspberry Pi 5 active cooler, Cytron](https://my.cytron.io/p-raspberry-pi-5-heatsink-and-active-cooler) | 22.50 | Opened |
 | 2 wheel motors | [JGB37-520 with encoder, option "12V 110 RPM Single Motor"](https://shopee.com.my/product/1079294791/29784895202) | 90.42 (45.21 each) | Opened, 5.0★, 107 sold |
-| Lidar | [YDLIDAR X3](https://shopee.com.my/product/957629053/25964631043) | 289.93, free shipping | Opened, 4.9★, 501 sold. **40.5 mm tall, limit 40** |
-| Battery | [Vinustore, Penang, option "3S2P 5200mAh"](https://www.lazada.com.my/products/i15024185128.html) | 92.90 | Opened, no reviews, seller 98% |
+| Lidar | [YDLIDAR X3](https://shopee.com.my/product/957629053/25964631043) | 289.93, free shipping | Opened, 4.9★, 501 sold. 40.5 mm tall, limit now 41. Beam height to check |
+| Battery | [Vinustore, Penang, option "3S2P 5200mAh"](https://www.lazada.com.my/products/i15024185128.html) | 92.90 | Opened, no reviews, seller 98%. **Don't buy as listed** |
 | 1 front camera | [720p USB camera, OV9732, 100°](https://shopee.com.my/product/504384336/24891433972) | 66.81 | Opened, 5.0★, 28 sold |
 
 ### Computer
 
 | Board | Price | Notes |
 |---|---|---|
-| **Raspberry Pi 5, 8 GB** | 776.00 | 12-month warranty, four USB-A ports |
+| **Raspberry Pi 5, 8 GB** | 776.00 | **Chosen by the owner** (reported by the WSL session). 12-month warranty, four USB-A ports |
 | [Raspberry Pi 5, 4 GB](https://my.cytron.io/p-raspberry-pi-5) | 488.20 | The audit's suggested default (A7) |
 | [Raspberry Pi 4, 8 GB](https://my.cytron.io/p-raspberry-pi-4-model-b-8gb) | 732.00 | Only RM 44 less than the Pi 5, and slower |
 | [Orange Pi 3B, 4 GB](https://shopee.com.my/product/1546156592/56421091437) | 727.64 | 0 sold. The listing goes up to 1,108.61 |
 | [Orange Pi 5 Pro, 8 GB](https://shopee.com.my/product/1546156592/40036338454) | 1,774.59 | 0 sold. Much dearer than the Newegg price in A7 |
 
-- **8 GB or 4 GB:** the owner prefers 8 GB, but is open to 4 GB if it's enough. No measured memory use was found for Nav2, mapping, the detector and the arm running together. 8 GB is a judgement, not a proven need.
 - **Orange Pi 3B (RK3566):** the spec says no detector speed was found. Two sources now give about 16 to 22 images per second for YOLOv8 nano on its NPU ([DEV post](https://dev.to/zediot/deploying-yolov8-on-rk3566-using-rknn-toolkit-notes-pitfalls-and-benchmarks-12fj), [Qengineering](https://github.com/Qengineering/rknn_model_zoo)), read through search summaries. That is a different model from YOLO26 nano. Its CPU is weaker. [Armbian](https://www.armbian.com/orangepi3b/) lists Ubuntu 24.04 images for it.
 - **Radxa and used boards:** nothing found that beats Cytron's Raspberry Pi 5. See the next table.
 - **Memory card:** the owner mentioned on a call that they have a 32 GB card and will use it. The spec asks for 64 GB.
@@ -106,21 +104,35 @@ All sizes in mm. "Beam" is the height of the laser above the lowest point of the
 - **ROS 2:** LDROBOT has one driver for the [LD14 and LD14P](https://github.com/ldrobotSensorTeam/ldlidar_sl_ros2) and another for the [LD06, LD19 and STL-27L](https://github.com/ldrobotSensorTeam/ldlidar_stl_ros2). Both say "foxy version and above", without naming Jazzy. YDLIDAR's [SDK table](https://github.com/YDLIDAR/YDLidar-SDK/blob/master/doc/Dataset.md) names the X3, and its [ROS 2 driver](https://github.com/YDLIDAR/ydlidar_ros2_driver) has instructions for Jazzy.
 - Datasheets: [LD06](https://enacrobotique.github.io/doc/datasheets/LDROBOT_LD06_Datasheet.pdf), [LD19](https://www.elecrow.com/download/product/SLD06360F/LD19_Datasheet_V1.0.pdf), [STL-19P](https://files.waveshare.com/wiki/D500-LiDAR-Kit/LDROBOT_STL-19P_Datasheet_EN_v1.0(1).pdf).
 
-**Ask the X3 seller:** is it the X3 or the X3 Pro, and how high is the beam above the base?
+**Beam height of the X3:** it must be 25 mm or more above the lowest point, or the converter blocks it. No text or drawing found gives it. Yahboom, which sells the X3, publishes a 3D model that it can be measured from: `X3_Lidar.stp` (2.6 MB), in its [public Google Drive folder](https://drive.google.com/drive/folders/1xHk2roRsXIAzQSYQ34NDX3rL6mj2g8LP), linked from [its GitHub page](https://github.com/YahboomTechnology/EAI-X3-X3ProLidar). Downloaded on 2027-01-01 with the owner's permission, to [files/X3_Lidar.stp](files/X3_Lidar.stp). Its coordinates look like metres, not millimetres. The beam height hasn't been measured from it yet.
+
+**Question for the owner to send the X3 seller:**
+
+> Hi, is this the YDLIDAR X3 or the X3 Pro? How many mm is the laser above the lowest point of the lidar (the bottom of the motor)? Could you send the dimension drawing?
+
+**Skip the LD14P from the new shop** (WSL session's decision).
 
 ### Battery
 
 The listing states: six DMEGC INR18650-26E cells, 56.94 Wh, 12.6 V full, protection board rated 10 A, 16 AWG bare wires. It also says the 10 A board rating "is not a tested continuous-current rating for the complete pack".
 
+**Don't buy as listed.** The page says "no connector fitted", shows no test report, and doesn't list the cutoffs. Buy only if the seller confirms every point below.
+
 **Ask the seller, all of these:**
 
+- fits the plug before sending, with the enclosed (female) contacts on the battery's side
 - outside size (limit 73 × 60 × 40 mm)
 - common port: charges and discharges through the same two wires
 - cell balancing, and cutoff for overcharge, over-discharge and short circuit (A2)
 - 10 A continuous for the whole pack
 - IEC 62133 or UN 38.3 test report
 
-**Alternative:** [TSP, Selangor, 12V 7000mAh](https://shopee.com.my/product/1263580297/28650946102), 126.00, 4.9★, 34 sold, makes custom packs. The photo shows a long flat pack that probably doesn't fit, so ask for a 2 × 3 block.
+**Nothing better was found** on Shopee, Lazada or Cytron:
+
+- [TSP 12 V pack, Klang](https://shopee.com.my/product/1263580297/26710007389): 5.0★, 555 sold, fits XH, PH or SM plugs for free. Its own page says "SIRIM Certified: No" and "Certification/License: No". Its six-cell size is 4400 mAh, below the 5000 needed. SM and similar plugs are too small for 10 A (judgement).
+- Cytron's LiPo packs, such as 11.1 V 5200 mAh at 155.00: the listing title names no protection board, and LiPo packs like these usually have none (not opened).
+
+**Earlier alternative:** [TSP, Selangor, 12V 7000mAh](https://shopee.com.my/product/1263580297/28650946102), 126.00, 4.9★, 34 sold, makes custom packs. The photo shows a long flat pack that probably doesn't fit, so ask for a 2 × 3 block.
 
 **Avoid:** the "12800mAh" 3S2P packs at about RM 50. Six 18650 cells can't hold that much.
 
@@ -142,13 +154,14 @@ The listing states 1280 × 720 at 30 fps, "100 degree distortion free", Linux, a
 |---|---|---|---|---|
 | ESP32 | [MakerHub, KL](https://shopee.com.my/product/1165814930/22789260417), option "ESP-32 (CH340)" or "(CP2102)" | from 8.46 | Opened, 5.0★, 10k+ sold | Price of the chosen option. These two are the 30-pin boards |
 | Motor driver | [Cytron MDD3A](https://my.cytron.io/search?search=MDD3A) | 39.06 | Results only | |
-| Charger | [Johor seller, "Safety Mark Approved", 12.6 V](https://www.lazada.com.my/products/i14920308699.html) | 13.90 | Results only | Title says both 1 A and 2 A. Which certificate, and CC/CV |
+| Charger | [Johor seller, "Safety Mark Approved", 12.6 V](https://www.lazada.com.my/products/i14920308699.html) | 15.90 for 2 A | Opened | **Don't buy.** The 2 A option is out of stock. See [Charger](#charger) |
 | Power switch | [LAFVIN round rocker, 20 mm hole](https://shopee.com.my/product/365942974/26957985280) | 2.48 | Opened, 4.9★, 6k+ sold | Rated 20 A at 12 V DC. Follows A4, so **the opening must change from 19 × 13 mm to 20 mm round** |
 | Charging connector | [SP13 2-pin, option "Nut Type"](https://www.lazada.com.my/products/i4670549410.html) | 23.00 | Opened, no reviews, seller 81% | Photo of the panel half: it must have the female contacts (A20). Also cap, current rating and depth |
-| Stop button | [FILN 16 mm, 1NO 1NC, twist to release](https://www.lazada.com.my/products/i15045564236.html) | 27.39 | Opened, no reviews | DC rating: not stated. Sizes are [below](#relay-and-buttons) |
+| Stop button | [FILN 16 mm, 1NO 1NC, twist to release](https://www.lazada.com.my/products/i15045564236.html) | 27.39 | Opened, no reviews | **Don't buy as listed:** no DC rating |
+| Stop button, **replacement** | [TechMakers, Penang, option "LA16-11ZS-16mm"](https://www.lazada.com.my/products/pdp-i3048758180-s15153431058.html) | 9.50 + 4.90 shipping | Opened, 4.6★, 46 sold, seller 98% | Sizes and rating are [below](#relay-and-buttons) |
 | Start button | [12 mm flat head, KL](https://www.lazada.com.my/products/i14980124888.html) | 5.80 | Opened, seller 92% | Choose "Flat head 12-24V". DC rating. Sizes are [below](#relay-and-buttons) |
 | Relay | [Bosch 12V 30A, 0986AH0140](https://shopee.com.my/product/91836532/20513014003) | 7.35 | Opened, 4.9★, 859 sold | Normally open, no built-in diode. Sizes are [below](#relay-and-buttons) |
-| Fuse holders | [DaierTek, 5 pieces, 18 AWG, with 10 A and 15 A fuses](https://www.lazada.com.my/products/i3898587554.html) | 10.98 | Results only, 144 sold | In-line, without the screw tab in the spec. **Don't fit the 15 A fuses** |
+| Fuse holders | [DaierTek, 5 pieces, 18 AWG, with 10 A and 15 A fuses](https://www.lazada.com.my/products/i3898587554.html) | 10.98 | Results only, 144 sold | In-line, without the screw tab in the spec. **Never fit the 15 A fuses: throw them away.** The pack has enough holders for the 10 A, 3 A and 7.5 A fuses |
 | Wire | [18 AWG silicone, 1 m red + 1 m black](https://shopee.com.my/product/53025383/24726587370) | from 1.72 | Results only | Price of the 18 AWG option |
 | Plug pair | [XT60, Cytron](https://my.cytron.io/search?search=XT60) | 4.00 | Results only | |
 
@@ -191,7 +204,28 @@ The Bosch 0986AH0453 has a tab too. The "tall body" HWBK/Kaito relay has narrowe
 | Contacts | 1NO + 1NC, 3 pins, latching, twist to release | Text says 1NO 1NC, momentary. The drawing shows 4 terminals, which doesn't match 1NO 1NC plus the light |
 | Rating | **Not stated** | "Max current 4A", no voltage given |
 
-**Ask the sellers:** the DC rating at 12 V for both, and the terminal layout of the start button.
+**Replacement stop button, LA16-11ZS:** 16 mm hole, latching, twist to release, 1NO + 1NC. [VIOX](https://viox.com/product/la16-16mm-miniature-push-button-switches-buzzers/), a maker of this type, rates it 1 A at 24 V DC, with a head of about 23.6 mm and 22 mm of depth behind the panel. So it meets the spec. Two cautions:
+
+- These figures are VIOX's, and the Lazada listing doesn't name its maker. Its title says "10A, 660V", which belongs to the larger 22 mm models.
+- Check with a meter that the normally closed contact opens when pressed, before fitting it.
+
+**Ask the sellers:** the maker and DC rating of the LA16 button, the DC rating of the start button at 12 V, and the start button's terminal layout.
+
+### Charger
+
+**No 12.6 V 2 A charger found names and shows a certificate**, on Shopee, Lazada or Cytron. Don't buy any of these yet:
+
+| Charger | Price | Why not |
+|---|---|---|
+| [Johor, "Safety Mark Approved"](https://www.lazada.com.my/products/i14920308699.html) | 15.90 | 2 A is out of stock. The photo shows the "Safety Mark" logo, which is Singapore's scheme, not SIRIM. No certificate number |
+| [Beeee.store, KL](https://shopee.com.my/product/133059804/41204799906) | 14.50 | 4.9★, 61 sold, UK plug. No certificate, and doesn't say CC/CV |
+| [Vinustore, Penang](https://www.lazada.com.my/products/pdp-i15026362876-s128788238362.html) | 33.51 | Two flat pins, not a UK plug. No certificate |
+
+**Next best options:**
+
+1. Ask Beeee.store for the certificate and a clear photo of the label.
+2. [TalentCell's 12.6 V 2 A charger](https://talentcell.com/charger/ac-dc/12-6v-lithium-battery-charger/12-6v-2a-charger.html) says it is UL, FCC, CE and RoHS approved. It wasn't found for sale on Lazada, and its plug type isn't stated.
+3. Ask at an electronics or battery shop for a 12.6 V lithium-ion charger with a SIRIM label.
 
 ## Small parts
 
@@ -199,13 +233,16 @@ From Lazada search results only, so check each page. Search the name to find it.
 
 | Part | Candidate | Price | Notes |
 |---|---|---|---|
-| Computer power lead | "Essager PD100W C-C Elbow" cable, Selangor, 51 sold | 10.52 | Listed as 5 A, right-angle plug. Cut it and use the red and black wires |
+| Computer power lead | "Essager PD100W C-C Elbow" cable, Selangor, 51 sold | 10.52 | The title states 5 A and 100 W, with a right-angle plug. Cut it and use the red and black wires |
 | | [USB-C to bare wire, 0.26 m](https://www.lazada.com.my/products/pdp-i14952442787-s128442180841.html) (opened) | 3.17 | **Don't use:** no current rating stated |
 | USB cables, 20 to 25 cm | "25cm Short USB Type C Cable 3A Data Micro USB", 117 sold | 7.08 | Comes as USB-C or micro USB. Choose once the ESP32, camera and lidar plugs are known. The X3 comes with a cable, and so may the camera |
 | 1N4007 diodes | "5pcs 1N4007 Diode", Penang, 833 sold | 1.00 | |
 | Resistors | "10 pcs of Resistor 1% 0.25W", Penang, 182 sold | 1.00 per value | Title lists 4.7K and 47K. Buy 10K from "10pcs 1/4w Resistor", Penang, 2.50 |
 | 3-pin JST-SM plugs | "3 Pin JST SM Male Female Plug", 184 sold | 6.18 | |
 | 5-way lever connectors | "WAGO 221 Lever Nuts", option 221-415, Selangor, 708 sold | from 2.15 | Check the price of the 221-415 option |
+| Motor fuses (PTC), 0.75 A hold, 1.5 A trip | "PTC RXEF/XF005...XF075 60V 72V", Shopee, Perak, 5.0★, 99 sold | from 1.50 | Choose 075. **Wait for the real motor's stall current** |
+| Second blade fuse holder, 7.5 A fuse | Use one from the DaierTek pack above | | A 7.5 A fuse is not in that pack: buy one separately |
+| Fork terminals for the converter | "1PC SV1.25-3 / SV1.25-4 Fork Terminal (RED)", Perak, 1.1K sold | 0.19 each | Red, for 22 to 16 AWG. Measure the converter's screw first: -3 fits M3, -4 fits M4 |
 | Spade terminals, 6.3 mm | "AOKIN 100pcs 50pairs 6.3mm 16 14AWG", 250 sold | 10.50 | Blue, for 16 to 14 AWG. 18 AWG wire needs the **red** size |
 
 **Power lead warning:** fed from a plain 5 V supply, a Raspberry Pi 5 limits its USB ports to 600 mA in total. Setting `usb_max_current_enable=1`, or `PSU_MAX_CURRENT=5000`, raises that to 1.6 A ([Raspberry Pi white paper](https://pip-assets.raspberrypi.com/categories/685-app-notes-guides-whitepapers/documents/RP-009856-WP-1-USB%20Power%20delivery%20on%20Raspberry%20Pi%205.pdf), read through a search summary). The X3 alone can draw 500 mA and asks for a supply good for 1 A, so the setting is needed.
@@ -245,7 +282,7 @@ Other converters seen:
 
 ## Not searched
 
-- Everything in "Buy last". The motor above has a 2.4 A stall, which matters for the resettable fuses (A10).
+- Most of "Buy last". The motor above has a 2.4 A stall, which matters for the resettable fuses (A10).
 - Some small parts: 3 A fuse, 22 AWG wire, jumper wires, foam, heat-shrink, cable ties, threadlocker, M2.5 screws.
 - The missing parts listed in A8.
 

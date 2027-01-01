@@ -107,11 +107,11 @@ From the audit and three safety checks, the last one on the redesign ([report](.
 - **Motor cutoff, in the ESP32 firmware:** stop both motors if no command comes for 0.5 s, or if a driven wheel's encoder stops counting for 1 s. A jammed motor can get hot enough to soften its bracket, and the fuse won't blow. Turn on the ESP32's hardware watchdog too. Test the cutoff by closing the program that sends commands, with the USB cable left in.
 - **Motor cutoff, in hardware:** a resettable fuse (PTC) in one lead of each motor. It is only a slow backup: it takes roughly half a minute to trip. It gets very hot when it trips, so it hangs in the open space at the front right, at least 10 mm from plastic, other wires and the battery.
 - **Motors off at start-up:** a 4.7 kΩ resistor from each motor driver input to ground. Don't use ESP32 pins 0, 2, 5, 12, 14 or 15 for the motors.
-- **After an emergency stop, in the ESP32 firmware:** when the motors have no supply, set both outputs to zero and reset the speed control. Accept new commands only once the supply is back and a fresh command arrives. Otherwise the robot could jump when START is pressed.
+- **After an emergency stop, in the ESP32 firmware:** when the motors have no supply, set both outputs to zero and reset the speed control. Accept new commands only once the supply is back and the computer has asked for zero speed, or gone quiet for 0.5 s. Otherwise the robot could jump when START is pressed.
 - **Test the stop button at the start of every session,** with the wheels turning slowly. A stuck relay, or a short between the button's wires, would give no other sign.
 - **5 V converter:** it gets warm, so cover nothing but its terminals, with the printed cover. A 7.5 A fuse in its 5 V plus wire protects the computer's lead.
 - **Pushing or carrying:** press the stop button first. Turning the motors by hand makes them generate power, which could switch the relay on.
-- **Firmware first:** don't press START until the firmware has the motor cutoffs, the watchdog and the restart rule above.
+- **Firmware first:** the [firmware](firmware/README.md) has the motor cutoffs, the watchdog and the restart rule above, but it has only been tested in simulation. Do the tests in its README, wheels off the floor, before luchs drives.
 - **Battery plug:** tie it where it can be reached and pulled with the robot closed. Plug it in last, and unplug it before opening any deck.
 - **Charging:** use only the certified 12.6 V charger, with its plug replaced by the one that fits the robot's keyed connector. Charge on a hard floor that can't burn, stay nearby, and never charge while asleep or out.
 - **Stairs:** the robot can't sense them, so block them off.
