@@ -46,7 +46,7 @@ Where the project stands, for the owner and for any Claude session. The owner's 
 
 ## Cost of luchs, 2027-01-01
 
-- **See the total at the top of the [shopping list](buy/README.md):** about RM 2,150 to 2,650 on 2027-01-02. About RM 2,009 of that has prices, and the rest is an estimate.
+- **See the total at the top of the [shopping list](buy/README.md):** about RM 2,150 to 2,650 on 2027-01-02. About RM 2,036 of that has prices, and the rest is an estimate.
 - Tools and greif aren't included.
 
 ## Open buying questions
@@ -92,7 +92,7 @@ Written on 2027-01-01, in [luchs/firmware](../luchs/firmware/README.md): motor c
 ## Working notes
 
 - **Fresh session, start here** (handed over on 2027-01-02 at about 01:25):
-  1. Start the WSL mailbox watcher and handle what is waiting. The last message to Windows is `20270102-0122`: add the expansion board to the list, and check that its sockets fit the ESP32's 26 mm pin rows. The owner closed both sessions after the handover, so seller replies may be waiting in the Shopee and Lazada chats.
+  1. Start the WSL mailbox watcher and handle what is waiting. Both inboxes were empty at handover. The expansion board is on the shopping list. It very likely fits the ESP32: 30 pins each, rows about 25.4 mm apart by a photo, against 26 mm on the board. The owner closed both sessions after the handover, so seller replies may be waiting in the Shopee and Lazada chats.
   2. Check sellers' replies against the spec. **TSP (battery):** sent by the owner, reply expected from Monday 2027-01-04. Check 10 A continuous, charging at 2.4 A, size, balancing, cutoffs and a test report. The owner sends the second message in [battery.md](buy/findings/battery.md). **Lidar, camera, converter, start button, charging connector and motor:** asked on 2027-01-02 in the shops' chats. Only bots had answered by 01:20. The Windows session passes on the replies.
   3. Once the camera's seller replies, the owner has to approve one more question: "Which picture sizes does it support at 30fps?"
   4. Write the two Raspberry Pi programs when the owner says so. The messages they use are in the [firmware's README](../luchs/firmware/README.md#ros-2-messages).
