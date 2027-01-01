@@ -16,4 +16,4 @@ A fleet of hobby robots: [luchs](luchs/README.md), a wheeled base (AMR), and [gr
 |---|---|
 | `luchs/`, `greif/` | The spec of each robot, and a copy of its design files |
 | `dev/audits/` | The design audit and the safety check |
-| `dev/buy/` | Shopping findings, and the mailbox between the two Claude sessions |
+| `dev/buy/` | The owner's [shopping list](dev/buy/README.md), the findings behind it, and the mailbox between the two Claude sessions |

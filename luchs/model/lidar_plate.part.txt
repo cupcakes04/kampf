@@ -5,32 +5,50 @@ part "Lidar plate" {
   made by print(walls: 4, infill: 40)
   or made by print(process: "SLS"), material "PA12"
 
-  // why: swappable, since the lidar isn't chosen yet. Room above is 100 x 70 x 40 mm, which leaves 2 mm to the arm's bolts.
+  // why: the YDLIDAR X3's motor hangs 14 mm below its feet. So the lidar stands on four posts, and the motor has a hole in the plate.
+  // rough: the feet are measured in the maker's 3D model. Measure the real lidar before printing, since the shop's tables call it an X3 Pro.
   param thick = 3 mm in 2..4 mm "Thickness"
+  param post_h = 13.4 mm in 12..14 mm "Height of the posts"
+  param front_x = 31 mm in 29..32 mm "Front feet, sideways"
+  param front_y = -22 mm in -24..-20 mm "Front feet, from the centre"
+  param back_x = 25 mm in 23..27 mm "Back feet, sideways"
+  param back_y = 35 mm in 33..37 mm "Back feet, from the centre"
+  param motor_y = 46 mm in 44..48 mm "Motor hole, from the centre"
+  param motor_d = 27 mm in 25..29 mm "Motor hole"
   param screw_x = 41 mm in 40.5..42 mm "Deck screws, sideways"
   param screw_y1 = -18 mm in -24..-10 mm "Front deck screws"
   param screw_y2 = 52 mm in 44..58 mm "Back deck screws"
 
+  let feet = [[front_x, front_y], [-front_x, front_y], [back_x, back_y], [-back_x, back_y]]
+
   sketch plan on xy {
     main = rect(70 mm, 102 mm, center: [0, 17 mm], corner: 12 mm)
     bosses = repeat(slot(from: [-screw_x, 0], to: [screw_x, 0], width: 10 mm), at: [[0, screw_y1], [0, screw_y2]])
-    outline = round(main + bosses, 3 mm)
+    lobes = repeat(circle(d: 14 mm), at: feet)
+    // Lets the motor through, and saves plastic in the middle.
+    motor = circle(d: motor_d, center: [0, motor_y])
+    middle = circle(d: 34 mm)
+    outline = round(main + bosses + lobes, 3 mm) - motor - middle
   }
   plate = extrude(plan, thick)
   sketch boss_plan on xy { bosses = repeat(circle(d: 9 mm), at: [[screw_x, screw_y1], [-screw_x, screw_y1], [screw_x, screw_y2], [-screw_x, screw_y2]]) }
   bosses = extrude(boss_plan, 7.5 mm)
   deck_inserts = hole(plate.bottom, at: [[screw_x, screw_y1, 0], [-screw_x, screw_y1, 0], [screw_x, screw_y2, 0], [-screw_x, screw_y2, 0]], d: 4 mm, depth: 6.5 mm)
 
-  // rough: the lidar's own holes are unknown, so its screws slide in these slots.
-  sketch slot_plan on xy {
-    long_slot = slot(from: [0, -24 mm], to: [0, 58 mm], width: 3 mm)
-    slots = repeat(long_slot, at: [[-26 mm, 0], [-18 mm, 0], [18 mm, 0], [26 mm, 0]])
-    middle = circle(d: 22 mm) + circle(d: 16 mm, center: [0, 42 mm])
-  }
-  slots = cut(slot_plan)
+  // The wide part carries the load, and stays below the lidar's underside.
+  sketch post_plan on xy { posts = repeat(circle(d: 10.5 mm), at: feet) }
+  posts = extrude(post_plan, thick + post_h - 4.4 mm)
+  // why: the narrow tips fit into the recesses in the lidar's feet, so its head sits on the robot's turning axis.
+  sketch tip_plan on xy { tips = repeat(circle(d: 7.8 mm), at: feet) }
+  tips = extrude(tip_plan, thick + post_h)
+
+  // why: the screws go up through the posts, and their heads sink in. The cone under each head prints without supports.
+  let feet_under = [[front_x, front_y, 0], [-front_x, front_y, 0], [back_x, back_y, 0], [-back_x, back_y, 0]]
+  head_wells = hole(plate.bottom, at: feet_under, d: 5.6 mm, depth: thick + post_h - 5.65 mm, point: 90 deg)
+  screw_holes = hole(plate.bottom, at: feet_under, d: 2.9 mm)
 
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   frame inserts = axis(deck_inserts, at: plate.bottom)
-  frame lidar_seat = place(origin: [0, 0, thick], z: [0, 0, 1], x: [1, 0, 0])
+  frame lidar_seat = place(origin: [0, 0, thick + post_h], z: [0, 0, 1], x: [1, 0, 0])
   frame print_bed = place(plate.bottom, at: [0, 17 mm])
 }

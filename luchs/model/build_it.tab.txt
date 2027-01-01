@@ -6,7 +6,7 @@
  "before": [
   {
    "title": "Measure the bought parts first",
-   "note": "Do this before you print. Several sizes here are only typical.\nMotors: body up to 70 mm long without the shaft, and six face holes on a 31 mm circle. The shaft must reach 20 mm or more beyond the gearbox face.\nCouplings: 6 mm bore, and four M3 holes on a 16 mm circle.\nCasters: {ball_caster.height as length} high, with holes {caster_housing.caster_pitch as length} apart.\nBattery: up to 73 × 40 × 60 mm. Its protection board must charge and discharge through the same two wires (common port), and stop overcharging, draining too far and short circuits.\nSwitch: a round one for a {middle_deck.switch_d as length:1} hole.\nConverter: up to 55 × 50 × 20 mm with its tabs. Set the size of its mount to match.\nLidar: up to 40 mm tall, so that the arm's bolts clear it later. Its beam must be 25 mm or more above its base, or the converter blocks it.\nCharging socket: a {charge_mount.hole_d as length:1} hole. Stop button: a {stop_housing.stop_d as length:1} hole, and up to 32 mm deep. Start button: a {stop_housing.start_d as length:1} hole.\nRelay: a body up to 30 × 30 × 28 mm.\nESP32 board and motor driver: compare their holes with the pegs on the board tray.\nIf something differs, change that size in the design, then print."
+   "note": "Do this before you print. Several sizes here are only typical.\nMotors: body up to 70 mm long without the shaft, and six face holes on a 31 mm circle. The shaft must reach 20 mm or more beyond the gearbox face.\nCouplings: 6 mm bore, and four M3 holes on a 16 mm circle.\nCasters: {ball_caster.height as length} high, with holes {caster_housing.caster_pitch as length} apart.\nBattery: up to 73 × 40 × 60 mm. Its protection board must charge and discharge through the same two wires (common port), and stop overcharging, draining too far and short circuits.\nSwitch: a round one for a {middle_deck.switch_d as length:1} hole.\nConverter: up to 55 × 50 × 20 mm with its tabs. Set the size of its mount to match.\nLidar: the plate is drawn for a YDLIDAR X3, from its maker's 3D model. Check that it is up to 41 mm tall, that its motor hangs about 14 mm below its feet, and that the feet are 62 mm apart in front and 50 mm behind. The shop's tables call it an X3 Pro, which may differ.\nCharging socket: a {charge_mount.hole_d as length:1} hole. Stop button: a {stop_housing.stop_d as length:1} hole, and up to 32 mm deep. Start button: a {stop_housing.start_d as length:1} hole.\nRelay: a body up to 30 × 30 × 28 mm.\nESP32 board and motor driver: compare their holes with the pegs on the board tray.\nIf something differs, change that size in the design, then print."
   },
   {
    "title": "Print one post and try an insert",
@@ -62,7 +62,7 @@
   },
   {
    "name": "M2.5 screws and nuts, 8 to 12 mm long",
-   "note": "For the computer, the lidar and the camera. Check their hole sizes first.",
+   "note": "For the computer and the camera. Check their hole sizes first. The lidar's own four screws are listed separately.",
    "count": 12
   },
   {
@@ -145,7 +145,7 @@
   },
   {
    "name": "USB serial adapter for the lidar",
-   "note": "Skip it if the lidar comes with one",
+   "note": "The X3 comes with one, so skip it then",
    "count": 1
   },
   {
@@ -956,12 +956,19 @@
   },
   {
    "title": "Fit the lidar",
-   "note": "Fix the lidar to its plate through the slots, with its turning head over the centre of the deck.\nThe screw heads sit in the two recesses in the deck, so use heads up to 2 mm high.\nThen screw the plate down with four flat screws from below.",
+   "note": "Set the lidar on the four posts, with its motor over the smaller hole. The post tips should sit in the round recesses in its feet.\nPut four M2.5 × 10 mm flat-head screws up through the posts from below. Their heads sink in. Stop as soon as they are snug: the lidar's holes are only about 5.7 mm deep.\nTurn the head by hand. It should spin freely.\nThen screw the plate down with four flat M3 screws from below.",
    "moves": [
     {
      "add": "lidar",
      "on": "lidar_plate",
      "from": "+z"
+    },
+    {
+     "add": "lidar_screws",
+     "on": "lidar_plate",
+     "from": "-z",
+     "by": "screw",
+     "with": "screwdriver"
     },
     {
      "add": "lidar_plate",
@@ -1548,8 +1555,8 @@
      "to": [
       "lidar",
       "0 mm",
-      "66 mm",
-      "8 mm"
+      "61 mm",
+      "17 mm"
      ],
      "ends": [
       "plug",

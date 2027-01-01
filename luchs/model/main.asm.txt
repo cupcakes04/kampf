@@ -110,6 +110,8 @@ assembly "Luchs robot base" {
   // Sensors.
   joint lidar_plate_on = fixed(middle_deck.deck, lidar_plate.base, same_way: true)
   joint lidar_on = fixed(lidar_plate.lidar_seat, lidar.seat, same_way: true)
+  use lidar_screws = part("lidar_screw.part", copies: 4)
+  joint lidar_screws_on = fixed(lidar.feet_under, lidar_screws.foot)
   // why: the user chose one camera in front in place of two turned outward.
   joint camera_bracket_on = fixed(middle_deck.camera_front, camera_bracket.base, same_way: true)
   joint camera_cradle_on = fixed(camera_bracket.cradle_seat, camera_cradle.pivot, same_way: true)

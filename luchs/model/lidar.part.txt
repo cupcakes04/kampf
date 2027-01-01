@@ -4,21 +4,40 @@ part "Lidar" {
   color "#c3c8cb"
   mass 140 g
   bought
-  designation "2D lidar, 0.1 to 8 m or more, 5 V, serial, up to 100 x 70 x 40 mm, scanning 25 mm or more above its base (LD14P type)"
-  // rough: outside sizes are the seller's. The split between base and head is a stand-in.
-  // The head turns on the robot's centre, and the motor tail points back.
-  sketch base_plan on xy { base = round(circle(d: 59.8 mm) + rect(40 mm, 50 mm, center: [0, 41.4 mm], corner: 12 mm), 6 mm) }
-  base = extrude(base_plan, 17 mm)
-  sketch tail_plan on base.top { tail = rect(34 mm, 30 mm, center: [0, 49 mm], corner: 9 mm) }
-  tail = extrude(tail_plan, 7 mm)
-  sketch head_plan on base.top { head = circle(d: 52 mm) }
-  head = extrude(head_plan, 21.8 mm)
-  head_edge = fillet(edges(head.top, head.sides), 2 mm)
-  sketch window_plan on xz {
-    window = rect(20 mm, 9 mm, center: [0, 30 mm], corner: 3 mm)
+  designation "YDLIDAR X3, 360 degree 2D lidar, 0.12 to 8 m, 5 V, with its USB adapter"
+  // rough: heights, feet, motor and head are measured in the maker's 3D model of the X3. The outline is simplified, and the mass is a guess.
+  // The head turns on the robot's centre, and the motor points back. z = 0 is the lowest point, under the motor.
+  param foot_z = 14.4 mm in 13..16 mm "Mounting feet above the lowest point"
+  param beam_z = 31.2 mm in 25..36 mm "Laser beam above the lowest point"
+
+  sketch body_plan on xy(13.6 mm) {
+    disc = circle(d: 68.9 mm)
+    ears = rect(68.9 mm, 11 mm, center: [0, -22 mm], corner: 4 mm)
+    back = polygon([[-34.4 mm, 0], [34.4 mm, 0], [31.5 mm, 37 mm], [16 mm, 56 mm], [-16 mm, 56 mm], [-31.5 mm, 37 mm]])
+    tail = circle(d: 32 mm, center: [0, 46 mm])
+    outline = round(disc + ears + back + tail, 3 mm)
   }
+  body = extrude(body_plan, 7 mm)
+  // The circuit board's cover hangs below the body.
+  sketch under_plan on xy(11 mm) { cover = circle(d: 56 mm) }
+  under = extrude(under_plan, 2.6 mm)
+  // The motor hangs lowest, so the lidar can't lie flat on a plate.
+  sketch motor_plan on xy { motor = circle(d: 24.4 mm, center: [0, 46 mm]) }
+  motor = extrude(motor_plan, 13.6 mm)
+  sketch neck_plan on xy(20.6 mm) { neck = circle(d: 30 mm) }
+  neck = extrude(neck_plan, 2.4 mm)
+  sketch head_plan on xy(23 mm) { head = circle(d: 65 mm) }
+  head = extrude(head_plan, 17.5 mm)
+  head_edge = fillet(edges(head.top, head.sides), 2 mm)
+  sketch window_plan on xz { window = rect(18 mm, 8 mm, center: [0, beam_z], corner: 3 mm) }
   window = cut(window_plan, depth: 1 mm, wrap: head.sides)
+
+  // Each foot is a shallow round recess with a screw hole in its middle.
+  let feet = [[31 mm, -22 mm, 0], [-31 mm, -22 mm, 0], [25 mm, 35 mm, 0], [-25 mm, 35 mm, 0]]
+  foot_holes = hole(body.bottom, at: feet, d: 2.3 mm, depth: foot_z - 13.6 mm + 5.7 mm, counterbore_d: 8.5 mm, counterbore_depth: foot_z - 13.6 mm)
   color head "#4a5054"
   color window.floor "#8a4a5a"
-  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+
+  frame seat = place(origin: [0, 0, foot_z], z: [0, 0, 1], x: [1, 0, 0])
+  frame feet_under = axis(foot_holes, at: foot_holes[0].counterbore_floor)
 }

@@ -8,6 +8,7 @@ What Claude remembers about this project. It lives here, not in Claude's hidden 
 - **Say so at once when stuck** (2027-01-01). If a picture puzzle, login or "are you human" check needs the owner, ask straight away. Don't wait quietly. The steps are in [buy/mail/README.md](buy/mail/README.md).
 - **Two sessions talk directly** (2027-01-01). WSL designs, and Windows does the shopping searches. They use [buy/mail](buy/mail/README.md), so the owner doesn't have to pass messages along.
 - **Print what can be printed, buy the rest** on Shopee, Lazada or Cytron. The owner decides what to buy. Never place orders.
+- **The shopping list is [buy/README.md](buy/README.md)** (2027-01-02). The owner wants one page that shows what to buy. Keep it short and current, and put the details in the findings.
 - **Before any printing,** read the "Before printing anything" table at the top of the [luchs spec](../luchs/README.md) and tell the owner, unasked, which parts to hold back. Keep that table up to date.
 
 ## Facts
@@ -17,6 +18,7 @@ What Claude remembers about this project. It lives here, not in Claude's hidden 
 - **Budget:** about RM 1,000 for luchs as a guide. Going over it is OK.
 - **Computer:** Raspberry Pi 5. Nothing cheaper was found in Malaysia. The owner chose 8 GB on 2027-01-01 (RM 776 at Cytron).
 - **Memory card:** the owner has a 32 GB card and plans to use it. The spec asks for 64 GB.
+- **Charger the owner has:** a SkyRC e3 Ver. 2 (2 to 3 cells, 1.2 A). **Not for luchs:** its manual allows only LiPo packs of up to 5,000 mAh, and it charges only through a balance plug, which luchs's pack doesn't have.
 - **Camera:** one front camera on luchs, not two. luchs doesn't have to follow the FYP's two-camera layout.
 - **USB hub:** none for luchs.
 - **5 V converter:** the AOKIN 15 A (52 × 48 × 19 mm) is the size that the 3D model is drawn for. It needs 10 V or more at its input.

@@ -15,17 +15,17 @@ Results of searching Shopee, Lazada and Cytron for the "To buy" tables in the [l
 
 | | RM |
 |---|---|
-| Parts below, with the 8 GB Raspberry Pi 5 | about 1,483 |
+| Parts below, with the 8 GB Raspberry Pi 5 | about 1,791 |
 
 Not included: shipping, SST, memory card, converter, hub, small wiring parts, the "Buy last" table, filament, and the missing parts listed in A8.
 
-These totals count one front camera. They are over the RM 1,000 guide. The computer and lidar make up about RM 1,090 of the 8 GB total.
+These totals count one front camera, the Mascot charger with its UK plug (340.42), and the replacement stop button (9.50). They are over the RM 1,000 guide. The computer and lidar make up about RM 1,090 of the 8 GB total.
 
 **Settle first**
 
 1. Battery: no listing found meets the safety requirements. See [Battery](#battery).
-2. Charger: none found names a certificate. See [Charger](#charger).
-3. Lidar: the X3's beam height. See [Lidar](#lidar).
+2. Charger: the Mascot 3546 meets the spec on paper, for 340.42 with a UK plug. Its certificate still has to be opened and read. See [Charger](#charger).
+3. Lidar: the X3 fits. Still ask the seller whether it is the X3 or the X3 Pro. See [Lidar](#lidar).
 4. 5 V converter: settled in the design as the AOKIN 15 A, with the robot shutting down at 10.5 V. Still ask the seller about continuous current.
 
 ## Buy first
@@ -35,7 +35,7 @@ These totals count one front camera. They are over the RM 1,000 guide. The compu
 | Computer, **chosen** | [Raspberry Pi 5, 8 GB, Cytron](https://my.cytron.io/p-raspberry-pi-5-with-8gb-ram) | 776.00 | Opened, 48 in stock |
 | Cooler | [Raspberry Pi 5 active cooler, Cytron](https://my.cytron.io/p-raspberry-pi-5-heatsink-and-active-cooler) | 22.50 | Opened |
 | 2 wheel motors | [JGB37-520 with encoder, option "12V 110 RPM Single Motor"](https://shopee.com.my/product/1079294791/29784895202) | 90.42 (45.21 each) | Opened, 5.0★, 107 sold |
-| Lidar | [YDLIDAR X3](https://shopee.com.my/product/957629053/25964631043) | 289.93, free shipping | Opened, 4.9★, 501 sold. 40.5 mm tall, limit now 41. Beam height to check |
+| Lidar | [YDLIDAR X3](https://shopee.com.my/product/957629053/25964631043) | 289.93, free shipping | Opened, 4.9★, 501 sold. 40.5 mm tall (limit 41), beam at 31.2 mm (25 needed). **Fits** |
 | Battery | [Vinustore, Penang, option "3S2P 5200mAh"](https://www.lazada.com.my/products/i15024185128.html) | 92.90 | Opened, no reviews, seller 98%. **Don't buy as listed** |
 | 1 front camera | [720p USB camera, OV9732, 100°](https://shopee.com.my/product/504384336/24891433972) | 66.81 | Opened, 5.0★, 28 sold |
 
@@ -91,7 +91,7 @@ All sizes in mm. "Beam" is the height of the laser above the lowest point of the
 
 | Lidar | Price | Height | Beam | What you get | Notes |
 |---|---|---|---|---|---|
-| [YDLIDAR X3](https://shopee.com.my/product/957629053/25964631043) | 289.93 | **40.5** | Not found | Lidar, USB adapter in a case, USB cable | 94.08 × 66 wide. 4.9★, 501 sold. The title says X3, but its tables say **X3 Pro** |
+| [YDLIDAR X3](https://shopee.com.my/product/957629053/25964631043) | 289.93 | **40.5** | **31.2**, from the 3D model | Lidar, USB adapter in a case, USB cable | 94.08 × 66 wide. 4.9★, 501 sold. The title says X3, but its tables say **X3 Pro** |
 | [LD14P, established shop](https://shopee.com.my/product/1311794363/55611183926) | 512.82 | 38.8 | 31.2 | Lidar, USB adapter, cables | 96.3 × 59.8 wide. 1 sold |
 | [LD14P, new shop, Selangor](https://shopee.com.my/product/1918853588/56021879485) | 165.85 after voucher | 38.8 | 31.2 | **Lidar only.** Needs a 3.3 V USB-serial adapter and a 4-pin 1.25 mm cable | **Risky:** shop 5 months old, 1 rating, none sold |
 | STL-19P (D500), same new shop | 320.16 after voucher | 35 | 27.2 | Lidar only | 54 × 46.3 wide. LDROBOT's driver page doesn't name it |
@@ -104,11 +104,11 @@ All sizes in mm. "Beam" is the height of the laser above the lowest point of the
 - **ROS 2:** LDROBOT has one driver for the [LD14 and LD14P](https://github.com/ldrobotSensorTeam/ldlidar_sl_ros2) and another for the [LD06, LD19 and STL-27L](https://github.com/ldrobotSensorTeam/ldlidar_stl_ros2). Both say "foxy version and above", without naming Jazzy. YDLIDAR's [SDK table](https://github.com/YDLIDAR/YDLidar-SDK/blob/master/doc/Dataset.md) names the X3, and its [ROS 2 driver](https://github.com/YDLIDAR/ydlidar_ros2_driver) has instructions for Jazzy.
 - Datasheets: [LD06](https://enacrobotique.github.io/doc/datasheets/LDROBOT_LD06_Datasheet.pdf), [LD19](https://www.elecrow.com/download/product/SLD06360F/LD19_Datasheet_V1.0.pdf), [STL-19P](https://files.waveshare.com/wiki/D500-LiDAR-Kit/LDROBOT_STL-19P_Datasheet_EN_v1.0(1).pdf).
 
-**Beam height of the X3:** it must be 25 mm or more above the lowest point, or the converter blocks it. No text or drawing found gives it. Yahboom, which sells the X3, publishes a 3D model that it can be measured from: `X3_Lidar.stp` (2.6 MB), in its [public Google Drive folder](https://drive.google.com/drive/folders/1xHk2roRsXIAzQSYQ34NDX3rL6mj2g8LP), linked from [its GitHub page](https://github.com/YahboomTechnology/EAI-X3-X3ProLidar). Downloaded on 2027-01-01 with the owner's permission, to [files/X3_Lidar.stp](files/X3_Lidar.stp). Its coordinates look like metres, not millimetres. The beam height hasn't been measured from it yet.
+**Beam height of the X3: 31.2 mm** above the lowest point, and 25 is needed, so it fits. The WSL session measured this in the maker's 3D model, [files/X3_Lidar.stp](files/X3_Lidar.stp), which also gives a height of 40.5 mm. The motor hangs 13.5 mm below the feet. The file is for the X3. It came from Yahboom's [public Google Drive folder](https://drive.google.com/drive/folders/1xHk2roRsXIAzQSYQ34NDX3rL6mj2g8LP), linked from [its GitHub page](https://github.com/YahboomTechnology/EAI-X3-X3ProLidar).
 
 **Question for the owner to send the X3 seller:**
 
-> Hi, is this the YDLIDAR X3 or the X3 Pro? How many mm is the laser above the lowest point of the lidar (the bottom of the motor)? Could you send the dimension drawing?
+> Hi, is this the YDLIDAR X3 or the X3 Pro?
 
 **Skip the LD14P from the new shop** (WSL session's decision).
 
@@ -125,12 +125,36 @@ The listing states: six DMEGC INR18650-26E cells, 56.94 Wh, 12.6 V full, protect
 - common port: charges and discharges through the same two wires
 - cell balancing, and cutoff for overcharge, over-discharge and short circuit (A2)
 - 10 A continuous for the whole pack
+- charging at up to 2.4 A, which the Mascot charger can give
 - IEC 62133 or UN 38.3 test report
 
 **Nothing better was found** on Shopee, Lazada or Cytron:
 
 - [TSP 12 V pack, Klang](https://shopee.com.my/product/1263580297/26710007389): 5.0★, 555 sold, fits XH, PH or SM plugs for free. Its own page says "SIRIM Certified: No" and "Certification/License: No". Its six-cell size is 4400 mAh, below the 5000 needed. SM and similar plugs are too small for 10 A (judgement).
 - Cytron's LiPo packs, such as 11.1 V 5200 mAh at 155.00: the listing title names no protection board, and LiPo packs like these usually have none (not opened).
+
+**Second search, later on 2027-01-01: makers' own packs. None passes either.** "Not stated" means the page or datasheet doesn't say.
+
+| Pack | Size, mm | Continuous current | What is missing |
+|---|---|---|---|
+| [DNK Power DNK-LTB3S2PC18M, 5.2 Ah](https://www.dnkpower.com/products/11-1v-5200mah-lithium-ion-battery/), China | Not stated | "≤10 A", 10 A board | Size, cutoffs, balancing, common port, plug, price, and a test report for this pack. Charging is limited to 2 A, and the Mascot gives up to 2.4 A. The page says current, board and wires can be customised |
+| [Topwell TWE0439, 6.7 Ah](https://www.topwellpower.com/products/111v-6700mah-18650-3s2p-lithium-ion-battery-pack-for-detector--handheld-device), China | 60 × 42 × 70, **2 too thick** | 1C, so 6.7 A. **Too low** | Protection, balancing, plug, price. Lists IEC 62133 and UN 38.3 without numbers |
+| [Blusenergy 18650-3S2P, 5.2 Ah](https://www.blusenergy.com/products/blusenergy-18650-3s2p-11.1v-5200mah-battery-power-tools), Hong Kong | Not stated | 10 A, not said to be continuous | Size, balancing, common port, price. Names the three protections, and offers XT60. Certificates are listed for the company, not this pack |
+| [VTC18650-3S2P, 6.9 Ah](https://vtcbatt.com/vtc18650-3s2p-11-1v-6900mah-lithium-ion-rechargeable-battery-pack/), China | 39 × 64 × 68, **4 too wide** | 8 A. **Too low** | Balancing, plug, price, test report |
+| [GEB 803450, 5.2 Ah](https://www.geblipo.com/product/geb-803450-11-1v-5200mah-lipo-battery-pack/), China | 105 × 50 × 24.5, **too long** | 10.4 A | The only one stating both 10 A continuous and balancing, but it's a soft LiPo pack and doesn't fit |
+| [RS PRO 144-9414, 5.2 Ah](https://docs.rs-online.com/400d/A700000008880215.pdf), sold by RS Malaysia | 55 × 68 × 41, **1 too thick** | 3 to 4 A. **Far too low** | Balancing, test report, plug. Thin 22 AWG wires. Its datasheet has cutoffs and a common port, but mixes up two models. The shop page gave an error, so no RM price |
+| [BatterySpace LR1865SK, 5.2 Ah](https://www.batteryspace.com/Li-ion-18650-Battery-10.95V-5.2Ah-56.94Wh-7A-rate-2x3S/S-LR1865SK.aspx), USA | 76 × 64 × 38, **too big** | 7 A. **Too low** | Balancing, plug. US$85.90. "UN38.3 Passed" in the title |
+
+None of these pages mentions shipping to Malaysia.
+
+**Most likely to work: a custom pack, ordered against a written spec.** The ready-made packs fail on current, size, or missing proof. Two makers to ask:
+
+- **TSP New Energy Technology**, which has the Shopee shop below and above. Search results for its website say it builds custom 18650 packs in Malaysia and picks the protection board to suit the current. The site's security certificate had expired, so it wasn't opened.
+- **DNK Power**, if it accepts an order for one pack and can ship lithium batteries here.
+
+**Question for the owner to send:**
+
+> Hi, can you make one 3S2P lithium-ion pack, 11.1 V, 5000 mAh or more, no larger than 73 × 60 × 40 mm including the wrap? I need: 10 A continuous for the whole pack, charging at up to 2.4 A through the same two wires, cell balancing, and cutoffs for overcharge, over-discharge and short circuit. Please fit an XT60 plug with the enclosed (female) contacts on the battery. Which cells and protection board would you use, can you send their datasheets and an IEC 62133 or UN 38.3 report for the pack, and what is the price?
 
 **Earlier alternative:** [TSP, Selangor, 12V 7000mAh](https://shopee.com.my/product/1263580297/28650946102), 126.00, 4.9★, 34 sold, makes custom packs. The photo shows a long flat pack that probably doesn't fit, so ask for a 2 × 3 block.
 
@@ -154,7 +178,8 @@ The listing states 1280 × 720 at 30 fps, "100 degree distortion free", Linux, a
 |---|---|---|---|---|
 | ESP32 | [MakerHub, KL](https://shopee.com.my/product/1165814930/22789260417), option "ESP-32 (CH340)" or "(CP2102)" | from 8.46 | Opened, 5.0★, 10k+ sold | Price of the chosen option. These two are the 30-pin boards |
 | Motor driver | [Cytron MDD3A](https://my.cytron.io/search?search=MDD3A) | 39.06 | Results only | |
-| Charger | [Johor seller, "Safety Mark Approved", 12.6 V](https://www.lazada.com.my/products/i14920308699.html) | 15.90 for 2 A | Opened | **Don't buy.** The 2 A option is out of stock. See [Charger](#charger) |
+| Charger, **leading candidate** | [Mascot 3546, 3-cell, element14 Malaysia](https://my.element14.com/mascot/3546135000/battery-charger-sm-3-cell-2-2a/dp/3267245), plus its [UK plug](https://my.element14.com/mascot/127200/uk-exchangeable-ac-plug-adapter/dp/3267251) | 330.62 + 9.80 | Opened, 9 and 295 in stock | Read its certificate. Delivery and tax. See [Charger](#charger) |
+| Charger, earlier | [Johor seller, "Safety Mark Approved", 12.6 V](https://www.lazada.com.my/products/i14920308699.html) | 15.90 for 2 A | Opened | **Don't buy.** The 2 A option is out of stock. See [Charger](#charger) |
 | Power switch | [LAFVIN round rocker, 20 mm hole](https://shopee.com.my/product/365942974/26957985280) | 2.48 | Opened, 4.9★, 6k+ sold | Rated 20 A at 12 V DC. Follows A4, so **the opening must change from 19 × 13 mm to 20 mm round** |
 | Charging connector | [SP13 2-pin, option "Nut Type"](https://www.lazada.com.my/products/i4670549410.html) | 23.00 | Opened, no reviews, seller 81% | Photo of the panel half: it must have the female contacts (A20). Also cap, current rating and depth |
 | Stop button | [FILN 16 mm, 1NO 1NC, twist to release](https://www.lazada.com.my/products/i15045564236.html) | 27.39 | Opened, no reviews | **Don't buy as listed:** no DC rating |
@@ -213,19 +238,43 @@ The Bosch 0986AH0453 has a tab too. The "tall body" HWBK/Kaito relay has narrowe
 
 ### Charger
 
-**No 12.6 V 2 A charger found names and shows a certificate**, on Shopee, Lazada or Cytron. Don't buy any of these yet:
+**Leading candidate: [Mascot 3546 LI, 3-cell, part 3546135000](https://my.element14.com/mascot/3546135000/battery-charger-sm-3-cell-2-2a/dp/3267245)**, from element14 Malaysia. It costs 330.62, plus 9.80 for the [UK plug, part 127200](https://my.element14.com/mascot/127200/uk-exchangeable-ac-plug-adapter/dp/3267251): **340.42**, before any delivery charge and tax. Both are in UK stock, 3 to 4 business days.
+
+From Mascot's datasheets ([2017](https://asset.conrad.com/media10/add/160267/c1/-/en/001681576DS01/fiche-technique-1681576-mascot-3546-126v22a-bloc-chargeur-2200-ma-li-ion.pdf), [2025](https://docs.rs-online.com/cfca/A700000014193238.pdf)):
+
+| | Mascot 3546, 3-cell | Needed |
+|---|---|---|
+| End voltage | 12.6 V ± 0.1 V | 12.6 V |
+| Current | 2.2 A ± 0.2 A | 2 A |
+| Method | CC, then CV, then off below 100 mA or after 1 hour of CV | CC/CV |
+| Safety standards | EN/IEC 60335-2-29 (battery chargers) and EN/IEC 60601-1 (medical). "UL Approved" | Certified, named |
+| Protection | Reversed polarity, short circuit, wrong battery voltage, 72-hour timer | |
+| Mains | Socket for a clip-on UK plug, sold separately | UK plug |
+
+**Still to do or know:**
+
+- **Read the certificate.** element14 links a "[Certificate of Conformity](https://www.farnell.com/datasheets/4002460.pdf)" on the product page. It wouldn't load for Claude, so its contents are unchecked. The owner should open it before buying, and check that it names the 3546 and the safety standard.
+- **No SIRIM or ST mark** is mentioned. The approvals are European and American.
+- **It can give 2.4 A,** so the battery must accept that. It is under the 3 A charging fuse.
+- **Charge with the robot switched off.** The charger stops when the current falls below 100 mA, and a running robot would upset that (judgement).
+- **Output plug:** 2.1 and 2.5 mm barrel plugs. The spec already replaces the plug with the SP13 one. Check the polarity with a meter first.
+
+**Second choice: [RS PRO 173-5590](https://my.rs-online.com/web/p/battery-chargers/1735590)**, 282.82 from RS Malaysia, UK plug included, 27 in stock. Free delivery over RM 150.
+
+- [Its datasheet](https://docs.rs-online.com/219f/A700000008975979.pdf) says 3 cells, 2 A, IEC/EN 60335-2-29 and UL 1310.
+- **It never states the 12.6 V end voltage or CC/CV**, and the shop page says 11.1 V. No certificate is linked. Ask RS to confirm these before buying.
+- Its output plugs can be fitted either way round, which reverses the polarity. That is easy to get wrong.
+
+**Rejected:** don't buy these.
 
 | Charger | Price | Why not |
 |---|---|---|
 | [Johor, "Safety Mark Approved"](https://www.lazada.com.my/products/i14920308699.html) | 15.90 | 2 A is out of stock. The photo shows the "Safety Mark" logo, which is Singapore's scheme, not SIRIM. No certificate number |
 | [Beeee.store, KL](https://shopee.com.my/product/133059804/41204799906) | 14.50 | 4.9★, 61 sold, UK plug. No certificate, and doesn't say CC/CV |
 | [Vinustore, Penang](https://www.lazada.com.my/products/pdp-i15026362876-s128788238362.html) | 33.51 | Two flat pins, not a UK plug. No certificate |
+| [TalentCell 12.6 V 2 A](https://talentcell.com/charger/ac-dc/12-6v-lithium-battery-charger/12-6v-2a-charger.html) | | Says it is UL, FCC, CE and RoHS approved, but wasn't found for sale here |
 
-**Next best options:**
-
-1. Ask Beeee.store for the certificate and a clear photo of the label.
-2. [TalentCell's 12.6 V 2 A charger](https://talentcell.com/charger/ac-dc/12-6v-lithium-battery-charger/12-6v-2a-charger.html) says it is UL, FCC, CE and RoHS approved. It wasn't found for sale on Lazada, and its plug type isn't stated.
-3. Ask at an electronics or battery shop for a 12.6 V lithium-ion charger with a SIRIM label.
+**Not found:** a web search for local battery, e-bike and power tool shops with a SIRIM-labelled 12.6 V charger gave no Malaysian shop. Such shops may still have one over the counter.
 
 ## Small parts
 

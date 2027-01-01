@@ -1,0 +1,13 @@
+partdown 3
+part "Lidar screw" {
+  material "304 stainless"
+  color "#b9bec2"
+  bought
+  designation "Flat-head screw ISO 7046, M2.5 x {length:mm}"
+  param length = 10 mm in 8..12 mm "Length"
+  // z runs from the flat head into the lidar's foot.
+  sketch half on xz { half = polygon([[0, 0], [2.35 mm, 0], [1.03 mm, 1.32 mm], [1.03 mm, length], [0, length]]) }
+  screw = revolve(half, axis: y)
+  // The foot rests on the post here, 5.2 mm past the top of the sunk head.
+  frame foot = place(origin: [0, 0, 5.2 mm], z: [0, 0, 1])
+}

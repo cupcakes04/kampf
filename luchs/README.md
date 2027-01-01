@@ -4,6 +4,8 @@ AMR (autonomous mobile robot) that carries the [greif](../greif/README.md) arm: 
 
 **Build rule:** 3D print what can be printed, buy the rest online. Parts are bought by requirement, not by model name: see [To buy](#to-buy).
 
+**What to buy:** see the [shopping list](../dev/buy/README.md), with links, prices and what to ask first.
+
 **Status:** proposed design, drawn in 3D. Nothing has been bought, printed or measured.
 
 **Order of work:** luchs is built first. The greif arm comes later and is bought separately.
@@ -77,7 +79,7 @@ The wheels sit inside the round outline, so nothing sticks out when the arm is f
 | Front camera, and later one on the arm | | USB to the computer. These four devices fill its four ports, so no hub is needed |
 
 - **ROS 2 version:** Jazzy, on Ubuntu 24.04. The older Humble (Ubuntu 22.04) reaches end of support in May 2027. The computer, the PC and micro-ROS on the ESP32 should all use the same version.
-- **Lidar position:** middle deck, centred on the turning axis, scanning about 120 mm above the floor. Measure this on the real part. The deck posts block a few thin slices of the view, so filter those angles out in software.
+- **Lidar position:** middle deck, centred on the turning axis, scanning about 122 mm above the floor. It stands on four printed posts, because the YDLIDAR X3's motor hangs 13.5 mm below its feet. All this comes from the maker's 3D model, so measure the real part. The deck posts block a few thin slices of the view, so filter those angles out in software.
 - **The lidar misses low things:** anything shorter than about 120 mm, such as shoes. The camera has to spot those.
 - **Front camera:** one, in the middle, looking straight ahead. With a 90 to 100° lens it sees 45 to 50° to each side. The lidar sees all round, but not low things at the sides, so luchs turns to face a direction before it drives that way. This differs from the two cameras that the FYP is leaning towards (Q15).
 - **Camera tilt:** start at 15° up, the most the mount allows. By calculation, it then sees up to 1.2 m high on a person 0.9 m away, and the floor from about 0.16 m ahead. Level, it would see only up to 0.73 m.
@@ -113,7 +115,7 @@ From the audit and three safety checks, the last one on the redesign ([report](.
 - **Pushing or carrying:** press the stop button first. Turning the motors by hand makes them generate power, which could switch the relay on.
 - **Firmware first:** the [firmware](firmware/README.md) has the motor cutoffs, the watchdog and the restart rule above, but it has only been tested in simulation. Do the tests in its README, wheels off the floor, before luchs drives.
 - **Battery plug:** tie it where it can be reached and pulled with the robot closed. Plug it in last, and unplug it before opening any deck.
-- **Charging:** use only the certified 12.6 V charger, with its plug replaced by the one that fits the robot's keyed connector. Charge on a hard floor that can't burn, stay nearby, and never charge while asleep or out.
+- **Charging:** switch the robot off first, because a running robot could keep the charger from finishing. Use only the certified 12.6 V charger, with its plug replaced by the one that fits the robot's keyed connector. Charge on a hard floor that can't burn, stay nearby, and never charge while asleep or out.
 - **Stairs:** the robot can't sense them, so block them off.
 - **Emergency stop:** reach for the button from behind, since a folded arm leaves only about 33 mm above it. The arm drops when it loses power, so keep hands out from under it.
 
@@ -162,11 +164,13 @@ Print: decks, posts, wheels, motor brackets, caster housings, battery box, and t
 ## Open points
 
 - **Battery access:** removing the battery means taking off the top two decks.
-- **Mounting holes:** the lidar and camera mounts have slots to suit several models, but may need redrawing for the ones chosen.
-- **Arm screws:** they may stick out at most 5 mm below the top deck, nuts included. That leaves about 1 mm above a 41 mm lidar.
+- **Mounting holes:** the lidar's plate is drawn for the YDLIDAR X3. The shop's tables call it an X3 Pro, so compare its feet before printing. The camera's mount has slots to suit several models, but may need redrawing for the one chosen.
+- **Arm screws:** they may stick out at most 5 mm below the top deck, nuts included. That leaves about 2.5 mm above the 40.5 mm YDLIDAR X3.
 - **Relay:** the one found (Bosch 0986AH0140) has a mounting tab that doesn't fit the holder. Cut it off, or find one without.
 
 ## To buy
+
+**To see what to buy, open the [shopping list](../dev/buy/README.md).** This section is the requirements behind it.
 
 For whoever does the shopping: **any model that meets the requirements is fine.** The examples only show what kind of part is meant. Nothing has been bought.
 
@@ -187,7 +191,7 @@ The arm's parts are bought later. They are in the [greif spec](../greif/README.m
 | **Computer** | 1 | Raspberry Pi 5, **8 GB**, with its active cooler. Chosen 2027-01-01: see [below](#why-the-raspberry-pi-5) | 85 × 56 mm board | |
 | **Wheel motor** | 2, same model | 12 V geared DC motor; 100 to 110 rpm no-load; stall torque 6 kg·cm or more; stall current 3 A or less; encoder with two channels (usually 6 wires) that works at 3.3 V; 6 mm D shaft, off-centre, reaching 20 mm or more beyond the gearbox face | 37 mm diameter, 70 mm long with the encoder, without the shaft. Ask for the drawing | JGB37-520 or GM37-520 with a 1:90 gearbox and encoder |
 | **Lidar** | 1 | 360°; range 8 m or more; sees from 0.15 m or closer; 5 scans per second or more; 5 V; Class 1 (eye-safe) laser; USB, or serial with a USB adapter; a ROS 2 driver that exists for that exact model; its beam 25 mm or more above its base, or the converter blocks it | 100 × 70 × 41 mm | LDROBOT LD14P (Waveshare D200 kit) |
-| **Battery** | 1 | 3S lithium-ion, 11.1 V (12.6 V full); 5000 mAh or more; built-in protection board rated 10 A continuous or more, **common port** (charges and discharges through the same two wires), with cutoffs for overcharge, over-discharge and short circuit, and cell balancing; 10 A continuous confirmed for the whole pack, not only its board; IEC 62133 or UN 38.3 test report shown; its plug fitted by the seller, with enclosed (female) contacts on the battery's half | 73 × 60 × 40 mm | 3S2P 18650 pack |
+| **Battery** | 1 | 3S lithium-ion, 11.1 V (12.6 V full); 5000 mAh or more; built-in protection board rated 10 A continuous or more, **common port** (charges and discharges through the same two wires), with cutoffs for overcharge, over-discharge and short circuit, and cell balancing; charging at 2.4 A or more accepted; 10 A continuous confirmed for the whole pack, not only its board; IEC 62133 or UN 38.3 test report shown; its plug fitted by the seller, with enclosed (female) contacts on the battery's half | 73 × 60 × 40 mm | 3S2P 18650 pack |
 | **Front camera** | 1 | USB, works without a driver (UVC); 640 × 480 at 30 fps or better; 90 to 100° horizontal view | Board 40 × 40 mm with parts up to 10 mm high; lens up to 20 mm wide; 30 mm deep in all. A 32 × 32 × 25 mm model would also fit the arm later | USB camera module |
 
 #### Why the Raspberry Pi 5
@@ -218,6 +222,7 @@ The arm's parts are bought later. They are in the [greif spec](../greif/README.m
 | USB data cables | 3 | 15 to 30 cm, for the ESP32, the camera and the lidar's adapter | |
 | Jumper wires | 20 | Female to female, 20 cm | |
 | Filament | about 1.25 kg | PETG. One colour is cheaper than the three in the model | |
+| Lidar screws | 4 | M2.5 × 10 mm, flat head (ISO 7046) | |
 | Other | | Foam sheet 3 to 5 mm; heat-shrink tube; cable ties, two of them rated for 85 °C; medium threadlocker; 12 M2.5 screws and nuts, 8 to 12 mm | |
 | Wire and connectors | 1 set | 18 AWG silicone wire, plug pair rated 15 A or more | XT30 or XT60 |
 

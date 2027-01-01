@@ -50,10 +50,6 @@ part "Middle deck" {
   }
   openings = cut(opening_plan)
 
-  // why: the lidar's own screws come up through the slots in its plate, and their heads need this room.
-  sketch recess_plan on plate.top { recesses = rect(17 mm, 90 mm, center: [22 mm, 17 mm], corner: 4 mm) + rect(17 mm, 90 mm, center: [-22 mm, 17 mm], corner: 4 mm) }
-  recesses = cut(recess_plan, depth: 2.4 mm)
-
   lower_holes = hole(plate.top, at: mirrored([[bottom.post_x, bottom.post_y]], across: both), d: clear_d, countersink_d: head_d)
   // Two screws for the camera bracket.
   let sx = camera_bracket.screw_x
