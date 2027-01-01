@@ -1,0 +1,12 @@
+partdown 3
+part "Charging socket nut" {
+  material "PA12"
+  color "#4a5054"
+  mass 2 g
+  bought
+  designation ""
+  // It comes with the charging socket.
+  sketch nut_plan on xy { nut = ngon(6, across: 17 mm) - circle(d: 13 mm) }
+  nut = extrude(nut_plan, 3 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

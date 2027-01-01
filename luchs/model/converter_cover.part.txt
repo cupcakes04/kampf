@@ -1,0 +1,24 @@
+partdown 3
+part "Terminal cover" {
+  material "PETG"
+  color "#f0a93c"
+  made by print(walls: 4, infill: 100)
+  or made by print(process: "SLS"), material "PA12"
+
+  // why: the converter's 12 V and 5 V screws are within reach of a finger or a key, and tape can creep off a warm case. The outer cable tie holds this on.
+  // rough: fits the converter as drawn. Measure the real terminals first.
+  param slot_w = 5 mm in 4..5.4 mm "Slots for the wires"
+  param pitch = 7.3 mm in 5..8 mm "Distance between the terminals"
+
+  // z is 0 at the top of the converter, and the terminals are toward -X.
+  sketch plate_plan on xy { plate = rect(17.5 mm, 34 mm, center: [-17.45 mm, 0], corner: 2 mm) }
+  plate = extrude(plate_plan, 1.6 mm)
+  sketch lip_plan on xy(1 mm) { lip = rect(1.8 mm, 30 mm, center: [-25.3 mm, 0]) }
+  lip = extrude(lip_plan, 11 mm, down: true)
+  // The wires leave through these slots.
+  sketch slot_plan on yz(-24 mm) { slots = repeat(rect(slot_w, 8 mm, center: [0, -7 mm]), at: [[-1.5 * pitch, 0], [-0.5 * pitch, 0], [0.5 * pitch, 0], [1.5 * pitch, 0]]) }
+  slots = cut(slot_plan)
+
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(plate.top, at: [-17.45 mm, 0])
+}

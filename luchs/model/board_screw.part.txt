@@ -1,0 +1,10 @@
+partdown 3
+part "Board screw" {
+  material "304 stainless"
+  color "#b9bec2"
+  bought
+  designation "Self-tapping screw for plastic, 2.5 x 6 mm"
+  sketch half on xz { half = polygon([[0, -1.6 mm], [2.3 mm, -1.6 mm], [2.3 mm, 0], [1.03 mm, 0], [1.03 mm, 6 mm], [0, 6 mm]]) }
+  screw = revolve(half, axis: y)
+  frame head = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

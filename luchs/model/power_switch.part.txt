@@ -1,0 +1,20 @@
+partdown 3
+part "Power switch" {
+  material "PA12"
+  color "#4a5054"
+  mass 10 g
+  bought
+  designation "Round rocker switch for a 20 mm hole, rated for 12 V DC at 15 A or more (car type)"
+  // rough: size of a common round car switch.
+  sketch bezel_plan on xy { bezel = circle(d: 23 mm) }
+  bezel = extrude(bezel_plan, 2 mm)
+  sketch body_plan on xy { body = circle(d: 19.8 mm) }
+  body = extrude(body_plan, 15 mm, down: true)
+  sketch tab_plan on xy(-15 mm) { tabs = rect(0.8 mm, 4.8 mm, center: [-5 mm, 0]) + rect(0.8 mm, 4.8 mm, center: [5 mm, 0]) }
+  tabs = extrude(tab_plan, 8 mm, down: true)
+  sketch rocker_plan on yz { rocker = polygon([[-6 mm, 1.5 mm], [6 mm, 1.5 mm], [6 mm, 3 mm], [0, 3.6 mm], [-6 mm, 5.5 mm]]) }
+  rocker = extrude(rocker_plan, 12 mm, both: true)
+  color rocker "#c8453a"
+  color tabs "#c9a24b"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

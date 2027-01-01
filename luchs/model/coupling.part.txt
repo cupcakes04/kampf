@@ -1,0 +1,20 @@
+partdown 3
+part "Shaft coupling" {
+  material "360 brass"
+  color "#c9a24b"
+  bought
+  designation "6 mm flange shaft coupling, 22 mm flange, four M3 threaded holes on 16 mm"
+
+  // rough: sizes of a common coupling. Check the hole circle on the listing.
+  sketch hub_plan on xy { hub = circle(d: 10 mm) }
+  hub = extrude(hub_plan, 11 mm)
+  sketch flange_plan on xy(10 mm) { flange = circle(d: 22 mm) }
+  flange = extrude(flange_plan, 2 mm)
+  bore = hole(flange.top, at: [0, 0], d: 6.1 mm)
+  screw_holes = hole(flange.top, at: ring(center: [0, 0], d: 16 mm, count: 4), thread: "M3")
+  frame grub_side = place(origin: [5 mm, 0, 4 mm], z: [1, 0, 0])
+  grub = hole(grub_side, at: [0, 0], thread: "M4", depth: 3 mm)
+
+  frame bore_end = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame face = place(flange.top, at: [0, 0])
+}

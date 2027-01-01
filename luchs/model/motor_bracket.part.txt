@@ -1,0 +1,47 @@
+partdown 3
+part "Motor bracket" {
+  material "PETG"
+  color "#2f8088"
+  made by print(walls: 5, infill: 50)
+  or made by machine, material "6061-T6"
+
+  use motor = part("drive_motor.part")
+
+  param face_x = 78 mm in 74..80 mm "Motor face, distance from the centre line"
+  param plate_t = 5 mm in 4..6 mm "Thickness of the upright plate"
+  param foot_t = 6 mm in 5..7 mm "Thickness of the foot"
+  param axle_h = 21.5 mm in 20..24 mm "Axle height above the bottom deck"
+  param half_w = 24 mm in 22..25 mm "Half width"
+  param screw_x1 = 53 mm in 52..56 mm "First pair of screws"
+  param screw_x2 = 69 mm in 64..72 mm "Second pair of screws"
+  param screw_y = 15 mm in 10..16 mm "Screws, off the axle"
+
+  let motor_z = axle_h + motor.shaft_offset
+
+  // An upright arch holds the gearbox by its front face.
+  sketch arch_plan on yz(face_x) {
+    arch = rect(2 * half_w, motor_z, center: [0, motor_z / 2]) + circle(r: half_w, center: [0, motor_z])
+  }
+  arch = extrude(arch_plan, plate_t)
+
+  sketch foot_plan on xy {
+    foot = rect(face_x + plate_t - 46 mm, 2 * half_w, center: [(face_x + plate_t + 46 mm) / 2, 0])
+  }
+  foot = extrude(foot_plan, foot_t)
+
+  // Side webs take the knocks that a wheel gets from door sills.
+  sketch web_plan on xz(half_w - 3 mm) { web = polygon([[50 mm, 0], [face_x + 1 mm, 0], [face_x + 1 mm, motor_z + 1 mm], [face_x - 3 mm, motor_z + 1 mm], [50 mm, foot_t + 2 mm]]) }
+  web = extrude(web_plan, 3 mm)
+  web_back = mirror(web, across: xz)
+
+  boss_hole = hole(arch.end, at: [0, axle_h], d: 13 mm)
+  // rough: six holes on a 31 mm circle is the seller's figure. Their angle is a guess.
+  face_holes = hole(arch.end, at: ring(center: [0, motor_z], d: 31 mm, count: 6), d: 3.4 mm)
+  insert_holes = hole(foot.bottom, at: [[screw_x1, screw_y, 0], [screw_x1, -screw_y, 0], [screw_x2, screw_y, 0], [screw_x2, -screw_y, 0]], d: 4 mm, depth: foot_t)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame motor_seat = place(origin: [face_x, 0, axle_h], z: [1, 0, 0], x: [0, 1, 0])
+  frame inserts = axis(insert_holes, at: foot.bottom)
+  frame face_screws = axis(face_holes, at: arch.end)
+  frame print_bed = place(arch.end, at: [0, motor_z])
+}

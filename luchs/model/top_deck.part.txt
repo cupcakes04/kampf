@@ -1,0 +1,71 @@
+partdown 3
+part "Top deck" {
+  material "PETG"
+  color "#eceeea"
+  made by print(walls: 5, infill: 100)
+  or made by print(process: "SLS"), material "PA12"
+
+  use bottom = part("bottom_deck.part")
+  use middle = part("middle_deck.part")
+  use housing = part("stop_housing.part")
+
+  // why: the arm pulls on the middle of this deck, and 4 mm was too weak there.
+  param thick = 6 mm in 5..8 mm "Deck thickness"
+  param rim_h = 6 mm in 4..8 mm "Depth of the rim and ribs below the deck"
+  param rib_x = 45 mm in 43..55 mm "Ribs, off the centre line"
+  // why: the user agreed to the centre, where the robot is hardest to tip.
+  param arm_y = 0 mm in 0..40 mm "Arm, forward of the centre"
+  param arm_circle = 76 mm in 60..90 mm "Arm bolt circle"
+
+  sketch plan on xy { outline = circle(d: bottom.deck_d) }
+  plate = extrude(plan, thick)
+
+  // The rim and ribs carry the arm's tipping load to the posts, which meet the deck at pads as deep as the ribs.
+  // why: every rib stays outside the 100 x 70 mm kept free for the lidar.
+  sketch rim_plan on xy {
+    edge = circle(d: bottom.deck_d)
+    inner = circle(d: bottom.deck_d - 2 * bottom.rim_t)
+    ribs = (rect(4 mm, 300 mm, center: [rib_x, 0]) + rect(4 mm, 300 mm, center: [-rib_x, 0])) & edge
+    cross_ribs = (rect(300 mm, 4 mm, center: [0, -middle.post_y]) + rect(2 * rib_x, 4 mm, center: [0, -37 mm]) + rect(300 mm, 5 mm, center: [0, 68 mm])) & edge
+    side_ribs = (rect(4 mm, 300 mm, center: [middle.post_x, 0]) + rect(4 mm, 300 mm, center: [-middle.post_x, 0])) & edge
+    // These frame the window under the stop button, which gets hit hard.
+    window_ribs = (rect(4 mm, 60 mm, center: [34 mm, 96 mm]) + rect(4 mm, 60 mm, center: [-34 mm, 96 mm]) + rect(72 mm, 4 mm, center: [0, 95 mm])) & edge
+    pads = repeat(circle(d: 24 mm), at: mirrored([[middle.post_x, middle.post_y]], across: both))
+    band = edge - inner
+  }
+  rim = extrude(rim_plan, rim_h, down: true)
+
+  // why: the arm bolts on here with M3 screws and nuts below. Its base uses this same pattern.
+  arm_holes = hole(plate.top, at: ring(center: [0, -arm_y], d: arm_circle, count: 4, start: 45 deg), d: 3.4 mm)
+  // why: the lidar turns right below the arm. So the arm's cables lie in this channel, and go down beside a post.
+  sketch channel_plan on plate.top {
+    start = circle(d: 20 mm, center: [0, -arm_y])
+    first = slot(from: [0, -arm_y], to: [46 mm, 12 mm - arm_y], width: 11 mm)
+    second = slot(from: [46 mm, 12 mm - arm_y], to: [66 mm, 51.6 mm], width: 11 mm)
+    // The stop button's wires join them.
+    stop_wires = slot(from: [24 mm, 81 mm], to: [66 mm, 51.6 mm], width: 6 mm)
+    channel = start + first + second + stop_wires
+  }
+  channel = cut(channel_plan, depth: 2.8 mm)
+  cable_drop = hole(plate.top, at: [66 mm, 51.6 mm], d: 16 mm)
+
+  // The stop button's housing stands at the back. Its buttons reach down through this window.
+  sketch window_plan on plate.top { window = rect(52 mm, 21.5 mm, center: [1 mm, 80.75 mm], corner: 3 mm) }
+  window = cut(window_plan)
+  housing_holes = hole(plate.bottom, at: [[housing.screw_x, 61 mm, 0], [-housing.screw_x, 61 mm, 0], [housing.screw_x, 101.5 mm, 0], [-housing.screw_x, 101.5 mm, 0]], d: 3.4 mm, countersink_d: 6.6 mm)
+
+  post_holes = hole(plate.top, at: mirrored([[middle.post_x, middle.post_y]], across: both), d: 3.4 mm, countersink_d: 6.6 mm)
+
+  top_edge = chamfer(edges(plate.top, plate.sides), 1 mm)
+
+  // The name, sunk into the face that prints on the bed.
+  sketch name_plan on plate.top { name = text("LUCHS", height: 14 mm, font: bold, at: [0, -78 mm], align: center) }
+  name = cut(name_plan, depth: 0.6 mm)
+
+  frame post_screws = axis(post_holes, at: plate.top)
+  frame housing_screws = axis(housing_holes, at: plate.bottom)
+  frame deck = place(origin: [0, 0, thick], z: [0, 0, 1], x: [1, 0, 0])
+  frame first_post = place(origin: [middle.post_x, -middle.post_y, -rim_h], z: [0, 0, -1], x: [1, 0, 0])
+  frame arm_seat = place(origin: [0, -arm_y, thick], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(plate.top, at: [0, 0])
+}

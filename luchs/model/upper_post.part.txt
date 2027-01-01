@@ -1,0 +1,25 @@
+partdown 3
+part "Upper post" {
+  material "PETG"
+  color "#2f8088"
+  made by print(walls: 5, infill: 60)
+  or made by turn, material "6061-T6"
+
+  param length = 44 mm in 40..64 mm "Length"
+  param stem_r = 6 mm in 5..9 mm "Radius in the middle"
+  param end_r = 8 mm in 7..10 mm "Radius at the ends"
+
+  // Wider ends spread the load on the decks. The slopes print without supports.
+  sketch half_section on xz {
+    half = polygon([[0, 0], [end_r, 0], [end_r, 3 mm], [stem_r, 3 mm + 2 * (end_r - stem_r)], [stem_r, length - 3 mm - 2 * (end_r - stem_r)], [end_r, length - 3 mm], [end_r, length], [0, length]])
+  }
+  stem = revolve(half_section, axis: y)
+
+  // Brass threaded inserts are melted into both ends.
+  foot_hole = hole(stem.bottom, at: [0, 0], d: 4 mm, depth: 8 mm)
+  head_hole = hole(stem.top, at: [0, 0], d: 4 mm, depth: 8 mm)
+
+  frame foot = place(stem.bottom, at: [0, 0])
+  frame head = place(stem.top, at: [0, 0])
+  frame print_bed = place(stem.bottom, at: [0, 0])
+}

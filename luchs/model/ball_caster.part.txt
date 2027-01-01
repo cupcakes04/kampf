@@ -1,0 +1,23 @@
+partdown 3
+part "Ball caster" {
+  material "1018 steel"
+  color "#b9bec2"
+  bought
+  designation "Steel ball caster, 21 mm high, 50 x 32 mm plate, 39 mm hole spacing (CY-15A type)"
+
+  // rough: outside sizes are from a seller. The shape of the cup is a stand-in.
+  param height = 21 mm in 15..26 mm "Height, plate to floor"
+  let ball_d = 15.875 mm
+
+  // z points down here, from the mounting plate to the ball.
+  sketch plate_plan on xy { plate = round(circle(d: 32 mm) + slot(from: [-19.5 mm, 0], to: [19.5 mm, 0], width: 11 mm), 3 mm) }
+  plate = extrude(plate_plan, 2 mm)
+  sketch cup_section on xz { cup = polygon([[0, 1 mm], [13 mm, 1 mm], [13 mm, 9 mm], [9 mm, height - 6 mm], [0, height - 6 mm]]) }
+  cup = revolve(cup_section, axis: y)
+  sketch ball_section on xz { half = circle(d: ball_d, center: [0, height - ball_d / 2]) & rect(20 mm, 60 mm, center: [10 mm, 10 mm]) }
+  roller = revolve(ball_section, axis: y)
+  ears = hole(plate.bottom, at: [[-19.5 mm, 0], [19.5 mm, 0]], d: 4 mm)
+
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame screws = spin(place(origin: [19.5 mm, 0, 2 mm], z: [0, 0, 1]), count: 2, about: z)
+}

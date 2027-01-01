@@ -1,0 +1,11 @@
+partdown 3
+part "Threaded insert" {
+  material "360 brass"
+  color "#c9a24b"
+  bought
+  designation "M3 heat-set insert, 5 mm long"
+  // rough: drawn at the size of its hole. The real one is a little wider and melts in.
+  sketch ring_plan on xy { ring = circle(d: 4 mm) - circle(d: 3 mm) }
+  ring = extrude(ring_plan, 5 mm)
+  frame mouth = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

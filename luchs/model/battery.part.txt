@@ -1,0 +1,16 @@
+partdown 3
+part "Battery pack" {
+  material "Lithium cells" (density: 2100 kg/m3)
+  color "#3f6fb5"
+  mass 300 g
+  bought
+  designation "3S lithium-ion pack, 11.1 V, about 5 Ah, protection board 10 A or more, up to 73 x 40 x 60 mm"
+
+  // rough: six 18650 cells, two deep and three high. Measure the real pack.
+  param length = 70 mm in 55..73 mm "Length"
+  param width = 38 mm in 30..40 mm "Width"
+  param height = 56 mm in 40..60 mm "Height"
+  sketch plan on yz { cells = rect(width, height, center: [0, height / 2], corner: 9 mm) }
+  pack = extrude(plan, length, both: true)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

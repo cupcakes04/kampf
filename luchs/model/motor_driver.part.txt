@@ -1,0 +1,21 @@
+partdown 3
+part "Motor driver" {
+  material "Circuit board" (density: 1850 kg/m3)
+  color "#3d4a6b"
+  mass 20 g
+  bought
+  designation "Two-motor driver board, 12 V, 3 A per motor (Cytron MDD3A size)"
+  sketch board_plan on xy { board = rect(48.26 mm, 41.66 mm, corner: 2.5 mm) }
+  board = extrude(board_plan, 1.6 mm)
+  sketch terminal_plan on board.top { terminals = rect(8 mm, 30 mm, center: [-19.5 mm, 0]) }
+  terminals = extrude(terminal_plan, 10 mm)
+  sketch can_plan on board.top { capacitor = circle(d: 7 mm, center: [-7 mm, 0]) }
+  capacitor = extrude(can_plan, 8 mm)
+  sketch pin_plan on board.top { pins = rect(2.5 mm, 15 mm, center: [21 mm, -1 mm]) }
+  pins = extrude(pin_plan, 8.5 mm)
+  holes = hole(board.top, at: grid(center: [0, 0], count: [2, 2], step: [43.18 mm, 36.58 mm]), d: 3 mm)
+  color terminals "#3f9a5f"
+  color capacitor "#c3c8cb"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame screws = axis(holes, at: board.top)
+}

@@ -1,0 +1,16 @@
+partdown 3
+part "Relay" {
+  material "PA12"
+  color "#3d4a6b"
+  mass 32 g
+  bought
+  designation "12 V automotive relay, normally open, 30 A or more, 6.3 mm blades, without a mounting tab, body up to 30 x 30 x 28 mm"
+  // why: relays with a built-in diode were hard to find, so a separate one goes across the coil.
+  // rough: size of a common cube relay. It stands on its head, with the blades up.
+  sketch body_plan on xy { body = rect(28 mm, 28 mm, corner: 1.5 mm) }
+  body = extrude(body_plan, 26 mm)
+  sketch blade_plan on body.top { blades = rect(6.3 mm, 0.8 mm, center: [0, 9 mm]) + rect(6.3 mm, 0.8 mm, center: [0, -8 mm]) + rect(0.8 mm, 6.3 mm, center: [-8.5 mm, 0]) + rect(0.8 mm, 6.3 mm, center: [8.5 mm, 0]) }
+  blades = extrude(blade_plan, 12 mm)
+  color blades "#c9a24b"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

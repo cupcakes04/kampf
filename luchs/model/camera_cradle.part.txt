@@ -1,0 +1,45 @@
+partdown 3
+part "Camera cradle" {
+  material "PETG"
+  color "#f0a93c"
+  made by print(walls: 4, infill: 50)
+  or made by print(process: "SLS"), material "PA12"
+
+  // why: swappable, since the camera isn't chosen yet. Room for a board up to 40 x 40 mm with parts up to 10 mm high, and a lens up to 20 mm wide that ends 30 mm from the plate.
+  param plate_h = 40 mm in 38..41 mm "Height of the plate"
+  param half_w = 21.5 mm in 21.3..21.6 mm "Half the width"
+  param lug_t = 5 mm in 5..5.2 mm "Thickness of the lugs"
+
+  // z is 0 at the tilt screws, and the plate's front is 7 mm in front of them.
+  let front = -7 mm
+  let top_z = 2.2 mm
+  let mid_z = top_z - plate_h / 2
+
+  sketch plate_plan on xz(-front - 3 mm) { plate = rect(2 * half_w, plate_h, center: [0, mid_z], corner: 2 mm) }
+  plate = extrude(plate_plan, 3 mm)
+
+  // Lugs at the back turn on the screws.
+  sketch lug_plan on yz(half_w - lug_t) { lug = circle(d: 10 mm) + polygon([[front + 1 mm, -14 mm], [front + 1 mm, 2 mm], [0, 5 mm], [4.3 mm, -2.5 mm]]) }
+  lug = extrude(lug_plan, lug_t)
+  other_lug = mirror(lug, across: yz)
+  sketch way_plan on yz { way = circle(d: 4 mm) }
+  insert_ways = cut(way_plan)
+
+  // Slanted slots fit square camera boards of many sizes.
+  sketch slot_plan on xz(-front) {
+    slots = slot(from: [10 mm, mid_z + 10 mm], to: [15.5 mm, mid_z + 15.5 mm], width: 2.4 mm) + slot(from: [-10 mm, mid_z + 10 mm], to: [-15.5 mm, mid_z + 15.5 mm], width: 2.4 mm) + slot(from: [10 mm, mid_z - 10 mm], to: [17 mm, mid_z - 17 mm], width: 2.4 mm) + slot(from: [-10 mm, mid_z - 10 mm], to: [-17 mm, mid_z - 17 mm], width: 2.4 mm)
+    cable = circle(d: 16 mm, center: [0, mid_z])
+  }
+  slots = cut(slot_plan, depth: 4 mm)
+
+  // why: this edge swings back toward the battery box when the camera tilts up.
+  sketch edge_plan on yz { edge = polygon([[front + 1.2 mm, top_z + 0.5 mm], [front + 4 mm, top_z + 0.5 mm], [front + 4 mm, top_z - 5 mm]]) }
+  top_edge = cut(edge_plan, depth: 30 mm, both: true)
+
+  frame pivot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  // The ears cover the inserts, so that the screws cannot pull them out.
+  frame insert_right = place(origin: [half_w, 0, 0], z: [-1, 0, 0])
+  frame insert_left = place(origin: [-half_w, 0, 0], z: [1, 0, 0])
+  frame camera_seat = place(origin: [0, front, mid_z], z: [0, -1, 0], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, front, mid_z], z: [0, -1, 0])
+}

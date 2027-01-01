@@ -1,0 +1,1635 @@
+{
+ "title": "Build it",
+ "about": "Print, buy and assemble the robot base",
+ "show": "build",
+ "format": "4.163",
+ "before": [
+  {
+   "title": "Measure the bought parts first",
+   "note": "Do this before you print. Several sizes here are only typical.\nMotors: body up to 70 mm long without the shaft, and six face holes on a 31 mm circle. The shaft must reach 20 mm or more beyond the gearbox face.\nCouplings: 6 mm bore, and four M3 holes on a 16 mm circle.\nCasters: {ball_caster.height as length} high, with holes {caster_housing.caster_pitch as length} apart.\nBattery: up to 73 × 40 × 60 mm. Its protection board must charge and discharge through the same two wires (common port), and stop overcharging, draining too far and short circuits.\nSwitch: a round one for a {middle_deck.switch_d as length:1} hole.\nConverter: up to 55 × 50 × 20 mm with its tabs. Set the size of its mount to match.\nLidar: up to 40 mm tall, so that the arm's bolts clear it later. Its beam must be 25 mm or more above its base, or the converter blocks it.\nCharging socket: a {charge_mount.hole_d as length:1} hole. Stop button: a {stop_housing.stop_d as length:1} hole, and up to 32 mm deep. Start button: a {stop_housing.start_d as length:1} hole.\nRelay: a body up to 30 × 30 × 28 mm.\nESP32 board and motor driver: compare their holes with the pegs on the board tray.\nIf something differs, change that size in the design, then print."
+  },
+  {
+   "title": "Print one post and try an insert",
+   "note": "Print a single upper post. Heat the iron to about 230 °C and melt one brass insert into an end, until it is flush.\nIt should go in with light pressure and hold a screw firmly. If not, adjust the hole size before you print the rest."
+  }
+ ],
+ "buy": [
+  {
+   "name": "{material} filament, off-white",
+   "parts": [
+    "bottom_deck.part",
+    "middle_deck.part",
+    "top_deck.part"
+   ],
+   "note": "About {parts.mass as mass}, for the three decks",
+   "inputs": [
+    "material = PETG or ASA or ABS"
+   ]
+  },
+  {
+   "name": "{material} filament, teal",
+   "parts": [
+    "lower_post.part",
+    "upper_post.part",
+    "motor_bracket.part",
+    "caster_housing.part",
+    "battery_box.part",
+    "board_tray.part",
+    "computer_plate.part",
+    "lidar_plate.part",
+    "camera_bracket.part",
+    "charge_mount.part",
+    "converter_mount.part",
+    "relay_holder.part"
+   ],
+   "note": "About {parts.mass as mass}, for the posts, brackets and holders",
+   "inputs": [
+    "material = PETG or ASA or ABS"
+   ]
+  },
+  {
+   "name": "{material} filament, orange",
+   "parts": [
+    "wheel.part",
+    "stop_housing.part",
+    "camera_cradle.part",
+    "converter_cover.part"
+   ],
+   "note": "About {parts.mass as mass}, for the wheels, the stop button housing, the camera cradle and the terminal cover",
+   "inputs": [
+    "material = PETG or ASA or ABS"
+   ]
+  },
+  {
+   "name": "M2.5 screws and nuts, 8 to 12 mm long",
+   "note": "For the computer, the lidar and the camera. Check their hole sizes first.",
+   "count": 12
+  },
+  {
+   "name": "Spare 10 A blade fuses",
+   "note": "The same type as the one in the holder. Never fit a bigger one: the switch and the battery are only rated for 10 A.",
+   "count": 2
+  },
+  {
+   "name": "Silicone wire, 18 AWG, red and black",
+   "note": "2 m of each"
+  },
+  {
+   "name": "In-line blade fuse holder with a 3 A fuse",
+   "note": "For the charging wire",
+   "count": 1
+  },
+  {
+   "name": "In-line blade fuse holder with a 7.5 A fuse",
+   "note": "For the converter's 5 V output. The converter can give three times what the computer's lead can carry.",
+   "count": 1
+  },
+  {
+   "name": "Silicone wire, 22 AWG",
+   "note": "1 m each of three colors, for the buttons and the two measuring wires"
+  },
+  {
+   "name": "3-pin locking wire plug pair",
+   "note": "JST-SM type, so the top deck can come off. Use the half with enclosed contacts on the robot's side.",
+   "count": 1
+  },
+  {
+   "name": "Resettable fuses (PTC), 16 V or more",
+   "note": "One for each motor, as a backup to the firmware. For a motor that stalls at about 2.4 A: 0.75 A hold and 1.5 A trip. Measure the real motor's stall current for a second or two first. The trip current must be 75% of it or less, even with a nearly empty battery.",
+   "count": 2
+  },
+  {
+   "name": "Resistors, 4.7 kΩ",
+   "note": "One for each signal wire to the motor driver",
+   "count": 4
+  },
+  {
+   "name": "Resistors, 47 kΩ and 10 kΩ",
+   "note": "Two of each, so that the ESP32 can measure the battery and the motors' supply",
+   "count": 4
+  },
+  {
+   "name": "1N4007 diodes",
+   "note": "One stops the START button from feeding the motors directly. The other goes across the relay's coil.",
+   "count": 2
+  },
+  {
+   "name": "XT60 connector pair",
+   "note": "For the battery lead. Ask the seller to fit the battery's half, and it must be the one with enclosed (female) contacts.",
+   "count": 1
+  },
+  {
+   "name": "Lever wire connectors, 5-way",
+   "note": "One for plus, one for minus, one for the motors' plus, and a spare",
+   "count": 4
+  },
+  {
+   "name": "Crimp spade terminals, insulated",
+   "note": "For the switch, the fuse and the relay. Check the width of the tabs.",
+   "count": 8
+  },
+  {
+   "name": "Insulated fork terminals",
+   "note": "For the converter's screws. Match them to its screw size.",
+   "count": 4
+  },
+  {
+   "name": "Jumper wires, female to female, 20 cm",
+   "note": "For the encoders and the motor driver",
+   "count": 20
+  },
+  {
+   "name": "USB data cables, 15 to 30 cm",
+   "note": "For the ESP32, the lidar's adapter and the camera",
+   "count": 3
+  },
+  {
+   "name": "USB serial adapter for the lidar",
+   "note": "Skip it if the lidar comes with one",
+   "count": 1
+  },
+  {
+   "name": "USB-C power lead for the computer",
+   "note": "Rated 5 A, with bare wires at one end. Choose a right-angle plug if you can. Many cheap leads are only rated 3 A.",
+   "count": 1
+  },
+  {
+   "name": "12.6 V charger for 3S lithium-ion",
+   "note": "Safety-certified, constant current and constant voltage (CC/CV), 2 A. Its own plug is cut off, and the plug that comes with the charging socket goes on. Never charge with anything else.",
+   "count": 1
+  },
+  {
+   "name": "Memory card, 64 GB or larger",
+   "count": 1
+  },
+  {
+   "name": "Foam sheet, 3 to 5 mm",
+   "note": "To pack the battery firmly in its box"
+  },
+  {
+   "name": "Cable ties, heat-shrink tube and medium threadlocker",
+   "note": "Two ties for the converter should be rated for 85 °C or more"
+  }
+ ],
+ "tools": [
+  "2 mm hex key, long",
+  "Soldering iron with an M3 insert tip",
+  "Small cross-head screwdriver",
+  "Calipers",
+  "Multimeter",
+  "Wire stripper and crimping tool",
+  "Side cutters"
+ ],
+ "inputs": [
+  "240 mm <= bottom_deck.deck_d <= 250 mm",
+  "40 mm <= upper_posts.length <= 64 mm"
+ ],
+ "making": [],
+ "steps": [
+  {
+   "title": "Melt inserts into the posts",
+   "note": "The iron and the brass burn skin, and stay hot for minutes. Work in fresh air.\nSet the iron to about 230 °C. Stand an insert in the hole and let the heat sink it, with almost no push.\nStop when it is flush, then press it flat with cold metal.\nDo both ends of all eight posts.",
+   "moves": [
+    {
+     "add": "lower_foot_inserts",
+     "on": "lower_posts",
+     "from": "-z",
+     "by": "press",
+     "with": "soldering_iron"
+    },
+    {
+     "add": "lower_head_inserts",
+     "on": "lower_posts",
+     "from": "+z",
+     "by": "press",
+     "with": "soldering_iron"
+    },
+    {
+     "add": "upper_foot_inserts",
+     "on": "upper_posts",
+     "from": "-z",
+     "by": "press",
+     "with": "soldering_iron"
+    },
+    {
+     "add": "upper_head_inserts",
+     "on": "upper_posts",
+     "from": "+z",
+     "by": "press",
+     "with": "soldering_iron"
+    }
+   ]
+  },
+  {
+   "title": "Melt inserts into the brackets and housings",
+   "note": "Four go into the foot of each motor bracket.\nEach caster housing takes four at its edges and two inside the pocket.",
+   "moves": [
+    {
+     "add": "right_bracket_inserts",
+     "on": "right_bracket",
+     "from": "-z",
+     "by": "press",
+     "with": "soldering_iron"
+    },
+    {
+     "add": "left_bracket_inserts",
+     "on": "left_bracket",
+     "from": "-z",
+     "by": "press",
+     "with": "soldering_iron"
+    },
+    {
+     "add": "front_housing_inserts",
+     "on": "front_housing",
+     "from": "-z",
+     "by": "press",
+     "with": "soldering_iron"
+    },
+    {
+     "add": "front_caster_inserts",
+     "on": "front_housing",
+     "from": "-z",
+     "by": "press",
+     "with": "soldering_iron"
+    },
+    {
+     "add": "back_housing_inserts",
+     "on": "back_housing",
+     "from": "-z",
+     "by": "press",
+     "with": "soldering_iron"
+    },
+    {
+     "add": "back_caster_inserts",
+     "on": "back_housing",
+     "from": "-z",
+     "by": "press",
+     "with": "soldering_iron"
+    }
+   ]
+  },
+  {
+   "title": "Melt inserts into the holders",
+   "note": "These are the battery box, board tray, lidar plate, camera bracket, converter mount, charging plug mount and relay holder.\nOn the board tray, do the underside and the tops of the four columns.\nThe battery box takes one more from above, in the small shelf at its side.",
+   "moves": [
+    {
+     "add": "box_inserts",
+     "on": "battery_box",
+     "from": "-z",
+     "by": "press",
+     "with": "soldering_iron"
+    },
+    {
+     "add": "fuse_insert",
+     "on": "battery_box",
+     "from": "+z",
+     "by": "press",
+     "with": "soldering_iron"
+    },
+    {
+     "add": "tray_inserts",
+     "on": "board_tray",
+     "from": "-z",
+     "by": "press",
+     "with": "soldering_iron"
+    },
+    {
+     "add": "column_inserts",
+     "on": "board_tray",
+     "from": "+z",
+     "by": "press",
+     "with": "soldering_iron"
+    },
+    {
+     "add": "lidar_plate_inserts",
+     "on": "lidar_plate",
+     "from": "-z",
+     "by": "press",
+     "with": "soldering_iron"
+    },
+    {
+     "add": "charge_inserts",
+     "on": "charge_mount",
+     "from": "+z",
+     "by": "press",
+     "with": "soldering_iron"
+    },
+    {
+     "add": "relay_inserts",
+     "on": "relay_holder",
+     "from": "-z",
+     "by": "press",
+     "with": "soldering_iron"
+    },
+    {
+     "add": "camera_inserts",
+     "on": "camera_bracket",
+     "from": "+z",
+     "by": "press",
+     "with": "soldering_iron"
+    },
+    {
+     "add": "converter_inserts",
+     "on": "converter_mount",
+     "from": "-z",
+     "by": "press",
+     "with": "soldering_iron"
+    }
+   ]
+  },
+  {
+   "title": "Melt inserts into the orange parts",
+   "note": "The camera cradle takes one in the outer side of each lug. Press it flush, or the cradle won't turn.\nThe stop button housing takes four in its feet.",
+   "moves": [
+    {
+     "add": "tilt_inserts[0]",
+     "on": "camera_cradle",
+     "from": "+x",
+     "by": "press",
+     "with": "soldering_iron"
+    },
+    {
+     "add": "tilt_inserts[1]",
+     "on": "camera_cradle",
+     "from": "-x",
+     "by": "press",
+     "with": "soldering_iron"
+    },
+    {
+     "add": "housing_inserts",
+     "on": "stop_housing",
+     "from": "-z",
+     "by": "press",
+     "with": "soldering_iron"
+    }
+   ]
+  },
+  {
+   "title": "Screw the motors to their brackets",
+   "note": "Push each motor in from the inside, with its shaft nearest the foot.\nUse six M3 × 8 mm screws for each. Longer ones could reach the gears and jam the motor.",
+   "moves": [
+    {
+     "add": "right_motor",
+     "on": "right_bracket",
+     "from": "-x"
+    },
+    {
+     "add": "right_face_screws",
+     "on": "right_motor",
+     "from": "+x",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "left_motor",
+     "on": "left_bracket",
+     "from": "+x"
+    },
+    {
+     "add": "left_face_screws",
+     "on": "left_motor",
+     "from": "-x",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ],
+   "inputs": [
+    "right_face_screws.length = 8 mm"
+   ]
+  },
+  {
+   "title": "Fix the couplings to the shafts",
+   "note": "Slide each on with the flange outward, leaving {right_coupling.xmin - right_bracket.xmax as length} between it and the bracket.\nTurn its grub screw onto the flat of the shaft. Use a drop of threadlocker, and tighten it well.",
+   "moves": [
+    {
+     "add": "right_coupling",
+     "on": "right_motor",
+     "from": "+x"
+    },
+    {
+     "add": "left_coupling",
+     "on": "left_motor",
+     "from": "-x"
+    }
+   ],
+   "do": [
+    {
+     "tool": "hex_key",
+     "on": "right_coupling.grub"
+    },
+    {
+     "tool": "hex_key",
+     "on": "left_coupling.grub"
+    }
+   ]
+  },
+  {
+   "title": "Roll the tyres onto the wheels",
+   "note": "Each wheel takes two O-rings. Start one in its groove, then roll it around.\nIf a ring looks twisted, lift it and let it turn back.",
+   "moves": [
+    {
+     "add": "right_tyre_b",
+     "on": "right_wheel",
+     "from": "-x"
+    },
+    {
+     "add": "right_tyre_a",
+     "on": "right_wheel",
+     "from": "+x"
+    },
+    {
+     "add": "left_tyre_b",
+     "on": "left_wheel",
+     "from": "+x"
+    },
+    {
+     "add": "left_tyre_a",
+     "on": "left_wheel",
+     "from": "-x"
+    }
+   ]
+  },
+  {
+   "title": "Screw the casters into their housings",
+   "note": "Use two M3 × 8 mm screws for each. The ball should roll freely.",
+   "moves": [
+    {
+     "add": "front_caster",
+     "on": "front_housing",
+     "from": "-z"
+    },
+    {
+     "add": "front_caster_screws",
+     "on": "front_caster",
+     "from": "-z",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "back_caster",
+     "on": "back_housing",
+     "from": "-z"
+    },
+    {
+     "add": "back_caster_screws",
+     "on": "back_caster",
+     "from": "-z",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Screw the motors to the bottom deck",
+   "note": "The raised rim faces up, and the wheel openings are left and right.\nSet all eight M3 × 10 mm flat screws loosely from below, then tighten them.",
+   "moves": [
+    {
+     "add": "right_bracket",
+     "on": "bottom_deck",
+     "from": "+z"
+    },
+    {
+     "add": "left_bracket",
+     "on": "bottom_deck",
+     "from": "+z"
+    },
+    {
+     "add": "bracket_screws",
+     "on": "bottom_deck",
+     "from": "-z",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ],
+   "inputs": [
+    "3.5 mm <= bottom_deck.thick <= 5 mm"
+   ]
+  },
+  {
+   "title": "Add the casters and lower posts",
+   "note": "The casters hang through the front and back windows, with four flat screws each.\nEach post takes one flat screw from below.",
+   "moves": [
+    {
+     "add": "front_housing",
+     "on": "bottom_deck",
+     "from": "+z"
+    },
+    {
+     "add": "back_housing",
+     "on": "bottom_deck",
+     "from": "+z"
+    },
+    {
+     "add": "housing_screws",
+     "on": "bottom_deck",
+     "from": "-z",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "lower_posts",
+     "on": "bottom_deck",
+     "from": "+z"
+    },
+    {
+     "add": "post_screws_a",
+     "on": "bottom_deck",
+     "from": "-z",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ],
+   "inputs": [
+    "3.5 mm <= bottom_deck.thick <= 5 mm"
+   ]
+  },
+  {
+   "title": "Screw the battery box to the deck",
+   "note": "It goes at the front, with the notch for the leads at the top.\nScrew the fuse holder beside it. Leave the fuse out for now.",
+   "moves": [
+    {
+     "add": "battery_box",
+     "on": "bottom_deck",
+     "from": "+z"
+    },
+    {
+     "add": "box_screws",
+     "on": "bottom_deck",
+     "from": "-z",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "fuse_holder",
+     "on": "battery_box",
+     "from": "+z"
+    },
+    {
+     "add": "fuse_screw",
+     "on": "fuse_holder",
+     "from": "+z",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Screw the relay holder to the deck",
+   "note": "It goes at the front right, beside the battery box, with two flat screws from below.\nStand the relay in it on its head, with the blades up. Thread a cable tie through the two side slots and over the relay.\nThis relay cuts the motors when the stop button is pressed.",
+   "moves": [
+    {
+     "add": "relay_holder",
+     "on": "bottom_deck",
+     "from": "+z"
+    },
+    {
+     "add": "relay_screws",
+     "on": "bottom_deck",
+     "from": "-z",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "relay",
+     "on": "relay_holder",
+     "from": "+z"
+    }
+   ],
+   "inputs": [
+    "3.5 mm <= bottom_deck.thick <= 5 mm"
+   ]
+  },
+  {
+   "title": "Bolt the wheels on",
+   "note": "Four M3 × 10 mm screws go through each wheel into the coupling.\nAdd threadlocker. Spin the wheel: it should clear the deck all round.\nOn a flat floor, the casters should sit about {front_caster.zmin as length:1} higher than the tyres. That keeps both wheels gripping.",
+   "moves": [
+    {
+     "add": "right_wheel",
+     "on": "right_coupling",
+     "from": "+x"
+    },
+    {
+     "add": "right_wheel_screws",
+     "on": "right_wheel",
+     "from": "+x",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "left_wheel",
+     "on": "left_coupling",
+     "from": "-x"
+    },
+    {
+     "add": "left_wheel_screws",
+     "on": "left_wheel",
+     "from": "-x",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Screw the boards to the tray",
+   "note": "ESP32 in the middle, with its USB socket facing left. Motor driver on the right, seen from behind.\nThe small screws cut their own thread, so stop as soon as they are snug.\nKeep your fingers off the motor driver's test buttons once it has power: they run the motors at full speed.",
+   "moves": [
+    {
+     "add": "controller",
+     "on": "board_tray",
+     "from": "+z"
+    },
+    {
+     "add": "controller_screws",
+     "on": "controller",
+     "from": "+z",
+     "by": "screw",
+     "with": "screwdriver"
+    },
+    {
+     "add": "motor_driver",
+     "on": "board_tray",
+     "from": "+z"
+    },
+    {
+     "add": "driver_screws",
+     "on": "motor_driver",
+     "from": "+z",
+     "by": "screw",
+     "with": "screwdriver"
+    }
+   ]
+  },
+  {
+   "title": "Screw the tray to the deck",
+   "note": "It sits behind the motors. Four flat screws come from below.\nPlug the USB cable into the ESP32 now, and lead it out to the left. The computer's plate will cover it later.",
+   "moves": [
+    {
+     "add": "board_tray",
+     "on": "bottom_deck",
+     "from": "+z"
+    },
+    {
+     "add": "tray_screws",
+     "on": "bottom_deck",
+     "from": "-z",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ],
+   "inputs": [
+    "3.5 mm <= bottom_deck.thick <= 5 mm"
+   ]
+  },
+  {
+   "title": "Wire the motors and encoders",
+   "note": "Each motor has six wires. Go by the seller's labels, since colours vary.\nThe two motor wires go to the driver, one motor to each side.\nSolder a resettable fuse into one of each motor's two wires. Lead those two wires through the open space at the front right, between the camera and the post, with the lower fuse about 28 mm above the deck, and the other 20 mm above it. Turn their flat sides toward the post.\nThe fuses get very hot if they trip, so keep them in open air, at least 10 mm from plastic, other wires and the battery. Tie the wires on both sides of each fuse, so that it can't swing, but never tie the fuse itself. Don't touch them after a jam. Cover only their soldered leads.\nThey take roughly half a minute to trip, so they are only a backup. The firmware's cutoff is the real protection against a jammed motor.\nThe four encoder wires go to the ESP32: supply to 3.3 V, ground to GND, and the two signals to the pins that your firmware uses.\nNever put 5 V or 12 V on an encoder wire.",
+   "wires": [
+    {
+     "color": "red",
+     "d": "1.6 mm",
+     "from": [
+      "right_motor",
+      "4 mm",
+      "7 mm",
+      "-66 mm"
+     ],
+     "via": [
+      [
+       "42 mm",
+       "-88 mm",
+       "67 mm"
+      ],
+      [
+       "48 mm",
+       "-72 mm",
+       "70 mm"
+      ],
+      [
+       "46 mm",
+       "0 mm",
+       "72 mm"
+      ],
+      [
+       "60 mm",
+       "24 mm",
+       "60 mm"
+      ]
+     ],
+     "to": [
+      "motor_driver",
+      "-19.5 mm",
+      "-8 mm",
+      "11.6 mm"
+     ],
+     "ends": [
+      "attached",
+      "screw"
+     ]
+    },
+    {
+     "color": "black",
+     "d": "1.6 mm",
+     "from": [
+      "right_motor",
+      "2 mm",
+      "7 mm",
+      "-66 mm"
+     ],
+     "to": [
+      "motor_driver",
+      "-19.5 mm",
+      "-5 mm",
+      "11.6 mm"
+     ],
+     "ends": [
+      "attached",
+      "screw"
+     ]
+    },
+    {
+     "color": "red",
+     "d": "1.6 mm",
+     "from": [
+      "left_motor",
+      "4 mm",
+      "7 mm",
+      "-66 mm"
+     ],
+     "via": [
+      [
+       "42 mm",
+       "-88 mm",
+       "47 mm"
+      ],
+      [
+       "48 mm",
+       "-72 mm",
+       "70 mm"
+      ],
+      [
+       "46 mm",
+       "0 mm",
+       "72 mm"
+      ],
+      [
+       "60 mm",
+       "24 mm",
+       "60 mm"
+      ]
+     ],
+     "to": [
+      "motor_driver",
+      "-19.5 mm",
+      "8 mm",
+      "11.6 mm"
+     ],
+     "ends": [
+      "attached",
+      "screw"
+     ]
+    },
+    {
+     "color": "black",
+     "d": "1.6 mm",
+     "from": [
+      "left_motor",
+      "2 mm",
+      "7 mm",
+      "-66 mm"
+     ],
+     "to": [
+      "motor_driver",
+      "-19.5 mm",
+      "5 mm",
+      "11.6 mm"
+     ],
+     "ends": [
+      "attached",
+      "screw"
+     ]
+    },
+    {
+     "color": [
+      "blue",
+      "black",
+      "green",
+      "yellow"
+     ],
+     "d": "1.1 mm",
+     "from": [
+      "right_motor",
+      "-6 mm",
+      "7 mm",
+      "-66 mm"
+     ],
+     "via": [
+      [
+       "6 mm",
+       "10 mm",
+       "40 mm"
+      ],
+      [
+       "8 mm",
+       "21 mm",
+       "33 mm"
+      ]
+     ],
+     "to": [
+      "controller",
+      "10 mm",
+      "-13 mm",
+      "1.6 mm"
+     ],
+     "ends": [
+      "attached",
+      "plug"
+     ]
+    },
+    {
+     "color": [
+      "blue",
+      "black",
+      "green",
+      "yellow"
+     ],
+     "d": "1.1 mm",
+     "from": [
+      "left_motor",
+      "-6 mm",
+      "7 mm",
+      "-66 mm"
+     ],
+     "via": [
+      [
+       "-6 mm",
+       "10 mm",
+       "40 mm"
+      ],
+      [
+       "-7 mm",
+       "21 mm",
+       "33 mm"
+      ]
+     ],
+     "to": [
+      "controller",
+      "-8 mm",
+      "-13 mm",
+      "1.6 mm"
+     ],
+     "ends": [
+      "attached",
+      "plug"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Connect the ESP32 to the driver",
+   "note": "Four signal wires and one ground. Use the pins that your firmware names.\nOn an original ESP32, choose from pins 16 to 19, 21 to 23, 25 to 27, 32 and 33. Avoid 0, 2, 5, 12, 14 and 15, which can switch on by themselves while it starts.\nSolder a 4.7 kΩ resistor between each signal wire and the ground wire, near the driver, and cover them with heat-shrink. They should keep the motors off while the ESP32 starts.\nThis needs a driver that stops the motor when both of its inputs are low.\nLeave the driver's 5 V output unconnected, since the ESP32 is powered by USB.",
+   "wires": [
+    {
+     "color": [
+      "orange",
+      "yellow",
+      "green",
+      "blue",
+      "black"
+     ],
+     "d": "1.1 mm",
+     "from": [
+      "controller",
+      "10 mm",
+      "13 mm",
+      "1.6 mm"
+     ],
+     "via": [
+      [
+       "28 mm",
+       "60 mm",
+       "34 mm"
+      ],
+      [
+       "48 mm",
+       "71.5 mm",
+       "34 mm"
+      ],
+      [
+       "80 mm",
+       "71.5 mm",
+       "36 mm"
+      ]
+     ],
+     "to": [
+      "motor_driver",
+      "21 mm",
+      "-1 mm",
+      "8.5 mm"
+     ],
+     "ends": [
+      "plug",
+      "plug"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Screw the upper posts to the middle deck",
+   "note": "Its rim faces down. Do this before the deck goes on, because these screws come from below.",
+   "moves": [
+    {
+     "add": "upper_posts",
+     "on": "middle_deck",
+     "from": "+z"
+    },
+    {
+     "add": "post_screws_c",
+     "on": "middle_deck",
+     "from": "-z",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ],
+   "inputs": [
+    "3.5 mm <= middle_deck.thick <= 5 mm"
+   ]
+  },
+  {
+   "title": "Fit the lidar",
+   "note": "Fix the lidar to its plate through the slots, with its turning head over the centre of the deck.\nThe screw heads sit in the two recesses in the deck, so use heads up to 2 mm high.\nThen screw the plate down with four flat screws from below.",
+   "moves": [
+    {
+     "add": "lidar",
+     "on": "lidar_plate",
+     "from": "+z"
+    },
+    {
+     "add": "lidar_plate",
+     "on": "middle_deck",
+     "from": "+z"
+    },
+    {
+     "add": "lidar_plate_screws",
+     "on": "middle_deck",
+     "from": "-z",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Strap in the 5 V converter",
+   "note": "Its mount goes on top of the middle deck, at the left, with two flat screws from below.\nLay the converter between the low stops, with its terminals facing out to the left.\nRead the labels on its four terminals, and write down their order. It may differ from the drawing.\nPass two cable ties under it, through the slots. Pull the inner one tight over its top. Leave the outer one open until the terminal cover goes on. Keep their heads at the side, so that nothing sticks up into the lidar's view.\nIt gets warm in use, so cover nothing but its terminals, and keep wires off it.",
+   "moves": [
+    {
+     "add": "converter_mount",
+     "on": "middle_deck",
+     "from": "+z"
+    },
+    {
+     "add": "converter_screws",
+     "on": "middle_deck",
+     "from": "-z",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "converter",
+     "on": "converter_mount",
+     "from": "+z"
+    }
+   ],
+   "inputs": [
+    "3.5 mm <= middle_deck.thick <= 5 mm"
+   ]
+  },
+  {
+   "title": "Fit the camera",
+   "note": "Screw the camera to the cradle through the slanted slots, upright.\nSlide the cradle up between the bracket's ears, and hold it with a flat screw at each side. Tilt it up by 15 degrees, as far as it goes, and tighten the screws.\nThe bracket hangs under the front of the deck, in the middle, with two flat screws from above. Turn its cut-off corners to the front.\nTo change the tilt later, loosen the two side screws, and tighten them again.",
+   "moves": [
+    {
+     "add": "camera",
+     "on": "camera_cradle",
+     "from": [
+      0,
+      -0.9659,
+      0.2588
+     ]
+    },
+    {
+     "add": "camera_cradle",
+     "on": "camera_bracket",
+     "from": "-z"
+    },
+    {
+     "add": "tilt_screws[0]",
+     "on": "camera_bracket",
+     "from": "+x",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "tilt_screws[1]",
+     "on": "camera_bracket",
+     "from": "-x",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "camera_bracket",
+     "on": "middle_deck",
+     "from": "-z"
+    },
+    {
+     "add": "camera_screws",
+     "on": "middle_deck",
+     "from": "+z",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Fit the switch and the charging socket",
+   "note": "Push the switch in from above until it clicks.\nPut the charging socket through its mount from the outside, with its key slot up, and tighten the nut behind it.\nThe mount hangs under the deck at the right rear, with its label facing out. Two flat screws hold it from above.\nIf the switch has a third terminal, it is for a lamp. Leave it unconnected, because the wrong wire there shorts the battery.",
+   "moves": [
+    {
+     "add": "power_switch",
+     "on": "middle_deck",
+     "from": "+z",
+     "by": "snap"
+    },
+    {
+     "add": "charge_socket",
+     "on": "charge_mount",
+     "from": [
+      0.7934,
+      0.6088,
+      0
+     ]
+    },
+    {
+     "add": "charge_nut",
+     "on": "charge_socket",
+     "from": [
+      -0.7934,
+      -0.6088,
+      0
+     ],
+     "by": "screw",
+     "with": "wrench"
+    },
+    {
+     "add": "charge_mount",
+     "on": "middle_deck",
+     "from": "-z"
+    },
+    {
+     "add": "charge_screws",
+     "on": "middle_deck",
+     "from": "+z",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Build the stop button box",
+   "note": "Solder the wires to the buttons before you fit them. Use the stop button's normally closed contact: its two pins are joined until you press it.\nRun a wire from one stop pin to one start pin, and a second wire out from that same joint. Then run one wire out from each button's other pin. Three wires leave the box.\nPut both buttons in from outside and tighten their nuts inside. START goes beside the label.\nCrimp the three wires into the half of the 3-pin plug with open pins. The half with enclosed contacts goes on the robot's side, because one of its wires stays live.",
+   "moves": [
+    {
+     "add": "stop_button",
+     "on": "stop_housing",
+     "from": [
+      0,
+      0.7071,
+      0.7071
+     ]
+    },
+    {
+     "add": "start_button",
+     "on": "stop_housing",
+     "from": [
+      0,
+      0.7071,
+      0.7071
+     ]
+    }
+   ],
+   "inputs": [
+    "15.5 mm <= stop_housing.stop_d <= 17 mm"
+   ]
+  },
+  {
+   "title": "Wire the battery side",
+   "note": "A lithium pack can burn if its wires touch each other. Its plug should come fitted by the seller, with enclosed contacts on the battery's half. If you have bare wires, don't strip both at once: keep one taped over while you work on the other, and slide the heat-shrink on first. Keep the battery unplugged, and the fuse out, until every end is covered.\nLay the middle deck beside the robot, with enough wire to stand it there.\nPlus runs from the battery plug to the 10 A fuse, as close to the battery as you can, then to the switch, and on to the plus lever connector. That feeds the converter's input and the relay's blade 30.\nMinus goes from the battery plug to the minus lever connector, then to the converter, the motor driver and the relay's blade 85.\nThe converter's wires go up through the left front hole in the middle deck. Crimp a fork terminal on each, and screw them tight.\nTug the motor driver's minus wire: if it came loose, the motors' current would flow back through the ESP32.\nThe charging socket's plus goes through its own 3 A fuse and joins the line after the 10 A fuse, before the switch. Its minus goes to the minus connector. These contacts stay live with the switch off, so keep the cap on.\nFit the socket's plug to the charger, and check plus and minus with the multimeter before you ever join them.",
+   "moves": [
+    {
+     "add": "battery",
+     "on": "battery_box",
+     "from": "+z"
+    }
+   ],
+   "wires": [
+    {
+     "color": "red",
+     "d": "2.4 mm",
+     "from": [
+      "battery",
+      "4 mm",
+      0,
+      "56 mm"
+     ],
+     "to": [
+      "fuse_holder",
+      "-13 mm",
+      0,
+      "24 mm"
+     ],
+     "ends": [
+      "attached",
+      "plug"
+     ]
+    },
+    {
+     "color": "red",
+     "d": "2.4 mm",
+     "from": [
+      "fuse_holder",
+      "-13 mm",
+      "4 mm",
+      "24 mm"
+     ],
+     "to": [
+      "power_switch",
+      "-5 mm",
+      0,
+      "-15 mm"
+     ],
+     "ends": [
+      "plug",
+      "plug"
+     ]
+    },
+    {
+     "color": "red",
+     "d": "2.4 mm",
+     "from": [
+      "power_switch",
+      "5 mm",
+      0,
+      "-15 mm"
+     ],
+     "to": [
+      "converter",
+      "-20.5 mm",
+      "11 mm",
+      "12 mm"
+     ],
+     "ends": [
+      "plug",
+      "screw"
+     ]
+    },
+    {
+     "color": "black",
+     "d": "2.4 mm",
+     "from": [
+      "battery",
+      "-4 mm",
+      0,
+      "56 mm"
+     ],
+     "to": [
+      "converter",
+      "-20.5 mm",
+      "3.7 mm",
+      "12 mm"
+     ],
+     "ends": [
+      "attached",
+      "screw"
+     ]
+    },
+    {
+     "color": "black",
+     "d": "2.4 mm",
+     "from": [
+      "battery",
+      "-4 mm",
+      "4 mm",
+      "56 mm"
+     ],
+     "to": [
+      "motor_driver",
+      "-19.5 mm",
+      "-1.5 mm",
+      "11.6 mm"
+     ],
+     "ends": [
+      "attached",
+      "screw"
+     ]
+    },
+    {
+     "color": "red",
+     "d": "2.4 mm",
+     "from": [
+      "power_switch",
+      "5 mm",
+      "3 mm",
+      "-15 mm"
+     ],
+     "via": [
+      [
+       "66 mm",
+       "60 mm",
+       "78 mm"
+      ],
+      [
+       "80 mm",
+       "4 mm",
+       "78 mm"
+      ]
+     ],
+     "to": [
+      "relay",
+      "0 mm",
+      "9 mm",
+      "37 mm"
+     ],
+     "ends": [
+      "plug",
+      "plug"
+     ]
+    },
+    {
+     "color": "black",
+     "d": "1.6 mm",
+     "from": [
+      "relay",
+      "-8.5 mm",
+      "0 mm",
+      "37 mm"
+     ],
+     "to": [
+      "battery",
+      "-4 mm",
+      "4 mm",
+      "56 mm"
+     ],
+     "ends": [
+      "plug",
+      "attached"
+     ]
+    },
+    {
+     "color": "red",
+     "d": "1.6 mm",
+     "from": [
+      "charge_socket",
+      "2 mm",
+      0,
+      "-20 mm"
+     ],
+     "to": [
+      "power_switch",
+      "-5 mm",
+      "3 mm",
+      "-15 mm"
+     ],
+     "ends": [
+      "solder",
+      "plug"
+     ]
+    },
+    {
+     "color": "black",
+     "d": "1.6 mm",
+     "from": [
+      "charge_socket",
+      "-2 mm",
+      0,
+      "-20 mm"
+     ],
+     "to": [
+      "converter",
+      "-20.5 mm",
+      "3.7 mm",
+      "12 mm"
+     ],
+     "ends": [
+      "solder",
+      "screw"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Wire the relay and the stop box",
+   "note": "The relay feeds the motors, and later the arm. The computer isn't on it, so it stays on when you press stop.\nBlade 87 goes to the third lever connector, and from there to the motor driver's plus.\nThe box's three wires go to the relay. The start button's own wire goes to blade 30, and the stop button's own wire to blade 86. The shared wire goes to blade 87 through the diode, with the diode's stripe toward the box.\nSo START pulls the relay in, and the relay then holds itself. Pressing stop, or a broken wire, lets it drop. It should stay off until someone presses START. Cover the diode and its leads with heat-shrink.\nPress stop before you push or carry the robot: turning the motors by hand makes them generate power, which could pull the relay in.\nSolder a second 1N4007 between blades 85 and 86, with its stripe toward 86. It protects the buttons from the coil's voltage spike. Leave it out only if the relay has a built-in diode, whose plus is blade 86.\nIf the relay has a mounting tab, cut it off, or it won't stand in its holder.\nTest both diodes with the multimeter before you solder them: each should conduct only with the red probe on the end without the stripe. Afterwards, check by eye that this one's stripe faces blade 86. The meter can't tell any more, because the relay's coil is in the way. Fitted backwards, it would short the battery through the START button.",
+   "wires": [
+    {
+     "color": "red",
+     "d": "2.4 mm",
+     "from": [
+      "relay",
+      "0 mm",
+      "-8 mm",
+      "37 mm"
+     ],
+     "via": [
+      [
+       "84 mm",
+       "-10 mm",
+       "76 mm"
+      ],
+      [
+       "70 mm",
+       "24 mm",
+       "60 mm"
+      ]
+     ],
+     "to": [
+      "motor_driver",
+      "-19.5 mm",
+      "1.5 mm",
+      "11.6 mm"
+     ],
+     "ends": [
+      "plug",
+      "screw"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Add the two measuring wires",
+   "note": "They let the ESP32 see the battery's voltage, and whether the stop button has cut the motors.\nBattery: a 47 kΩ resistor from the plus lever connector to pin 34, and a 10 kΩ resistor from pin 34 to GND.\nMotors: the same from the motors' plus lever connector to pin 35.\nSolder each 47 kΩ resistor at the connector's end, so that the long wire never carries 12 V. Cover the joints with heat-shrink.\nA full battery gives about 2.2 V at the pin. Read both pins as analog inputs, because that is too low to count as a digital high.\nThese pin numbers are for an original ESP32. An S3 board needs others.",
+   "wires": [
+    {
+     "color": "yellow",
+     "d": "1.1 mm",
+     "from": [
+      "converter",
+      "-20.5 mm",
+      "11 mm",
+      "12 mm"
+     ],
+     "to": [
+      "controller",
+      "-6 mm",
+      "-13 mm",
+      "1.6 mm"
+     ],
+     "ends": [
+      "solder",
+      "plug"
+     ]
+    },
+    {
+     "color": "blue",
+     "d": "1.1 mm",
+     "from": [
+      "motor_driver",
+      "-19.5 mm",
+      "1.5 mm",
+      "11.6 mm"
+     ],
+     "to": [
+      "controller",
+      "14 mm",
+      "13 mm",
+      "1.6 mm"
+     ],
+     "ends": [
+      "solder",
+      "plug"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Check the converter's 5 V",
+   "note": "Do this before the computer is connected. Too high a voltage would destroy it.\nWith a multimeter, check that plus and minus aren't joined, and aren't swapped at any board.\nPut the fuse in, plug the battery in and switch on.\nCheck that the converter's output reads 5.0 to 5.2 V. If it doesn't, don't use it.\nThen switch off and unplug the battery."
+  },
+  {
+   "title": "Join the computer's power lead",
+   "note": "Check with the multimeter which of the lead's bare wires is plus.\nPut its wires up through the left rear hole in the middle deck. The lead must be rated for 5 A.\nFit the in-line holder with the 7.5 A fuse in the plus wire, within a few centimetres of the converter. Crimp a fork terminal on each end, and screw them into the 5 V output.\nLower the cover over the four terminals, with a wire in each slot, and pull the outer cable tie tight over it. The cover should keep fingers and loose metal off the screws.\nKeep the plug loose for later.",
+   "wires": [
+    {
+     "color": [
+      "red",
+      "black"
+     ],
+     "d": "2.4 mm",
+     "from": [
+      [
+       "converter",
+       "-20.5 mm",
+       "-3.65 mm",
+       "12 mm"
+      ],
+      [
+       "converter",
+       "-20.5 mm",
+       "-10.95 mm",
+       "12 mm"
+      ]
+     ],
+     "via": [
+      [
+       "-107 mm",
+       "-7.3 mm",
+       "103.5 mm"
+      ],
+      [
+       "-107 mm",
+       "36 mm",
+       "95 mm"
+      ]
+     ],
+     "to": [
+      "computer",
+      "-31.3 mm",
+      "-30 mm",
+      "7 mm"
+     ],
+     "ends": [
+      "screw",
+      "plug"
+     ]
+    }
+   ],
+   "moves": [
+    {
+     "add": "converter_cover",
+     "on": "converter",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Mount the computer on its plate",
+   "note": "Use four M2.5 screws and nuts through the slots, with its USB ports facing left and its power socket at the back.\nScrew the plate onto the tray's columns with four flat screws.",
+   "moves": [
+    {
+     "add": "computer",
+     "on": "computer_plate",
+     "from": "+z"
+    },
+    {
+     "add": "computer_plate",
+     "on": "board_tray",
+     "from": "+z"
+    },
+    {
+     "add": "computer_plate_screws",
+     "on": "computer_plate",
+     "from": "+z",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Connect the computer",
+   "note": "Check the power lead with the multimeter once more: 5.0 to 5.2 V, with plus and minus the right way round. Then switch off and plug it into the computer.\nUSB cables go to the ESP32, the camera and the lidar's adapter. The fourth port stays free for the arm's camera.\nThe lidar's cable goes down through the slot behind it.\nA Raspberry Pi 5 can't tell that this converter gives 5 A, and then limits its USB ports. Add the line usb_max_current_enable=1 to its config.txt, but only with a converter that is rated for the current.\nTie the cables clear of the wheels and the computer's fan.",
+   "wires": [
+    {
+     "color": "gray",
+     "d": "3.5 mm",
+     "from": [
+      "computer",
+      "45 mm",
+      "1.1 mm",
+      "13 mm"
+     ],
+     "to": [
+      "controller",
+      "-26 mm",
+      0,
+      "3 mm"
+     ],
+     "ends": [
+      "plug",
+      "plug"
+     ]
+    },
+    {
+     "color": "gray",
+     "d": "3.5 mm",
+     "from": [
+      "computer",
+      "45 mm",
+      "1.1 mm",
+      "7 mm"
+     ],
+     "to": [
+      "camera",
+      "0 mm",
+      "0 mm",
+      "3 mm"
+     ],
+     "ends": [
+      "plug",
+      "plug"
+     ]
+    },
+    {
+     "color": "gray",
+     "d": "3.5 mm",
+     "from": [
+      "computer",
+      "45 mm",
+      "19 mm",
+      "13 mm"
+     ],
+     "to": [
+      "lidar",
+      "0 mm",
+      "66 mm",
+      "8 mm"
+     ],
+     "ends": [
+      "plug",
+      "plug"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Test it with the wheels off the floor",
+   "note": "Don't press START until the firmware has all four of these: it stops when commands stop, it stops when a wheel jams, it has a watchdog, and it stays still after START until a new command comes.\nPlug the stop box in, and lay it beside you.\nThe wheels can start without warning. Stand the deck on a box, so that they spin freely. Keep fingers, hair and cables away from them.\nPlug the battery in, switch on, and check that the computer starts. The motors stay off until you press START.\nYour firmware must stop both motors if no command comes for 0.5 s, or if a driven wheel's encoder stops counting for 1 s. A jammed motor can get hot enough to soften its bracket, and the 10 A fuse won't blow. The resettable fuses are only a slow backup.\nAlso turn on the ESP32's hardware watchdog, so that it restarts if its program hangs.\nRun each motor slowly. Forward should turn both wheels forward, and each encoder should count up. If one is backward, swap its two motor wires.\nTest it while the wheels turn. First close the program that sends the commands, with the USB cable left in: the wheels should stop within 0.5 s. Then unplug one encoder signal at a time. Last, pull the ESP32's USB cable. The motors should stop each time. Don't test by holding a wheel.\nThen press the stop button while the wheels turn. They should stop, and the computer should stay on. Twist the button to release it: the wheels should stay off until you press START.\nDo that again while the computer keeps asking for speed. After START, the wheels must stay still until a new command arrives. The firmware has to see that the motors had no supply, set both outputs to zero and forget its old speed.\nCheck that the ESP32 reads the battery's voltage correctly. Below 10.8 V it should warn you. If it stays below 10.5 V for a few seconds, it should stop the motors, and the computer should shut itself down. The converter may cut out at 10 V, and a sudden power cut can damage the memory card.\nIf anything gets hot or smells, switch off and unplug the battery.\nSwitch off and unplug it when you finish."
+  },
+  {
+   "title": "Pack the battery and close the deck",
+   "note": "Tie the battery's plug at the open side between the decks, where you can reach it and pull it once the robot is closed. Check that by hand.\nFill the gaps around the battery with foam, so that it can't slide or bounce.\nLeave it unplugged. Lower the middle deck onto the posts without trapping a wire.\nDrive four flat screws from above. Don't let one fall near the battery.",
+   "moves": [
+    {
+     "add": "middle_deck",
+     "on": "lower_posts[0]",
+     "from": "+z"
+    },
+    {
+     "add": "post_screws_b",
+     "on": "middle_deck",
+     "from": "+z",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ],
+   "inputs": [
+    "3.5 mm <= middle_deck.thick <= 5 mm"
+   ]
+  },
+  {
+   "title": "Screw the stop box to the top deck",
+   "note": "Lay its wires in the narrow channel, and down through the round hole at the right. Cover the channel with tape.\nFour flat screws hold the box from below. The wires must not hang under the deck, where the lidar turns.",
+   "moves": [
+    {
+     "add": "stop_housing",
+     "on": "top_deck",
+     "from": "+z"
+    },
+    {
+     "add": "housing_screws_top",
+     "on": "top_deck",
+     "from": "-z",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ],
+   "inputs": [
+    "5 mm <= top_deck.thick <= 7 mm"
+   ]
+  },
+  {
+   "title": "Screw the top deck on",
+   "note": "LUCHS goes at the front, and the stop button at the back. Lead the box's wires down beside the right rear post, tie them to it, and join the 3-pin plug below the middle deck.\nFour longer flat screws, M3 × 16 mm, hold the deck from above.\nCheck that the switch is off, and plug the battery in now. Always unplug it before you open a deck. Test the stop button again. Do that at the start of every session, with the wheels turning slowly: a stuck relay or a short between its wires would give no other sign.\nThe four small holes in the middle are for the arm, later. Its cables lie in the wide channel. Plan its power supply first, since its servos can draw more than the 10 A fuse allows. Feed them from the relay's side, so the stop button cuts them too. An arm without power drops, so keep hands out from under it.\nTo charge, switch off and use only the 12.6 V charger with the matching plug. Charge on a hard floor that can't burn, stay nearby, and never charge while you sleep or are out.\nOnce the arm is on, keep it folded whenever the robot drives.\nThe robot can't sense stairs, so block them off before it drives.",
+   "moves": [
+    {
+     "add": "top_deck",
+     "on": "upper_posts[0]",
+     "from": "+z"
+    },
+    {
+     "add": "post_screws_d",
+     "on": "top_deck",
+     "from": "+z",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ],
+   "inputs": [
+    "5 mm <= top_deck.thick <= 7 mm"
+   ]
+  }
+ ],
+ "flexible": [
+  "right_tyre_a",
+  "right_tyre_b",
+  "left_tyre_a",
+  "left_tyre_b"
+ ]
+}

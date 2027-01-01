@@ -1,0 +1,11 @@
+partdown 3
+part "Tyre ring" {
+  material "Rubber" (density: 1200 kg/m3)
+  color "#3c4144"
+  bought
+  designation "O-ring, 80 mm outside, 5 mm thick"
+  // Drawn as fitted: stretched about 1.4%, so the wheel ends up 80.9 mm across.
+  sketch section on xz { ring = circle(d: 4.95 mm, center: [37.98 mm, 0]) }
+  ring = revolve(section, axis: y)
+  frame middle = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

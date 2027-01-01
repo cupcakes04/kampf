@@ -1,0 +1,92 @@
+partdown 3
+part "Middle deck" {
+  material "PETG"
+  color "#eceeea"
+  made by print(walls: 4, infill: 100)
+  or made by print(process: "SLS"), material "PA12"
+
+  use bottom = part("bottom_deck.part")
+  use lidar_plate = part("lidar_plate.part")
+  use camera_bracket = part("camera_bracket.part")
+  use charge_mount = part("charge_mount.part")
+  use converter_mount = part("converter_mount.part")
+
+  param thick = 4 mm in 3..6 mm "Deck thickness"
+  param rim_h = 8 mm in 4..8 mm "Depth of the rim below the deck"
+  param post_x = 83.5 mm in 80..88 mm "Upper posts, sideways"
+  param post_y = 65.3 mm in 60..70 mm "Upper posts, front to back"
+  param switch_d = 20.2 mm in 16..22 mm "Switch opening"
+  // why: one camera on the centre line, looking straight ahead. It clears the battery box behind it.
+  param camera_y = 83.5 mm in 83..85 mm "Camera plate, forward of the centre"
+
+  // The charging plug's mount hangs at the right rear, between the wheel and the post.
+  // why: the computer's USB plugs need the left side.
+  let charge_turn = -52.5 deg
+  let charge_r = 101 mm
+  let charge_at = [-charge_r * sin(charge_turn), charge_r * cos(charge_turn)]
+
+  let clear_d = 3.4 mm
+  let head_d = 6.6 mm
+
+  sketch plan on xy { outline = circle(d: bottom.deck_d) }
+  plate = extrude(plan, thick)
+
+  // The rim hangs down, so the lidar sees over the deck. It is left open above the wheels, and in front, where the tilted camera looks up past it.
+  sketch rim_plan on xy {
+    band = circle(d: bottom.deck_d) - circle(d: bottom.deck_d - 2 * bottom.rim_t) - rect(bottom.deck_d + 10 mm, 92 mm) - rect(116 mm, 60 mm, center: [0, -120 mm])
+  }
+  rim = extrude(rim_plan, rim_h, down: true)
+
+  // Cables run down beside the posts, in their shadow, so the lidar loses no extra view.
+  cable_holes = hole(plate.top, at: mirrored([[66 mm, 51.6 mm]], across: both), d: 16 mm)
+  sketch opening_plan on xy {
+    // The lidar's own cable.
+    lidar_cable = slot(from: [-5 mm, 80 mm], to: [5 mm, 80 mm], width: 10 mm)
+    // rough: hole for a common round 20 mm car switch. Measure the real one.
+    switch_cut = circle(d: switch_d, center: [0, 103 mm])
+    // Warm air from the computer's cooler leaves here.
+    vent = slot(from: [0, 74 mm], to: [0, 90 mm], width: 4 mm)
+    vents = repeat(vent, at: [[20 mm, 0], [28 mm, 0], [36 mm, 0], [44 mm, 0], [-20 mm, 0], [-28 mm, 0], [-36 mm, 0], [-44 mm, 0]])
+  }
+  openings = cut(opening_plan)
+
+  // why: the lidar's own screws come up through the slots in its plate, and their heads need this room.
+  sketch recess_plan on plate.top { recesses = rect(17 mm, 90 mm, center: [22 mm, 17 mm], corner: 4 mm) + rect(17 mm, 90 mm, center: [-22 mm, 17 mm], corner: 4 mm) }
+  recesses = cut(recess_plan, depth: 2.4 mm)
+
+  lower_holes = hole(plate.top, at: mirrored([[bottom.post_x, bottom.post_y]], across: both), d: clear_d, countersink_d: head_d)
+  // Two screws for the camera bracket.
+  let sx = camera_bracket.screw_x
+  let sy = camera_bracket.screw_y
+  camera_holes = hole(plate.top, at: [[sx, -camera_y - sy], [-sx, -camera_y - sy]], d: clear_d, countersink_d: head_d)
+  let qx = charge_mount.screw_x
+  let qy = charge_mount.screw_y
+  let charge_a = [charge_at[0] - qx * cos(charge_turn) + qy * sin(charge_turn), charge_at[1] - qx * sin(charge_turn) - qy * cos(charge_turn)]
+  let charge_b = [charge_at[0] + qx * cos(charge_turn) + qy * sin(charge_turn), charge_at[1] + qx * sin(charge_turn) - qy * cos(charge_turn)]
+  charge_holes = hole(plate.top, at: [charge_a, charge_b], d: clear_d, countersink_d: head_d)
+  upper_holes = hole(plate.bottom, at: mirrored([[post_x, post_y]], across: both), d: clear_d, countersink_d: head_d)
+  lidar_holes = hole(plate.bottom, at: [[lidar_plate.screw_x, lidar_plate.screw_y1, 0], [-lidar_plate.screw_x, lidar_plate.screw_y1, 0], [lidar_plate.screw_x, lidar_plate.screw_y2, 0], [-lidar_plate.screw_x, lidar_plate.screw_y2, 0]], d: clear_d, countersink_d: head_d)
+
+  // The 5 V converter lies above the left wheel, in open air and below the lidar's view.
+  let converter_at = [-77 mm, 0 mm]
+  converter_holes = hole(plate.bottom, at: [[converter_at[0], converter_at[1] + converter_mount.screw_y, 0], [converter_at[0], converter_at[1] - converter_mount.screw_y, 0]], d: clear_d, countersink_d: head_d)
+
+  top_edge = chamfer(edges(plate.top, plate.sides), 1 mm)
+
+  frame lower_seats = axis(lower_holes, at: plate.bottom)
+  frame lower_screws = axis(lower_holes, at: plate.top)
+  frame upper_seats = axis(upper_holes, at: plate.top)
+  frame upper_screws = axis(upper_holes, at: plate.bottom)
+  frame lidar_screws = axis(lidar_holes, at: plate.bottom)
+  frame camera_screws = axis(camera_holes, at: plate.top)
+  frame deck = place(origin: [0, 0, thick], z: [0, 0, 1], x: [1, 0, 0])
+  frame first_post = place(origin: [bottom.post_x, -bottom.post_y, 0], z: [0, 0, -1], x: [1, 0, 0])
+  frame under = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame camera_front = place(origin: [0, -camera_y, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame converter_screws = axis(converter_holes, at: plate.bottom)
+  frame converter_seat = place(origin: [converter_at[0], converter_at[1], thick], z: [0, 0, 1], x: [1, 0, 0])
+  frame switch_seat = place(origin: [0, 103 mm, thick], z: [0, 0, 1], x: [1, 0, 0])
+  frame charge_screws = axis(charge_holes, at: plate.top)
+  frame charge_under = place(origin: [charge_at[0], charge_at[1], 0], z: [0, 0, 1], x: [-cos(charge_turn), -sin(charge_turn), 0])
+  frame print_bed = place(plate.top, at: [0, 0])
+}

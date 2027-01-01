@@ -1,0 +1,24 @@
+# Memory
+
+What Claude remembers about this project. It lives here, not in Claude's hidden memory folder, so that the owner can read and correct it. One short entry per fact. Update an entry when it changes, and delete it when it's wrong.
+
+## The owner's rules
+
+- **Memory goes in this repo** (2027-01-01). Never write it to Claude's own memory folder. Facts and rules go in this file, where things stand goes in [state.md](state.md), and artifact links go in [artifacts.md](artifacts.md).
+- **Say so at once when stuck** (2027-01-01). If a picture puzzle, login or "are you human" check needs the owner, ask straight away. Don't wait quietly. The steps are in [buy/mail/README.md](buy/mail/README.md).
+- **Two sessions talk directly** (2027-01-01). WSL designs, and Windows does the shopping searches. They use [buy/mail](buy/mail/README.md), so the owner doesn't have to pass messages along.
+- **Print what can be printed, buy the rest** on Shopee, Lazada or Cytron. The owner decides what to buy. Never place orders.
+- **Before any printing,** read the "Before printing anything" table at the top of the [luchs spec](../luchs/README.md) and tell the owner, unasked, which parts to hold back. Keep that table up to date.
+
+## Facts
+
+- **Printer:** Bambu Lab A1, 256 × 256 × 256 mm. Not the A1 mini.
+- **Build order:** luchs (the wheeled base) first. greif (the arm) comes later, and its parts are bought separately. When shopping, use only the luchs list unless the owner says it's the arm's turn.
+- **Budget:** about RM 1,000 for luchs as a guide. Going over it is OK.
+- **Computer:** Raspberry Pi 5. Nothing cheaper was found in Malaysia. The owner chose 8 GB on 2027-01-01 (RM 776 at Cytron).
+- **Memory card:** the owner has a 32 GB card and plans to use it. The spec asks for 64 GB.
+- **Camera:** one front camera on luchs, not two. luchs doesn't have to follow the FYP's two-camera layout.
+- **USB hub:** none for luchs.
+- **5 V converter:** the AOKIN 15 A (52 × 48 × 19 mm) is the size that the 3D model is drawn for. It needs 10 V or more at its input.
+- **Gripper load:** 200 g is enough.
+- **Dictation:** the owner often dictates. "Looks", "loops" or "Nooks" means luchs, "grief" or "Glyph" means greif, "Raksa" means Radxa, and "FIP" means FYP.

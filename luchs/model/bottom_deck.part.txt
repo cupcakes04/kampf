@@ -1,0 +1,76 @@
+partdown 3
+part "Bottom deck" {
+  material "PETG"
+  color "#eceeea"
+  made by print(walls: 4, infill: 100)
+  or made by print(process: "SLS"), material "PA12"
+
+  use bracket = part("motor_bracket.part")
+  use housing = part("caster_housing.part")
+  use box = part("battery_box.part")
+  use tray = part("board_tray.part")
+  use relay_holder = part("relay_holder.part")
+
+  param deck_d = 240 mm in 220..250 mm "Diameter of all three decks"
+  param thick = 4 mm in 3..6 mm "Deck thickness"
+  param rim_h = 12 mm in 6..16 mm "Height of the raised rim"
+  param rim_t = 3.5 mm in 2.4..5 mm "Thickness of the rim"
+  param well_x = 90.5 mm in 88..94 mm "Inner edge of the wheel openings"
+  param well_w = 88 mm in 86..100 mm "Length of the wheel openings"
+  param post_x = 65.3 mm in 60..70 mm "Lower posts, sideways"
+  param post_y = 83.5 mm in 78..86 mm "Lower posts, front to back"
+  param caster_y = 90.5 mm in 90..91 mm "Casters, distance from the centre"
+
+  let clear_d = 3.4 mm
+  let head_d = 6.6 mm
+
+  // One round plate, open at the sides for the wheels.
+  sketch plan on xy {
+    disc = circle(d: deck_d)
+    wells = rect(60 mm, well_w, center: [well_x + 30 mm, 0]) + rect(60 mm, well_w, center: [-well_x - 30 mm, 0])
+    outline = round(disc - wells, 5 mm)
+  }
+  plate = extrude(plan, thick)
+
+  // The rim stiffens the plate and takes knocks.
+  sketch rim_plan on plate.top {
+    edge = outline()
+    band = edge - offset(edge, -rim_t)
+  }
+  rim = extrude(rim_plan, rim_h)
+
+  // The casters hang through these windows.
+  sketch window_plan on xy {
+    windows = rect(housing.window_x, housing.window_y, center: [0, caster_y], corner: 6 mm) + rect(housing.window_x, housing.window_y, center: [0, -caster_y], corner: 6 mm)
+  }
+  windows = cut(window_plan)
+
+  // All screws come from below and sit flush.
+  post_holes = hole(plate.bottom, at: mirrored([[post_x, post_y]], across: both), d: clear_d, countersink_d: head_d)
+  bracket_holes = hole(plate.bottom, at: mirrored([[bracket.screw_x1, bracket.screw_y], [bracket.screw_x2, bracket.screw_y]], across: both), d: clear_d, countersink_d: head_d)
+  housing_holes = hole(plate.bottom, at: mirrored([[housing.screw_x, caster_y + housing.screw_y], [housing.screw_x, caster_y - housing.screw_y]], across: both), d: clear_d, countersink_d: head_d)
+  box_holes = hole(plate.bottom, at: [[box.screw_x, -box.screw_y1, 0], [-box.screw_x, -box.screw_y1, 0], [box.screw_x, -box.screw_y2, 0], [-box.screw_x, -box.screw_y2, 0]], d: clear_d, countersink_d: head_d)
+  tray_holes = hole(plate.bottom, at: [[tray.col_x1, tray.col_y1, 0], [tray.col_x2, tray.col_y1, 0], [tray.col_x3, tray.col_y2, 0], [-tray.col_x3, tray.col_y2, 0]], d: clear_d, countersink_d: head_d)
+
+  // The relay for the stop button stands beside the battery.
+  let relay_at = [68.5 mm, -43 mm]
+  relay_holes = hole(plate.bottom, at: [[relay_at[0] + relay_holder.screw, relay_at[1] + relay_holder.screw, 0], [relay_at[0] - relay_holder.screw, relay_at[1] - relay_holder.screw, 0]], d: clear_d, countersink_d: head_d)
+
+  // Breaks the sharp edge that touches the bed.
+  foot_edge = chamfer(edges(plate.bottom, plate.sides), 0.8 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame deck = place(origin: [0, 0, thick], z: [0, 0, 1], x: [1, 0, 0])
+  frame deck_turned = place(origin: [0, 0, thick], z: [0, 0, 1], x: [-1, 0, 0])
+  frame post_seats = axis(post_holes, at: plate.top)
+  frame post_screws = axis(post_holes, at: plate.bottom)
+  frame bracket_screws = axis(bracket_holes, at: plate.bottom)
+  frame housing_screws = axis(housing_holes, at: plate.bottom)
+  frame box_screws = axis(box_holes, at: plate.bottom)
+  frame tray_screws = axis(tray_holes, at: plate.bottom)
+  frame relay_screws = axis(relay_holes, at: plate.bottom)
+  frame relay_seat = place(origin: [relay_at[0], relay_at[1], thick], z: [0, 0, 1], x: [1, 0, 0])
+  frame caster_front = place(origin: [0, -caster_y, thick], z: [0, 0, 1], x: [1, 0, 0])
+  frame caster_back = place(origin: [0, caster_y, thick], z: [0, 0, 1], x: [-1, 0, 0])
+  frame print_bed = place(plate.bottom, at: [0, 0])
+}

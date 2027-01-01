@@ -1,0 +1,41 @@
+partdown 3
+part "Computer plate" {
+  material "PETG"
+  color "#2f8088"
+  made by print(walls: 4, infill: 40)
+  or made by laser, material "Acrylic" (density: 1180 kg/m3)
+
+  use tray = part("board_tray.part")
+
+  // why: swappable, in case another computer replaces the Raspberry Pi 5. Room above is 100 x 75 x 30 mm.
+  param thick = 3 mm in 2.5..4 mm "Thickness"
+  param mid_y = 59 mm in 58..60 mm "Middle of the computer"
+  param row_a = 24.5 mm in 22..26 mm "Outer slots, off the middle"
+  param row_b = 17.5 mm in 12..19 mm "Inner slots, off the middle"
+
+  sketch plan on xy { outline = rect(108 mm, 76 mm, center: [0, mid_y], corner: 5 mm) }
+  plate = extrude(plan, thick)
+
+  // Screws slide along these slots, so boards of several sizes fit.
+  sketch slot_plan on xy {
+    right_slot = slot(from: [14 mm, 0], to: [47 mm, 0], width: 2.9 mm)
+    left_slot = slot(from: [-47 mm, 0], to: [-14 mm, 0], width: 2.9 mm)
+    slots = repeat(right_slot + left_slot, at: [[0, mid_y - row_a], [0, mid_y + row_a], [0, mid_y - row_b], [0, mid_y + row_b]])
+  }
+  slots = cut(slot_plan)
+
+  // Air reaches the board from below.
+  sketch vent_plan on xy {
+    vent = slot(from: [0, mid_y - 11 mm], to: [0, mid_y + 11 mm], width: 5 mm)
+    vents = repeat(vent, at: row(from: [-45 mm, 0], to: [45 mm, 0], count: 10))
+  }
+  vents = cut(vent_plan)
+
+  column_holes = hole(plate.top, at: [[tray.col_x1, tray.col_y1], [tray.col_x2, tray.col_y1], [tray.col_x3, tray.col_y2], [-tray.col_x3, tray.col_y2]], d: 3.4 mm, countersink_d: 6.6 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame screws = axis(column_holes, at: plate.top)
+  // why: the USB ports face left. On the right, their plugs would hit the back post.
+  frame computer_seat = place(origin: [0, mid_y, thick], z: [0, 0, 1], x: [-1, 0, 0])
+  frame print_bed = place(plate.bottom, at: [0, mid_y])
+}

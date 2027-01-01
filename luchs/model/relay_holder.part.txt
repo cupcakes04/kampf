@@ -1,0 +1,30 @@
+partdown 3
+part "Relay holder" {
+  material "PETG"
+  color "#2f8088"
+  made by print(walls: 4, infill: 30)
+  or made by print(process: "SLS"), material "PA12"
+
+  param inside = 30.5 mm in 28..30.5 mm "Inside width"
+  param wall = 2.5 mm in 2..2.5 mm "Wall thickness"
+  param height = 27 mm in 20..32 mm "Height"
+  param floor_t = 7 mm in 7..9 mm "Floor thickness"
+  param screw = 9 mm in 7..10 mm "Screws, off the middle"
+
+  // The relay stands in here on its head. A cable tie through the side slots holds it down.
+  sketch plan on xy { outline = rect(inside + 2 * wall, inside + 2 * wall, corner: 3 mm) }
+  block = extrude(plan, height)
+  sketch inside_plan on block.top { pocket = rect(inside, inside, corner: 1 mm) }
+  pocket = cut(inside_plan, depth: height - floor_t)
+  inserts = hole(block.bottom, at: [[screw, screw, 0], [-screw, -screw, 0]], d: 4 mm, depth: 6 mm)
+  sketch tie_plan on xz { tie = rect(5 mm, 3 mm, center: [0, floor_t + 4 mm]) }
+  tie_slots = cut(tie_plan)
+  // Lets warm air out.
+  sketch vent_plan on yz { vents = slot(from: [-8 mm, floor_t + 4 mm], to: [-8 mm, height - 5 mm], width: 4 mm) + slot(from: [0, floor_t + 4 mm], to: [0, height - 5 mm], width: 4 mm) + slot(from: [8 mm, floor_t + 4 mm], to: [8 mm, height - 5 mm], width: 4 mm) }
+  vents = cut(vent_plan)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame screw_inserts = axis(inserts, at: block.bottom)
+  frame relay_seat = place(origin: [0, 0, floor_t], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(block.bottom, at: [0, 0])
+}

@@ -1,0 +1,642 @@
+{
+ "title": "Try it",
+ "show": "world",
+ "format": "4.163",
+ "physics": 8,
+ "result": "simulated",
+ "place": "living_room",
+ "design": {
+  "at": [
+   "-540 mm",
+   "-150 mm",
+   0
+  ]
+ },
+ "joints": {
+  "right_drive": {
+   "sound": "motor"
+  },
+  "left_drive": {
+   "sound": "motor"
+  }
+ },
+ "props": {
+  "hit_m100": {
+   "on": "bottom_deck",
+   "at": [
+    "-118.2 mm",
+    "20.8 mm",
+    "-12 mm"
+   ],
+   "opacity": 0,
+   "shapes": [
+    {
+     "cylinder": [
+      "20 mm",
+      "1.2 mm"
+     ],
+     "color": "#ff3b30",
+     "finish": "glow",
+     "ghost": true
+    }
+   ]
+  },
+  "hit_m75": {
+   "on": "bottom_deck",
+   "at": [
+    "-115.9 mm",
+    "-31.1 mm",
+    "-12 mm"
+   ],
+   "opacity": 0,
+   "shapes": [
+    {
+     "cylinder": [
+      "20 mm",
+      "1.2 mm"
+     ],
+     "color": "#ff3b30",
+     "finish": "glow",
+     "ghost": true
+    }
+   ]
+  },
+  "hit_m50": {
+   "on": "bottom_deck",
+   "at": [
+    "-91.9 mm",
+    "-77.1 mm",
+    "-12 mm"
+   ],
+   "opacity": 0,
+   "shapes": [
+    {
+     "cylinder": [
+      "20 mm",
+      "1.2 mm"
+     ],
+     "color": "#ff3b30",
+     "finish": "glow",
+     "ghost": true
+    }
+   ]
+  },
+  "hit_m25": {
+   "on": "bottom_deck",
+   "at": [
+    "-50.7 mm",
+    "-108.8 mm",
+    "-12 mm"
+   ],
+   "opacity": 0,
+   "shapes": [
+    {
+     "cylinder": [
+      "20 mm",
+      "1.2 mm"
+     ],
+     "color": "#ff3b30",
+     "finish": "glow",
+     "ghost": true
+    }
+   ]
+  },
+  "hit_p0": {
+   "on": "bottom_deck",
+   "at": [
+    "0.0 mm",
+    "-120.0 mm",
+    "-12 mm"
+   ],
+   "opacity": 0,
+   "shapes": [
+    {
+     "cylinder": [
+      "20 mm",
+      "1.2 mm"
+     ],
+     "color": "#ff3b30",
+     "finish": "glow",
+     "ghost": true
+    }
+   ]
+  },
+  "hit_p25": {
+   "on": "bottom_deck",
+   "at": [
+    "50.7 mm",
+    "-108.8 mm",
+    "-12 mm"
+   ],
+   "opacity": 0,
+   "shapes": [
+    {
+     "cylinder": [
+      "20 mm",
+      "1.2 mm"
+     ],
+     "color": "#ff3b30",
+     "finish": "glow",
+     "ghost": true
+    }
+   ]
+  },
+  "hit_p50": {
+   "on": "bottom_deck",
+   "at": [
+    "91.9 mm",
+    "-77.1 mm",
+    "-12 mm"
+   ],
+   "opacity": 0,
+   "shapes": [
+    {
+     "cylinder": [
+      "20 mm",
+      "1.2 mm"
+     ],
+     "color": "#ff3b30",
+     "finish": "glow",
+     "ghost": true
+    }
+   ]
+  },
+  "hit_p75": {
+   "on": "bottom_deck",
+   "at": [
+    "115.9 mm",
+    "-31.1 mm",
+    "-12 mm"
+   ],
+   "opacity": 0,
+   "shapes": [
+    {
+     "cylinder": [
+      "20 mm",
+      "1.2 mm"
+     ],
+     "color": "#ff3b30",
+     "finish": "glow",
+     "ghost": true
+    }
+   ]
+  },
+  "hit_p100": {
+   "on": "bottom_deck",
+   "at": [
+    "118.2 mm",
+    "20.8 mm",
+    "-12 mm"
+   ],
+   "opacity": 0,
+   "shapes": [
+    {
+     "cylinder": [
+      "20 mm",
+      "1.2 mm"
+     ],
+     "color": "#ff3b30",
+     "finish": "glow",
+     "ghost": true
+    }
+   ]
+  },
+  "pad_a": {
+   "at": [
+    "-540 mm",
+    "-150 mm",
+    "0.8 mm"
+   ],
+   "fixed": true,
+   "shapes": [
+    {
+     "cylinder": [
+      "290 mm",
+      "1.2 mm"
+     ],
+     "color": "#1f8a8a",
+     "material": "rubber",
+     "ghost": true
+    }
+   ]
+  },
+  "pad_b": {
+   "at": [
+    "560 mm",
+    "-170 mm",
+    "0.8 mm"
+   ],
+   "fixed": true,
+   "shapes": [
+    {
+     "cylinder": [
+      "290 mm",
+      "1.2 mm"
+     ],
+     "color": "#e08a2c",
+     "material": "rubber",
+     "ghost": true
+    }
+   ]
+  },
+  "bag": {
+   "model": "backpack",
+   "at": [
+    "-70 mm",
+    "40 mm",
+    0
+   ],
+   "turn": [
+    0,
+    0,
+    "15 deg"
+   ]
+  },
+  "ball": {
+   "model": "soccer_ball",
+   "at": [
+    "250 mm",
+    "20 mm",
+    0
+   ]
+  },
+  "box": {
+   "model": "carton",
+   "size": [
+    "200 mm",
+    "170 mm",
+    "190 mm"
+   ],
+   "mass": "600 g",
+   "at": [
+    "560 mm",
+    "300 mm",
+    0
+   ],
+   "turn": [
+    0,
+    0,
+    "20 deg"
+   ]
+  }
+ },
+ "actors": {
+  "cat": {
+   "model": "cat",
+   "at": [
+    "-330 mm",
+    "800 mm",
+    0
+   ],
+   "facing": "-65 deg",
+   "pose": "sit"
+  }
+ },
+ "electronics": {
+  "sensors": {
+   "dm100": {
+    "distance": [
+     "design",
+     "-118.2 mm",
+     "20.8 mm",
+     "118 mm"
+    ],
+    "toward": [
+     -0.9848,
+     0.1736,
+     0
+    ],
+    "beam": "24 deg",
+    "reach": "530 mm"
+   },
+   "dm75": {
+    "distance": [
+     "design",
+     "-115.9 mm",
+     "-31.1 mm",
+     "118 mm"
+    ],
+    "toward": [
+     -0.9659,
+     -0.2588,
+     0
+    ],
+    "beam": "24 deg",
+    "reach": "530 mm"
+   },
+   "dm50": {
+    "distance": [
+     "design",
+     "-91.9 mm",
+     "-77.1 mm",
+     "118 mm"
+    ],
+    "toward": [
+     -0.766,
+     -0.6428,
+     0
+    ],
+    "beam": "24 deg",
+    "reach": "530 mm"
+   },
+   "dm25": {
+    "distance": [
+     "design",
+     "-50.7 mm",
+     "-108.8 mm",
+     "118 mm"
+    ],
+    "toward": [
+     -0.4226,
+     -0.9063,
+     0
+    ],
+    "beam": "24 deg",
+    "reach": "530 mm"
+   },
+   "dp0": {
+    "distance": [
+     "design",
+     "0.0 mm",
+     "-120.0 mm",
+     "118 mm"
+    ],
+    "toward": [
+     0.0,
+     -1.0,
+     0
+    ],
+    "beam": "24 deg",
+    "reach": "530 mm"
+   },
+   "dp25": {
+    "distance": [
+     "design",
+     "50.7 mm",
+     "-108.8 mm",
+     "118 mm"
+    ],
+    "toward": [
+     0.4226,
+     -0.9063,
+     0
+    ],
+    "beam": "24 deg",
+    "reach": "530 mm"
+   },
+   "dp50": {
+    "distance": [
+     "design",
+     "91.9 mm",
+     "-77.1 mm",
+     "118 mm"
+    ],
+    "toward": [
+     0.766,
+     -0.6428,
+     0
+    ],
+    "beam": "24 deg",
+    "reach": "530 mm"
+   },
+   "dp75": {
+    "distance": [
+     "design",
+     "115.9 mm",
+     "-31.1 mm",
+     "118 mm"
+    ],
+    "toward": [
+     0.9659,
+     -0.2588,
+     0
+    ],
+    "beam": "24 deg",
+    "reach": "530 mm"
+   },
+   "dp100": {
+    "distance": [
+     "design",
+     "118.2 mm",
+     "20.8 mm",
+     "118 mm"
+    ],
+    "toward": [
+     0.9848,
+     0.1736,
+     0
+    ],
+    "beam": "24 deg",
+    "reach": "530 mm"
+   },
+   "a1": {
+    "track": "pad_a",
+    "from": [
+     "design",
+     0,
+     0,
+     0
+    ]
+   },
+   "b1": {
+    "track": "pad_b",
+    "from": [
+     "design",
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  "loop": {
+   "gx": "if(leg > 0, a1.x, b1.x) / 1 m",
+   "gy": "if(leg > 0, a1.y, b1.y) / 1 m",
+   "far": "sqrt(gx^2 + gy^2)",
+   "bear": "atan2(gx, 0 - gy) / 1 deg",
+   "aim": "clamp(bear, -90, 90)",
+   "there": "far < 0.06",
+   "leg": "if(held(there) > 1.2 s, 1 - leg, leg)",
+   "fm90": "clamp(min(min(min(min(9, if((dm100 / 1 m + 0.12) * 0.1736 < 0.17, (dm100 / 1 m + 0.12) * 0.9848 - 0.12, 9)), if((dm75 / 1 m + 0.12) * 0.2588 < 0.17, (dm75 / 1 m + 0.12) * 0.9659 - 0.12, 9)), if((dm50 / 1 m + 0.12) * 0.6428 < 0.17, (dm50 / 1 m + 0.12) * 0.7660 - 0.12, 9)), if((dm25 / 1 m + 0.12) * 0.9063 < 0.17, (dm25 / 1 m + 0.12) * 0.4226 - 0.12, 9)), 0, min(0.4, far))",
+   "cm90": "abs(aim - -90) + 320 * (1 - fm90 / min(0.4, far + 0.001)) + 0.35 * abs(pick - -90)",
+   "fm75": "clamp(min(min(min(min(min(9, if((dm100 / 1 m + 0.12) * 0.4226 < 0.17, (dm100 / 1 m + 0.12) * 0.9063 - 0.12, 9)), dm75 / 1 m), if((dm50 / 1 m + 0.12) * 0.4226 < 0.17, (dm50 / 1 m + 0.12) * 0.9063 - 0.12, 9)), if((dm25 / 1 m + 0.12) * 0.7660 < 0.17, (dm25 / 1 m + 0.12) * 0.6428 - 0.12, 9)), if((dp0 / 1 m + 0.12) * 0.9659 < 0.17, (dp0 / 1 m + 0.12) * 0.2588 - 0.12, 9)), 0, min(0.4, far))",
+   "cm75": "abs(aim - -75) + 320 * (1 - fm75 / min(0.4, far + 0.001)) + 0.35 * abs(pick - -75)",
+   "fm60": "clamp(min(min(min(min(min(9, if((dm100 / 1 m + 0.12) * 0.6428 < 0.17, (dm100 / 1 m + 0.12) * 0.7660 - 0.12, 9)), if((dm75 / 1 m + 0.12) * 0.2588 < 0.17, (dm75 / 1 m + 0.12) * 0.9659 - 0.12, 9)), if((dm50 / 1 m + 0.12) * 0.1736 < 0.17, (dm50 / 1 m + 0.12) * 0.9848 - 0.12, 9)), if((dm25 / 1 m + 0.12) * 0.5736 < 0.17, (dm25 / 1 m + 0.12) * 0.8192 - 0.12, 9)), if((dp0 / 1 m + 0.12) * 0.8660 < 0.17, (dp0 / 1 m + 0.12) * 0.5000 - 0.12, 9)), 0, min(0.4, far))",
+   "cm60": "abs(aim - -60) + 320 * (1 - fm60 / min(0.4, far + 0.001)) + 0.35 * abs(pick - -60)",
+   "fm45": "clamp(min(min(min(min(min(min(9, if((dm100 / 1 m + 0.12) * 0.8192 < 0.17, (dm100 / 1 m + 0.12) * 0.5736 - 0.12, 9)), if((dm75 / 1 m + 0.12) * 0.5000 < 0.17, (dm75 / 1 m + 0.12) * 0.8660 - 0.12, 9)), if((dm50 / 1 m + 0.12) * 0.0872 < 0.17, (dm50 / 1 m + 0.12) * 0.9962 - 0.12, 9)), if((dm25 / 1 m + 0.12) * 0.3420 < 0.17, (dm25 / 1 m + 0.12) * 0.9397 - 0.12, 9)), if((dp0 / 1 m + 0.12) * 0.7071 < 0.17, (dp0 / 1 m + 0.12) * 0.7071 - 0.12, 9)), if((dp25 / 1 m + 0.12) * 0.9397 < 0.17, (dp25 / 1 m + 0.12) * 0.3420 - 0.12, 9)), 0, min(0.4, far))",
+   "cm45": "abs(aim - -45) + 320 * (1 - fm45 / min(0.4, far + 0.001)) + 0.35 * abs(pick - -45)",
+   "fm30": "clamp(min(min(min(min(min(min(min(9, if((dm100 / 1 m + 0.12) * 0.9397 < 0.17, (dm100 / 1 m + 0.12) * 0.3420 - 0.12, 9)), if((dm75 / 1 m + 0.12) * 0.7071 < 0.17, (dm75 / 1 m + 0.12) * 0.7071 - 0.12, 9)), if((dm50 / 1 m + 0.12) * 0.3420 < 0.17, (dm50 / 1 m + 0.12) * 0.9397 - 0.12, 9)), if((dm25 / 1 m + 0.12) * 0.0872 < 0.17, (dm25 / 1 m + 0.12) * 0.9962 - 0.12, 9)), if((dp0 / 1 m + 0.12) * 0.5000 < 0.17, (dp0 / 1 m + 0.12) * 0.8660 - 0.12, 9)), if((dp25 / 1 m + 0.12) * 0.8192 < 0.17, (dp25 / 1 m + 0.12) * 0.5736 - 0.12, 9)), if((dp50 / 1 m + 0.12) * 0.9848 < 0.17, (dp50 / 1 m + 0.12) * 0.1736 - 0.12, 9)), 0, min(0.4, far))",
+   "cm30": "abs(aim - -30) + 320 * (1 - fm30 / min(0.4, far + 0.001)) + 0.35 * abs(pick - -30)",
+   "fm15": "clamp(min(min(min(min(min(min(9, if((dm75 / 1 m + 0.12) * 0.8660 < 0.17, (dm75 / 1 m + 0.12) * 0.5000 - 0.12, 9)), if((dm50 / 1 m + 0.12) * 0.5736 < 0.17, (dm50 / 1 m + 0.12) * 0.8192 - 0.12, 9)), if((dm25 / 1 m + 0.12) * 0.1736 < 0.17, (dm25 / 1 m + 0.12) * 0.9848 - 0.12, 9)), if((dp0 / 1 m + 0.12) * 0.2588 < 0.17, (dp0 / 1 m + 0.12) * 0.9659 - 0.12, 9)), if((dp25 / 1 m + 0.12) * 0.6428 < 0.17, (dp25 / 1 m + 0.12) * 0.7660 - 0.12, 9)), if((dp50 / 1 m + 0.12) * 0.9063 < 0.17, (dp50 / 1 m + 0.12) * 0.4226 - 0.12, 9)), 0, min(0.4, far))",
+   "cm15": "abs(aim - -15) + 320 * (1 - fm15 / min(0.4, far + 0.001)) + 0.35 * abs(pick - -15)",
+   "fp0": "clamp(min(min(min(min(min(min(min(9, if((dm75 / 1 m + 0.12) * 0.9659 < 0.17, (dm75 / 1 m + 0.12) * 0.2588 - 0.12, 9)), if((dm50 / 1 m + 0.12) * 0.7660 < 0.17, (dm50 / 1 m + 0.12) * 0.6428 - 0.12, 9)), if((dm25 / 1 m + 0.12) * 0.4226 < 0.17, (dm25 / 1 m + 0.12) * 0.9063 - 0.12, 9)), dp0 / 1 m), if((dp25 / 1 m + 0.12) * 0.4226 < 0.17, (dp25 / 1 m + 0.12) * 0.9063 - 0.12, 9)), if((dp50 / 1 m + 0.12) * 0.7660 < 0.17, (dp50 / 1 m + 0.12) * 0.6428 - 0.12, 9)), if((dp75 / 1 m + 0.12) * 0.9659 < 0.17, (dp75 / 1 m + 0.12) * 0.2588 - 0.12, 9)), 0, min(0.4, far))",
+   "cp0": "abs(aim - 0) + 320 * (1 - fp0 / min(0.4, far + 0.001)) + 0.35 * abs(pick - 0)",
+   "fp15": "clamp(min(min(min(min(min(min(9, if((dm50 / 1 m + 0.12) * 0.9063 < 0.17, (dm50 / 1 m + 0.12) * 0.4226 - 0.12, 9)), if((dm25 / 1 m + 0.12) * 0.6428 < 0.17, (dm25 / 1 m + 0.12) * 0.7660 - 0.12, 9)), if((dp0 / 1 m + 0.12) * 0.2588 < 0.17, (dp0 / 1 m + 0.12) * 0.9659 - 0.12, 9)), if((dp25 / 1 m + 0.12) * 0.1736 < 0.17, (dp25 / 1 m + 0.12) * 0.9848 - 0.12, 9)), if((dp50 / 1 m + 0.12) * 0.5736 < 0.17, (dp50 / 1 m + 0.12) * 0.8192 - 0.12, 9)), if((dp75 / 1 m + 0.12) * 0.8660 < 0.17, (dp75 / 1 m + 0.12) * 0.5000 - 0.12, 9)), 0, min(0.4, far))",
+   "cp15": "abs(aim - 15) + 320 * (1 - fp15 / min(0.4, far + 0.001)) + 0.35 * abs(pick - 15)",
+   "fp30": "clamp(min(min(min(min(min(min(min(9, if((dm50 / 1 m + 0.12) * 0.9848 < 0.17, (dm50 / 1 m + 0.12) * 0.1736 - 0.12, 9)), if((dm25 / 1 m + 0.12) * 0.8192 < 0.17, (dm25 / 1 m + 0.12) * 0.5736 - 0.12, 9)), if((dp0 / 1 m + 0.12) * 0.5000 < 0.17, (dp0 / 1 m + 0.12) * 0.8660 - 0.12, 9)), if((dp25 / 1 m + 0.12) * 0.0872 < 0.17, (dp25 / 1 m + 0.12) * 0.9962 - 0.12, 9)), if((dp50 / 1 m + 0.12) * 0.3420 < 0.17, (dp50 / 1 m + 0.12) * 0.9397 - 0.12, 9)), if((dp75 / 1 m + 0.12) * 0.7071 < 0.17, (dp75 / 1 m + 0.12) * 0.7071 - 0.12, 9)), if((dp100 / 1 m + 0.12) * 0.9397 < 0.17, (dp100 / 1 m + 0.12) * 0.3420 - 0.12, 9)), 0, min(0.4, far))",
+   "cp30": "abs(aim - 30) + 320 * (1 - fp30 / min(0.4, far + 0.001)) + 0.35 * abs(pick - 30)",
+   "fp45": "clamp(min(min(min(min(min(min(9, if((dm25 / 1 m + 0.12) * 0.9397 < 0.17, (dm25 / 1 m + 0.12) * 0.3420 - 0.12, 9)), if((dp0 / 1 m + 0.12) * 0.7071 < 0.17, (dp0 / 1 m + 0.12) * 0.7071 - 0.12, 9)), if((dp25 / 1 m + 0.12) * 0.3420 < 0.17, (dp25 / 1 m + 0.12) * 0.9397 - 0.12, 9)), if((dp50 / 1 m + 0.12) * 0.0872 < 0.17, (dp50 / 1 m + 0.12) * 0.9962 - 0.12, 9)), if((dp75 / 1 m + 0.12) * 0.5000 < 0.17, (dp75 / 1 m + 0.12) * 0.8660 - 0.12, 9)), if((dp100 / 1 m + 0.12) * 0.8192 < 0.17, (dp100 / 1 m + 0.12) * 0.5736 - 0.12, 9)), 0, min(0.4, far))",
+   "cp45": "abs(aim - 45) + 320 * (1 - fp45 / min(0.4, far + 0.001)) + 0.35 * abs(pick - 45)",
+   "fp60": "clamp(min(min(min(min(min(9, if((dp0 / 1 m + 0.12) * 0.8660 < 0.17, (dp0 / 1 m + 0.12) * 0.5000 - 0.12, 9)), if((dp25 / 1 m + 0.12) * 0.5736 < 0.17, (dp25 / 1 m + 0.12) * 0.8192 - 0.12, 9)), if((dp50 / 1 m + 0.12) * 0.1736 < 0.17, (dp50 / 1 m + 0.12) * 0.9848 - 0.12, 9)), if((dp75 / 1 m + 0.12) * 0.2588 < 0.17, (dp75 / 1 m + 0.12) * 0.9659 - 0.12, 9)), if((dp100 / 1 m + 0.12) * 0.6428 < 0.17, (dp100 / 1 m + 0.12) * 0.7660 - 0.12, 9)), 0, min(0.4, far))",
+   "cp60": "abs(aim - 60) + 320 * (1 - fp60 / min(0.4, far + 0.001)) + 0.35 * abs(pick - 60)",
+   "fp75": "clamp(min(min(min(min(min(9, if((dp0 / 1 m + 0.12) * 0.9659 < 0.17, (dp0 / 1 m + 0.12) * 0.2588 - 0.12, 9)), if((dp25 / 1 m + 0.12) * 0.7660 < 0.17, (dp25 / 1 m + 0.12) * 0.6428 - 0.12, 9)), if((dp50 / 1 m + 0.12) * 0.4226 < 0.17, (dp50 / 1 m + 0.12) * 0.9063 - 0.12, 9)), dp75 / 1 m), if((dp100 / 1 m + 0.12) * 0.4226 < 0.17, (dp100 / 1 m + 0.12) * 0.9063 - 0.12, 9)), 0, min(0.4, far))",
+   "cp75": "abs(aim - 75) + 320 * (1 - fp75 / min(0.4, far + 0.001)) + 0.35 * abs(pick - 75)",
+   "fp90": "clamp(min(min(min(min(9, if((dp25 / 1 m + 0.12) * 0.9063 < 0.17, (dp25 / 1 m + 0.12) * 0.4226 - 0.12, 9)), if((dp50 / 1 m + 0.12) * 0.6428 < 0.17, (dp50 / 1 m + 0.12) * 0.7660 - 0.12, 9)), if((dp75 / 1 m + 0.12) * 0.2588 < 0.17, (dp75 / 1 m + 0.12) * 0.9659 - 0.12, 9)), if((dp100 / 1 m + 0.12) * 0.1736 < 0.17, (dp100 / 1 m + 0.12) * 0.9848 - 0.12, 9)), 0, min(0.4, far))",
+   "cp90": "abs(aim - 90) + 320 * (1 - fp90 / min(0.4, far + 0.001)) + 0.35 * abs(pick - 90)",
+   "best": "min(min(min(min(min(min(min(min(min(min(min(min(cm90, cm75), cm60), cm45), cm30), cm15), cp0), cp15), cp30), cp45), cp60), cp75), cp90)",
+   "pick": "if(cm90 <= best, -90, if(cm75 <= best, -75, if(cm60 <= best, -60, if(cm45 <= best, -45, if(cm30 <= best, -30, if(cm15 <= best, -15, if(cp0 <= best, 0, if(cp15 <= best, 15, if(cp30 <= best, 30, if(cp45 <= best, 45, if(cp60 <= best, 60, if(cp75 <= best, 75, 90))))))))))))",
+   "want": "if(abs(pick - aim) < 9, aim, pick)",
+   "jam": "(abs(vgo) < 0.03) * (abs(want) < 12) * not(there)",
+   "free": "if(held(jam) > 1.5 s, 1.6, max(0, free - 0.01))",
+   "turn": "if(free > 0, 95, clamp(2.6 * want, -95, 95)) * not(there)",
+   "ahead": "0.3 * clamp(fp0 / 0.22, 0, 1) * clamp(1 - abs(want) / 50, 0, 1) * clamp(far / 0.2, 0.25, 1) * not(there)",
+   "vgo": "vgo + clamp(ahead - vgo, -0.005, 0.005)",
+   "vl": "(vgo - turn * 0.001745) / 0.0405 * 57.2958",
+   "vr": "(vgo + turn * 0.001745) / 0.0405 * 57.2958"
+  },
+  "outputs": [
+   {
+    "motor": "right_drive",
+    "speed": "1 * vl * 1 deg/s",
+    "most": "0.15 N·m"
+   },
+   {
+    "motor": "left_drive",
+    "speed": "-1 * vr * 1 deg/s",
+    "most": "0.15 N·m"
+   },
+   {
+    "change": "hit_m100",
+    "when": "dm100 < 515 mm",
+    "opacity": 1,
+    "shift": [
+     "dm100 * -0.9848",
+     "dm100 * 0.1736",
+     0
+    ]
+   },
+   {
+    "change": "hit_m75",
+    "when": "dm75 < 515 mm",
+    "opacity": 1,
+    "shift": [
+     "dm75 * -0.9659",
+     "dm75 * -0.2588",
+     0
+    ]
+   },
+   {
+    "change": "hit_m50",
+    "when": "dm50 < 515 mm",
+    "opacity": 1,
+    "shift": [
+     "dm50 * -0.7660",
+     "dm50 * -0.6428",
+     0
+    ]
+   },
+   {
+    "change": "hit_m25",
+    "when": "dm25 < 515 mm",
+    "opacity": 1,
+    "shift": [
+     "dm25 * -0.4226",
+     "dm25 * -0.9063",
+     0
+    ]
+   },
+   {
+    "change": "hit_p0",
+    "when": "dp0 < 515 mm",
+    "opacity": 1,
+    "shift": [
+     "dp0 * 0.0000",
+     "dp0 * -1.0000",
+     0
+    ]
+   },
+   {
+    "change": "hit_p25",
+    "when": "dp25 < 515 mm",
+    "opacity": 1,
+    "shift": [
+     "dp25 * 0.4226",
+     "dp25 * -0.9063",
+     0
+    ]
+   },
+   {
+    "change": "hit_p50",
+    "when": "dp50 < 515 mm",
+    "opacity": 1,
+    "shift": [
+     "dp50 * 0.7660",
+     "dp50 * -0.6428",
+     0
+    ]
+   },
+   {
+    "change": "hit_p75",
+    "when": "dp75 < 515 mm",
+    "opacity": 1,
+    "shift": [
+     "dp75 * 0.9659",
+     "dp75 * -0.2588",
+     0
+    ]
+   },
+   {
+    "change": "hit_p100",
+    "when": "dp100 < 515 mm",
+    "opacity": 1,
+    "shift": [
+     "dp100 * 0.9848",
+     "dp100 * 0.1736",
+     0
+    ]
+   }
+  ]
+ },
+ "camera": {
+  "from": [
+   "-8 deg",
+   "12 deg"
+  ],
+  "at": [
+   0,
+   "-150 mm",
+   "120 mm"
+  ],
+  "span": "1560 mm"
+ },
+ "scenes": [
+  {
+   "title": "Find a way",
+   "duration": "24 s",
+   "expect": [
+    "design stays upright"
+   ],
+   "inputs": [
+    "220 mm <= bottom_deck.ysize <= 260 mm"
+   ],
+   "steps": [
+    {
+     "t": "0.5 s",
+     "actor": "cat",
+     "look": "design"
+    },
+    {
+     "t": "9 s",
+     "for": "1.6 s",
+     "carry": "box",
+     "to": [
+      "130 mm",
+      "-380 mm",
+      0
+     ],
+     "lift": "350 mm",
+     "button": "Block its way"
+    }
+   ]
+  }
+ ]
+}

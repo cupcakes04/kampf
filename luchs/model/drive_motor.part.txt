@@ -1,0 +1,34 @@
+partdown 3
+part "Drive motor" {
+  material "1018 steel"
+  color "#aeb4b8"
+  mass 150 g
+  bought
+  designation "12 V gear motor with encoder, about 107 rpm, 37 mm diameter (JGB37-520 type)"
+
+  // rough: lengths are typical for this motor. Measure the real one before printing the brackets.
+  param gearbox_l = 24 mm in 18..32 mm "Gearbox length"
+  param can_l = 30 mm in 20..34 mm "Motor can length"
+  param encoder_l = 12 mm in 8..16 mm "Encoder length"
+  param shaft_offset = 7 mm in 6..8 mm "Shaft, off the gearbox centre"
+
+  let torque_limit = 3 kgf-cm
+  let speed_limit = 107 rpm
+
+  // The origin is on the shaft, at the gearbox's front face. The gearbox centre sits above the shaft.
+  sketch gearbox_plan on xy { body = circle(d: 37 mm, center: [0, shaft_offset]) }
+  gearbox = extrude(gearbox_plan, gearbox_l, down: true)
+  sketch can_plan on xy(-gearbox_l) { can = circle(d: 33 mm, center: [0, shaft_offset]) }
+  can = extrude(can_plan, can_l, down: true)
+  sketch encoder_plan on xy(-gearbox_l - can_l) { board = circle(d: 30 mm, center: [0, shaft_offset]) }
+  encoder = extrude(encoder_plan, encoder_l, down: true)
+  sketch boss_plan on xy { boss = circle(d: 12 mm) }
+  boss = extrude(boss_plan, 6 mm)
+  sketch shaft_plan on boss.top { shaft = circle(d: 6 mm) - rect(8 mm, 2 mm, center: [0, 3.5 mm]) }
+  shaft = extrude(shaft_plan, 15 mm)
+  face_taps = hole(gearbox.top, at: ring(center: [0, shaft_offset], d: 31 mm, count: 6), thread: "M3", depth: 4 mm)
+  color encoder "#2c6e49"
+
+  frame face = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame shaft_base = place(origin: [0, 0, 8 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

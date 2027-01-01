@@ -1,0 +1,20 @@
+partdown 3
+part "5 V converter" {
+  material "ABS"
+  color "#4a5054"
+  mass 90 g
+  bought
+  designation "Sealed step-down converter, 12 V in, fixed 5.0 to 5.2 V out, 15 A or more stated, works down to 10 V or lower, up to 55 x 50 x 20 mm with its tabs"
+  // rough: outside size from a seller's listing (52 x 48 x 19 mm with its tabs). The split between body and tabs is a stand-in.
+  sketch tab_plan on xy { tabs = rect(20 mm, 52 mm, corner: 4 mm) - circle(d: 4 mm, center: [0, 22.5 mm]) - circle(d: 4 mm, center: [0, -22.5 mm]) }
+  tabs = extrude(tab_plan, 3 mm)
+  sketch body_plan on xy { body = rect(48 mm, 38 mm, corner: 3 mm) }
+  body = extrude(body_plan, 19 mm)
+  sketch terminal_plan on body.top { recess = rect(7 mm, 30 mm, center: [-20.5 mm, 0]) }
+  terminals = cut(terminal_plan, depth: 9 mm)
+  sketch screw_plan on terminals.floor { heads = repeat(circle(d: 4.5 mm), at: [[-20.5 mm, 11 mm], [-20.5 mm, 3.7 mm], [-20.5 mm, -3.7 mm], [-20.5 mm, -11 mm]]) }
+  screws = extrude(screw_plan, 2 mm)
+  color screws "#c3c8cb"
+  frame top = place(body.top, at: [0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

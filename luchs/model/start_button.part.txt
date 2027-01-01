@@ -1,0 +1,17 @@
+partdown 3
+part "Start button" {
+  material "304 stainless"
+  color "#b9bec2"
+  mass 10 g
+  bought
+  designation "Push button for a 12 mm hole, momentary, normally open, flat head, 1 A or more at 12 V DC, up to 26 mm deep behind the panel"
+  // rough: size of a common 12 mm metal button. Measure the real one.
+  sketch flange_plan on xy { flange = circle(d: 14 mm) }
+  flange = extrude(flange_plan, 2 mm)
+  sketch body_plan on xy { body = circle(d: 11.8 mm) }
+  body = extrude(body_plan, 22 mm, down: true)
+  sketch cap_plan on flange.top { cap = circle(d: 9 mm) }
+  cap = extrude(cap_plan, 0.8 mm)
+  color cap "#3f9a5f"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,45 @@
+partdown 3
+part "Camera bracket" {
+  material "PETG"
+  color "#2f8088"
+  made by print(walls: 4, infill: 50)
+  or made by print(process: "SLS"), material "PA12"
+
+  // why: the camera's height off the floor is low, so its cradle tilts up in this bracket.
+  param tilt = 15 deg in 0..15 deg "Camera, tilted up"
+  param half_w = 22.5 mm in 22..23 mm "Half the width of the flange"
+  param screw_x = 11 mm in 8..13 mm "Deck screws, sideways"
+  param screw_y = 9 mm in 7..11 mm "Deck screws, in front of the plate"
+  param ear_x = 21.8 mm in 21.7..22.2 mm "Inside of the ears"
+  param ear_t = 3.5 mm in 3..4 mm "Thickness of the ears"
+
+  // The tilt screws sit behind the camera board and as high as they can, so the cradle's top hardly moves back toward the battery.
+  let pivot_y = 7 mm
+  let pivot_z = -11.6 mm
+  let ear_end = ear_x + ear_t
+
+  // z is 0 at the underside of the middle deck. The camera looks toward -Y.
+  // why: the front corners are cut off, so that the flange stays inside the edge of the deck. The middle stays clear of the battery box.
+  sketch top_plan on xy {
+    flange = polygon([[-half_w, 3 mm], [half_w, 3 mm], [half_w, -10 mm], [10 mm, -17 mm], [-10 mm, -17 mm], [-half_w, -10 mm]])
+    tab = polygon([[17 mm, -5 mm], [ear_end, -5 mm], [ear_end, pivot_y + 5 mm], [17 mm, pivot_y + 5 mm]])
+    top = flange + tab + mirror(tab, across: y)
+  }
+  top = extrude(top_plan, 6 mm, down: true)
+
+  // Two ears hold the cradle between them. Tightening their screws locks the tilt.
+  sketch ear_plan on yz(ear_x) { ear = rect(10 mm, -pivot_z - 3 mm, center: [pivot_y, (pivot_z - 3 mm) / 2]) + circle(d: 10 mm, center: [pivot_y, pivot_z]) }
+  ear = extrude(ear_plan, ear_t)
+  other_ear = mirror(ear, across: yz)
+  screw_way = hole(ear.end, at: [ear_end, pivot_y, pivot_z], d: 3.4 mm, countersink_d: 6.6 mm)
+  other_way = hole(other_ear.end, at: [-ear_end, pivot_y, pivot_z], d: 3.4 mm, countersink_d: 6.6 mm)
+
+  inserts = hole(top.start, at: [[screw_x, -screw_y, 0], [-screw_x, -screw_y, 0]], d: 4 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame screw_inserts = axis(inserts, at: top.start)
+  frame cradle_seat = place(origin: [0, pivot_y, pivot_z], z: [0, sin(tilt), cos(tilt)], x: [1, 0, 0])
+  frame tilt_right = place(origin: [ear_end - 0.2 mm, pivot_y, pivot_z], z: [-1, 0, 0])
+  frame tilt_left = place(origin: [-ear_end + 0.2 mm, pivot_y, pivot_z], z: [1, 0, 0])
+  frame print_bed = place(top.start, at: [0, 0])
+}

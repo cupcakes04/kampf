@@ -1,0 +1,19 @@
+partdown 3
+part "Emergency stop button" {
+  material "ABS"
+  color "#4a5054"
+  mass 20 g
+  bought
+  designation "Emergency stop button for a 16 mm hole, latching, twist to release, normally closed contact, 1 A or more at 12 V DC, head up to 30 mm wide, up to 32 mm deep behind the panel"
+  // rough: size of a common 16 mm stop button. Measure the real one.
+  sketch body_plan on xy { body = circle(d: 15 mm) }
+  body = extrude(body_plan, 32 mm, down: true)
+  sketch thread_plan on xy { thread = circle(d: 15.8 mm) }
+  thread = extrude(thread_plan, 8 mm, down: true)
+  sketch collar_plan on xy { collar = circle(d: 20 mm) }
+  collar = extrude(collar_plan, 4 mm)
+  sketch head_plan on xz { head = path([0, 4 mm], line([9 mm, 4 mm]), line([14.5 mm, 7 mm]), line([14.5 mm, 10 mm]), arc([0, 14 mm], radius: 30 mm, way: ccw)) }
+  head = revolve(head_plan, axis: y)
+  color head "#d32f2f"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

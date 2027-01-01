@@ -1,0 +1,31 @@
+partdown 3
+part "Caster housing" {
+  material "PETG"
+  color "#2f8088"
+  made by print(walls: 5, infill: 50)
+  or made by print(process: "SLS"), material "PA12"
+
+  // why: a separate small part, so a caster of another height needs only this reprinted.
+  // why: with a bigger gap the robot rocks enough for the lidar to see the floor as a wall.
+  param pocket_h = 3 mm in 1..8 mm "How far the caster sits above the deck"
+  param top_t = 5.5 mm in 5..8 mm "Thickness over the caster"
+  param window_x = 52 mm in 50..54 mm "Opening, length"
+  param window_y = 35 mm in 33..36 mm "Opening, width"
+  param screw_x = 32 mm in 31..33 mm "Deck screws, sideways"
+  param screw_y = 11 mm in 8..12 mm "Deck screws, front to back"
+  param caster_pitch = 39 mm in 36..42 mm "Distance between the caster's holes"
+
+  sketch plan on xy { outline = rect(76 mm, 42 mm, corner: 8 mm) }
+  block = extrude(plan, pocket_h + top_t)
+  sketch pocket_plan on block.bottom { pocket = rect(window_x, window_y, corner: 6 mm) }
+  pocket = cut(pocket_plan, depth: pocket_h)
+  deck_inserts = hole(block.bottom, at: mirrored([[screw_x, screw_y]], across: both), d: 4 mm, depth: 7 mm)
+  caster_inserts = hole(pocket.floor, at: [[caster_pitch / 2, 0], [-caster_pitch / 2, 0]], d: 4 mm)
+  soft_top = fillet(edges(block.top, block.sides), 2 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame inserts = axis(deck_inserts, at: block.bottom)
+  frame caster_screw_inserts = axis(caster_inserts, at: pocket.floor)
+  frame caster_seat = place(pocket.floor, at: [0, 0])
+  frame print_bed = place(block.top, at: [0, 0])
+}

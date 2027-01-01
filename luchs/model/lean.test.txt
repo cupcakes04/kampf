@@ -1,0 +1,75 @@
+{
+ "title": "Leaned on",
+ "format": "5.163",
+ "target": 2,
+ "maxDeflection": "5 mm",
+ "body": "top_deck",
+ "inputs": ["100 N"],
+ "partMaterial": "PETG",
+ "madeFor": {
+  "loads": "source=dnr3qlu2166136261;axis=z;parts=0bapn,8,0 1t0rn,1,0 25ioo,2,0 2cbay,1,0 3m1hd,4,4 4okvh,1,0 56l8h,1,0 5aqjm,1,0 5h080,1,0 63a54,1,0 6q8um,1,0 7w25x,1,0 9wtg7,1,0 bm7uc,1,0 cec0g,1,0 dm4tu,1,0 f13y8,1,0 gl4tm,1,0 gvygj,1,0 hnz8g,1,0 kade3,25,0 kh9fx,2,0 lslme,1,0 mcldb,1,0 mnenl,1,0 modrc,62,8 mqyj3,2,0 n7qci,1,0 ny83w,2,0 rfz6d,1,1 scpmk,4,0 se1at,4,0 sgscn,1,1 stak5,1,0 tuub7,1,0 umvc8,2,0 uotxw,2,0 w3ryk,1,0 whngk,1,1 wi3sj,67,8;3m1hd:contact=-120,120,-91.5,-91.5,75.5,75.5,-75.5,-75.5,91.5,91.5 -119.9,119.9,-73.3,-73.3,57.3,57.3,-57.3,-57.3,73.3,73.3 -6,6,-6,-6,-6,-6,-6,-6,-6,-6;modrc:contact=-120,120,-86.4,-86.4,-29.9,-29.9,24.1,24.1,80.6,80.6,-80.6,-80.6,-24.1,-24.1,29.9,29.9,86.4,86.4 -119.9,119.9,-68.2,-68.2,58.1,58.1,62.4,62.4,98.6,98.6,-62.4,-62.4,63.9,63.9,68.2,68.2,104.4,104.4 -6,6,-6,-6,-6,-6,0,0,0,0,6,6,6,6,6,6,6,6;rfz6d:contact=-120,120,-26.5,2.5 -119.9,119.9,62.1,115.1 -6,6,-5.9,6;sgscn:contact=-120,120,12,26 -119.9,119.9,74.5,101.9 -6,6,6,6;whngk:contact=-120,120,-32.5,32.5 -119.9,119.9,56.5,109.1 -6,6,6,6;wi3sj:contact=-120,120,-85.5,-85.5,-29,-29,25,25,81.5,81.5,-81.5,-81.5,-25,-25,29,29,85.5,85.5 -119.9,119.9,-67.3,-67.3,59,59,63.3,63.3,99.5,99.5,-63.3,-63.3,63,63,67.3,67.3,103.5,103.5 -6,6,-6,-6,-6,-6,6,6,6,6,-6,-6,-6,-6,6,6,6,6;3m1hd:material=PETG;modrc:material=304 stainless;100 N @  @ 100=100;#=jdua4a",
+  "touches": "0=1;0:3m1hd=1;0:modrc=0.32;1=1;1:3m1hd=1;1:modrc=0.31;2=1;2:3m1hd=1;2:modrc=0.33;3=1;3:3m1hd=1;3:modrc=0.3;4=0",
+  "strength": "formed=",
+  "answer": "source=dnr3qlu2166136261;axis=z;solid=709604725;strength=3066083439;up=[0,0,1];asked=80066836;seconds=14",
+  "edges": "16txtmb=none;1030kc9=none;x12zcp=none;1v978nr=none;qlvhhe=x 0~0 -118.98~119 near max0:0.71 min0:-1.54,y -108~-108 -118.99~118.97 near min:-118.99 min0:-78.1,z 6~6 6~6 near min:6 min:6|name concave [0,0,-1] from [-1.54,-78.1,5.4] to [0.71,-77.79,6] 0t7z-x4om-101-zueo-flgx-@koew"
+ },
+ "partBox": [
+  [-120,-120,-6],
+  [120,120,6]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "loadDuration": "600 s",
+ "clamps": [
+  {
+   "name": "Front right post",
+   "faces": [
+    "rim flat [0,0,-1] from [-120,-120,-6] to [120,120,-6] 0t7z-lpm3-16-@u0zg"
+   ],
+   "between": {
+    "x": ["75.5 mm","91.5 mm"],
+    "y": ["-73.3 mm","-57.3 mm"]
+   }
+  },
+  {
+   "name": "Front left post",
+   "faces": [
+    "rim flat [0,0,-1] from [-120,-120,-6] to [120,120,-6] 0t7z-lpm3-16-@u0zg"
+   ],
+   "between": {
+    "x": ["-91.5 mm","-75.5 mm"],
+    "y": ["-73.3 mm","-57.3 mm"]
+   }
+  },
+  {
+   "name": "Back right post",
+   "faces": [
+    "rim flat [0,0,-1] from [-120,-120,-6] to [120,120,-6] 0t7z-lpm3-16-@u0zg"
+   ],
+   "between": {
+    "x": ["75.5 mm","91.5 mm"],
+    "y": ["57.3 mm","73.3 mm"]
+   }
+  },
+  {
+   "name": "Back left post",
+   "faces": [
+    "rim flat [0,0,-1] from [-120,-120,-6] to [120,120,-6] 0t7z-lpm3-16-@u0zg"
+   ],
+   "between": {
+    "x": ["-91.5 mm","-75.5 mm"],
+    "y": ["57.3 mm","73.3 mm"]
+   }
+  }
+ ],
+ "forces": [
+  {
+   "name": "Hand",
+   "faces": [
+    "plate flat [0,0,1] from [-118.98,-118.99,6] to [119,118.97,6] 0t7z-lpm3-73-@69vo"
+   ],
+   "spot": [0,"-108 mm","6 mm"],
+   "force": [0,0,"-100 N"]
+  }
+ ]
+}

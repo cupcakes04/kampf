@@ -1,0 +1,45 @@
+partdown 3
+part "Wheel" {
+  material "PETG"
+  color "#f0a93c"
+  made by print(walls: 4, infill: 40)
+  or made by print(process: "SLS"), material "PA12"
+
+  param width = 15 mm in 14..18 mm "Width"
+  param rim_d = 76 mm in 74..78 mm "Rim diameter between the tyres"
+  param ring_d = 5 mm in 4..6 mm "Tyre ring thickness"
+  param ring_gap = 7.2 mm in 6.5..9 mm "Distance between the tyre rings"
+  param hub_h = 9.5 mm in 8..11 mm "Hub height, outer face to coupling"
+
+  // The flat outer face prints on the bed.
+  sketch disc_plan on xy { disc = circle(d: rim_d) }
+  disc = extrude(disc_plan, 4 mm)
+  sketch rim_plan on xy { ring = circle(d: rim_d) - circle(d: rim_d - 12 mm) }
+  rim = extrude(rim_plan, width)
+  sketch hub_plan on xy { hub = circle(d: 28 mm) }
+  hub = extrude(hub_plan, hub_h)
+
+  // Five windows make spokes, and show that the wheel turns.
+  sketch window_plan on xy {
+    bar = rect(8 mm, 60 mm, center: [0, 30 mm])
+    sector = circle(d: rim_d - 14 mm) - circle(d: 30 mm) - spin(bar, count: 5)
+    windows = round(sector, 2.5 mm)
+  }
+  windows = cut(window_plan)
+
+  // Two O-rings sit half sunk in round grooves, slightly stretched.
+  sketch groove_section on xz {
+    grooves = circle(d: ring_d, center: [rim_d / 2, width / 2 - ring_gap / 2]) + circle(d: ring_d, center: [rim_d / 2, width / 2 + ring_gap / 2])
+  }
+  grooves = cut(groove_section, axis: y)
+
+  shaft_end = hole(hub.top, at: [0, 0], d: 8 mm, depth: 3.5 mm)
+  screw_holes = hole(disc.bottom, at: ring(center: [0, 0], d: 16 mm, count: 4), d: 3.4 mm, counterbore_d: 6.4 mm, counterbore_depth: 4 mm)
+  bed_edge = chamfer(edges(disc.bottom, disc.sides), 0.8 mm)
+
+  frame hub_face = place(hub.top, at: [0, 0])
+  frame screws = spin(place(origin: [8 mm, 0, 4 mm], z: [0, 0, -1], x: [1, 0, 0]), count: 4, about: z)
+  frame tyre_outer = place(origin: [0, 0, width / 2 - ring_gap / 2], z: [0, 0, 1])
+  frame tyre_inner = place(origin: [0, 0, width / 2 + ring_gap / 2], z: [0, 0, 1])
+  frame print_bed = place(disc.bottom, at: [0, 0])
+}

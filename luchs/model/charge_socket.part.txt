@@ -1,0 +1,23 @@
+partdown 3
+part "Charging socket" {
+  material "PA12"
+  color "#4a5054"
+  mass 12 g
+  bought
+  designation "2-pin keyed locking panel connector for a 13 mm hole, female (shrouded) contacts on the panel side, 5 A or more, with cap and matching plug (SP13 type)"
+  // why: the user agreed to a plug that household adapters don't fit. Its live contacts sit inside the plastic.
+  // rough: size of a common SP13 connector. Measure the real one.
+  sketch flange_plan on xy { flange = circle(d: 18 mm) }
+  flange = extrude(flange_plan, 2 mm)
+  sketch collar_plan on flange.top { collar = circle(d: 13 mm) }
+  collar = extrude(collar_plan, 9 mm)
+  sketch body_plan on xy { body = circle(d: 12.8 mm) }
+  body = extrude(body_plan, 20 mm, down: true)
+  sketch ring_plan on collar.top { ring = circle(d: 11 mm) - circle(d: 8 mm) }
+  ring = cut(ring_plan, depth: 7 mm)
+  sketch key_plan on collar.top { key = rect(2 mm, 3 mm, center: [0, 5 mm]) }
+  key = cut(key_plan, depth: 7 mm)
+  contacts = hole(collar.top, at: [[-2 mm, 0], [2 mm, 0]], d: 1.8 mm, depth: 8 mm)
+  frame nut_seat = place(origin: [0, 0, -3 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

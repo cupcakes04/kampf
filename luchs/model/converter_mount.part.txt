@@ -1,0 +1,51 @@
+partdown 3
+part "Converter mount" {
+  material "PETG"
+  color "#2f8088"
+  made by print(walls: 4, infill: 40)
+  or made by print(process: "SLS"), material "PA12"
+
+  // why: the converter gets warm, so it lies in open air on the middle deck, away from the battery. Two cable ties hold it, so its own holes don't matter.
+  // rough: sized for a 52 x 48 x 19 mm converter. Measure the real one, then set these two sizes.
+  param long = 52.6 mm in 44..58 mm "Room for the converter, front to back"
+  param wide = 48.6 mm in 30..52 mm "Room for the converter, sideways"
+  param rest_h = 4 mm in 4..5 mm "Height under the converter"
+  param screw_y = 35 mm in 34..36 mm "Deck screws, front and back"
+
+  let end_y = long / 2
+  let side_x = wide / 2
+
+  sketch plan on xy {
+    main = rect(wide, long + 5 mm, corner: 2 mm)
+    tongue = slot(from: [0, -screw_y], to: [0, screw_y], width: 10 mm)
+    air = rect(wide - 16 mm, 22 mm, corner: 4 mm)
+    outline = main + tongue - air
+  }
+  base = extrude(plan, 2 mm)
+
+  // The converter lies on these two rails, so that air passes below it.
+  sketch rail_plan on xy { rails = rect(wide, 4 mm, center: [0, 17 mm]) + rect(wide, 4 mm, center: [0, -17 mm]) }
+  rails = extrude(rail_plan, rest_h)
+
+  // Low stops keep it from sliding.
+  sketch stop_plan on xy {
+    end_stop = rect(wide - 8 mm, 2.5 mm, center: [0, end_y + 1.25 mm])
+    side_stop = rect(2.5 mm, 6 mm, center: [side_x + 1.25 mm, 17 mm])
+    stops = end_stop + mirror(end_stop, across: x) + side_stop + mirror(side_stop, across: x) + mirror(side_stop, across: y) + turn(side_stop, 180 deg)
+  }
+  stops = extrude(stop_plan, 10 mm)
+
+  // The screws from below end in these bosses.
+  sketch boss_plan on xy { bosses = repeat(circle(d: 9 mm), at: [[0, screw_y], [0, -screw_y]]) }
+  bosses = extrude(boss_plan, 7.5 mm)
+  deck_inserts = hole(base.bottom, at: [[0, screw_y, 0], [0, -screw_y, 0]], d: 4 mm, depth: 6.5 mm)
+
+  // The cable ties pass through here, under the converter.
+  sketch tie_plan on xz { ties = rect(5.5 mm, 2.2 mm, center: [13 mm, 3.1 mm]) + rect(5.5 mm, 2.2 mm, center: [-13 mm, 3.1 mm]) }
+  ties = cut(tie_plan)
+
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame inserts = axis(deck_inserts, at: base.bottom)
+  frame converter_seat = place(origin: [0, 0, rest_h], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(base.bottom, at: [0, 0])
+}

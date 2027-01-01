@@ -1,0 +1,56 @@
+partdown 3
+part "Battery box" {
+  material "PETG"
+  color "#2f8088"
+  made by print(walls: 4, infill: 30)
+  or made by print(process: "SLS"), material "PA12"
+
+  // why: sized for the largest pack that fits here. Foam fills the gap around a smaller one.
+  param in_x = 74 mm in 62..75 mm "Inside length"
+  param in_y = 41 mm in 30..41 mm "Inside width"
+  param wall = 2.5 mm in 2..2.5 mm "Wall thickness"
+  param height = 62 mm in 40..64 mm "Height"
+  param screw_x = 43.5 mm in 43..44 mm "Screws, sideways"
+  param screw_y1 = 34 mm in 32..38 mm "Screws nearest the motors"
+  param screw_y2 = 58 mm in 52..60 mm "Screws farthest from the motors"
+
+  // why: the pack is meant to stay boxed in on all sides, with the middle deck as its lid.
+  let near_y = 23 mm
+  let mid_y = near_y + wall + in_y / 2
+
+  sketch plan on xy { outline = rect(in_x + 2 * wall, in_y + 2 * wall, center: [0, mid_y], corner: 3 mm) }
+  block = extrude(plan, height)
+  sketch inside_plan on block.top { inside = rect(in_x, in_y, center: [0, mid_y], corner: 1 mm) }
+  inside = cut(inside_plan, depth: height - wall)
+
+  // Screw ears stay outside the walls, so no screw points at the pack.
+  sketch ear_plan on xy {
+    right_ear = slot(from: [screw_x - 8 mm, 0], to: [screw_x, 0], width: 11 mm)
+    left_ear = slot(from: [-screw_x, 0], to: [-screw_x + 8 mm, 0], width: 11 mm)
+    all_ears = repeat(right_ear, at: [[0, screw_y1], [0, screw_y2]]) + repeat(left_ear, at: [[0, screw_y1], [0, screw_y2]])
+    ears = all_ears - rect(in_x + wall, 80 mm, center: [0, mid_y])
+  }
+  ears = extrude(ear_plan, 9 mm)
+  ear_inserts = hole(ears.bottom, at: [[screw_x, screw_y1, 0], [-screw_x, screw_y1, 0], [screw_x, screw_y2, 0], [-screw_x, screw_y2, 0]], d: 4 mm, depth: 7 mm)
+
+  // why: the main fuse sits right beside the pack, so its unfused lead stays short.
+  sketch shelf_plan on xy { shelf = rect(36 mm, 18 mm, center: [screw_x + 14 mm, 46 mm], corner: 2 mm) - rect(in_x + wall, 80 mm, center: [0, mid_y]) }
+  shelf = extrude(shelf_plan, 6 mm)
+  fuse_insert = hole(shelf.top, at: [screw_x + 26 mm, 46 mm], d: 4 mm, depth: 6 mm)
+
+  // Slots let heat out. They are too narrow for a finger.
+  sketch vent_plan on xz {
+    vent = slot(from: [0, 16 mm], to: [0, 42 mm], width: 4 mm)
+    vents = repeat(vent, at: row(from: [-24 mm, 0], to: [24 mm, 0], count: 7))
+  }
+  vents = cut(vent_plan)
+  // The leads leave at the top, toward the motors.
+  sketch lead_plan on xz { lead = rect(16 mm, 20 mm, center: [0, height], corner: 3 mm) }
+  lead_notch = cut(lead_plan)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame inserts = axis(ear_inserts, at: ears.bottom)
+  frame fuse_seat = place(shelf.top, at: [screw_x + 26 mm, 46 mm])
+  frame pack_seat = place(origin: [0, mid_y, wall], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(block.bottom, at: [0, mid_y])
+}

@@ -1,0 +1,24 @@
+partdown 3
+part "Lidar" {
+  material "ABS"
+  color "#c3c8cb"
+  mass 140 g
+  bought
+  designation "2D lidar, 0.1 to 8 m or more, 5 V, serial, up to 100 x 70 x 40 mm, scanning 25 mm or more above its base (LD14P type)"
+  // rough: outside sizes are the seller's. The split between base and head is a stand-in.
+  // The head turns on the robot's centre, and the motor tail points back.
+  sketch base_plan on xy { base = round(circle(d: 59.8 mm) + rect(40 mm, 50 mm, center: [0, 41.4 mm], corner: 12 mm), 6 mm) }
+  base = extrude(base_plan, 17 mm)
+  sketch tail_plan on base.top { tail = rect(34 mm, 30 mm, center: [0, 49 mm], corner: 9 mm) }
+  tail = extrude(tail_plan, 7 mm)
+  sketch head_plan on base.top { head = circle(d: 52 mm) }
+  head = extrude(head_plan, 21.8 mm)
+  head_edge = fillet(edges(head.top, head.sides), 2 mm)
+  sketch window_plan on xz {
+    window = rect(20 mm, 9 mm, center: [0, 30 mm], corner: 3 mm)
+  }
+  window = cut(window_plan, depth: 1 mm, wrap: head.sides)
+  color head "#4a5054"
+  color window.floor "#8a4a5a"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,38 @@
+partdown 3
+part "Charging plug mount" {
+  material "PETG"
+  color "#2f8088"
+  made by print(walls: 4, infill: 50)
+  or made by print(process: "SLS"), material "PA12"
+
+  // why: the plug goes in from the side, since there is no room for it between the decks.
+  param half_w = 15.5 mm in 15..16 mm "Half the width"
+  param drop = 44 mm in 42..44 mm "Height"
+  param hole_d = 13.2 mm in 12..16 mm "Hole for the connector"
+  param screw_x = 10.5 mm in 10..11 mm "Deck screws, sideways"
+  param screw_y = 8 mm in 7..8.5 mm "Deck screws, behind the plate"
+
+  let plug_z = -20 mm
+
+  // z is 0 at the underside of the middle deck. The connector faces -Y, which points away from the robot.
+  // The curved bite keeps the deck's cable hole open.
+  sketch top_plan on xy { top = rect(2 * half_w, 13 mm, center: [0, 6.5 mm]) - circle(d: 18 mm, center: [0, 17.2 mm]) }
+  top = extrude(top_plan, 6 mm, down: true)
+  sketch back_plan on xz(-3 mm) { back = rect(2 * half_w, drop, center: [0, -drop / 2]) }
+  back = extrude(back_plan, 3 mm)
+  sketch web_plan on yz(half_w - 2.2 mm) { web = polygon([[2 mm, 0], [13 mm, 0], [13 mm, -6 mm], [2 mm, -30 mm]]) }
+  web = extrude(web_plan, 2.2 mm)
+  other_web = mirror(web, across: yz)
+
+  inserts = hole(top.start, at: [[screw_x, screw_y, 0], [-screw_x, screw_y, 0]], d: 4 mm)
+  sketch plug_plan on xz { plug = circle(d: hole_d, center: [0, plug_z]) }
+  plug_hole = cut(plug_plan, depth: 4 mm)
+  // why: the wrong charger could set the battery on fire, so the label stays with the plug.
+  sketch label_plan on xz { label = text("12.6 V", height: 5 mm, font: bold, at: [0, -36.5 mm], align: center) + text("Li-ion only", height: 3.5 mm, font: bold, at: [0, -42 mm], align: center) }
+  label = cut(label_plan, depth: 0.6 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame screw_inserts = axis(inserts, at: top.start)
+  frame plug_seat = place(origin: [0, 0, plug_z], z: [0, -1, 0], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, -drop / 2], z: [0, -1, 0])
+}
