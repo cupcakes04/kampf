@@ -2,11 +2,11 @@
 
 Updated 2027-01-02. Prices are in RM, from 2027-01-01 and 02, before most shipping and tax. **Nothing has been bought.** Tick a box when you've ordered the part.
 
-**Total: about RM 2,150 to 2,650.** Parts 1, 2 and 5 add up to about RM 2,009. The battery, part 4, shipping and tax are an estimate. Tools and the greif arm aren't included.
+**Total: about RM 2,150 to 2,650.** Parts 1, 2 and 5 add up to about RM 2,036. The battery, part 4, shipping and tax are an estimate. Tools and the greif arm aren't included.
 
 Details, other options and seller questions, by topic: [computer](findings/computer.md), [motor](findings/motor.md), [lidar](findings/lidar.md), [battery](findings/battery.md), [charger](findings/charger.md), [camera](findings/camera.md), [converter](findings/converter.md), [relay, buttons and switch](findings/relay-and-buttons.md), [small parts](findings/small-parts.md), [tools](findings/tools.md), and [greif](findings/greif.md) for later. What each part must do is in the [luchs spec](../../luchs/README.md#to-buy).
 
-## 1. You can buy these now: about RM 1,050
+## 1. You can buy these now: about RM 1,077
 
 | ✓ | Part | Qty | Price | Note |
 |---|---|---|---|---|
@@ -14,7 +14,8 @@ Details, other options and seller questions, by topic: [computer](findings/compu
 | ☐ | [Active cooler for it](https://my.cytron.io/p-raspberry-pi-5-heatsink-and-active-cooler) | 1 | 22.50 | |
 | ☐ | [Motor JGB37-520 with encoder](https://shopee.com.my/product/1079294791/29784895202) | 2 | 90.42 | Choose "12V 110 RPM Single Motor", twice. Many other parts wait for its real size. No need to wait for the answer about its cable |
 | ☐ | [Motor driver, Cytron MDD3A](https://my.cytron.io/search?search=MDD3A) * | 1 | 39.06 | |
-| ☐ | [ESP32, 30 pins](https://shopee.com.my/product/1165814930/22789260417) | 1 | from 8.46 | Choose "ESP-32 (CH340)" only. With the CP2102 chip it could be mistaken for the lidar |
+| ☐ | [ESP32, 30 pins](https://shopee.com.my/product/1165814930/22789260417) | 1 | 25.16 | Choose "ESP-32 (CH340)" only. With the CP2102 chip it could be mistaken for the lidar |
+| ☐ | [Screw-terminal board for the ESP32](https://shopee.com.my/product/35009139/24271431525) | 1 | 10.00 | Choose "Terminal Adapter". For the 30-pin ESP32. Order it together with the ESP32, and check that the pins fit before anything is printed |
 | ☐ | [Power switch, 20 mm round](https://shopee.com.my/product/365942974/26957985280) | 1 | 2.48 | Choose "1 pcs". Don't use the wires that come with it |
 | ☐ | [Stop button, 16 mm](https://www.lazada.com.my/products/pdp-i3048758180-s15153431058.html) | 1 | 9.50 | Choose "LA16-11ZS-16mm". The maker isn't named, so test it with a meter before fitting |
 | ☐ | [Relay, Bosch 0986AH0140](https://shopee.com.my/product/91836532/20513014003) | 1 | 7.35 | Its mounting tab has to be cut off |
@@ -54,7 +55,7 @@ Their size or type depends on the real parts.
 - Ball casters, 2
 - USB cables for the ESP32, camera and lidar. The lidar should come with one
 - Fork terminals for the converter, 4
-- M3 screws and inserts
+- M3 × 10 mm flat screws, 60, other M3 screws, and 68 M3 inserts
 - [M2 × 12 mm screws](https://www.lazada.com.my/products/pdp-i3442369679.html) and [M2 nuts](https://www.lazada.com.my/products/pdp-i3384901400.html), 10 each, 4.70, for the camera. Check its holes first
 - [Self-tapping screws, 2.5 × 6 mm](https://www.lazada.com.my/products/pdp-i4604709605.html), 8 needed. Choose "M2.5x6mm", 7.61 for 100
 
@@ -66,8 +67,8 @@ Their size or type depends on the real parts.
 | ☐ | Littelfuse blade fuses: [3 A](https://my.element14.com/littelfuse/0287003-pxcn/fuse-atof-blade-3a/dp/2137125), [7.5 A](https://my.element14.com/littelfuse/028707-5pxcn/fuse-atof-blade-7-5a/dp/2137135), [10 A](https://my.element14.com/littelfuse/0287010-pxcn/fuse-atof-blade-10a/dp/2137128) | 1 pack each | 25.90 | Same shop as the charger. Avoid unbranded fuses |
 | ☐ | [Cable ties, 200 mm, up to 85 °C](https://my.element14.com/multicomp-pro/mp016727/cbl-tie-non-releasable-nyl-66/dp/4861201) | 1 pack | 4.16 | Same shop as the charger |
 | ☐ | [22 AWG wire](https://www.lazada.com.my/products/pdp-i4314991395.html) | 2 m each of two colours | 8.00 | Order each colour separately. Stock is low |
-| ☐ | [Jumper wires, female to female](https://www.lazada.com.my/products/pdp-i157387783.html) | 1 set | 4.00 | Choose "20CM" |
-| ☐ | [Jumper wires, male to male](https://www.lazada.com.my/products/pdp-i157400231.html) | 1 set | 4.00 | Choose "10CM". Same shop as the row above |
+| ☐ | [Jumper wires, male to male, long](https://www.lazada.com.my/products/pdp-i157400231.html) | 1 set | 4.00 | Choose "30CM" |
+| ☐ | [Jumper wires, male to male, short](https://www.lazada.com.my/products/pdp-i157400231.html) | 1 set | 4.00 | Choose "10CM". Same page as the row above, so order each length separately |
 | ☐ | [Jumper wires, male to female](https://www.lazada.com.my/products/pdp-i3553369807.html) | 1 set | 3.29 | Choose "30cm Male - Female" |
 | ☐ | [Mini breadboard, 170 holes](https://www.lazada.com.my/products/pdp-i2517054286.html) | 1 | 1.20 | Same shop as the stop button. Don't choose "Stackable" |
 | ☐ | [Double-sided foam tape, 1 mm](https://www.lazada.com.my/products/pdp-i3377220346.html) | 1 | 3.80 | |

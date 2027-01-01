@@ -6,7 +6,7 @@ Prices are in RM, seen on 2027-01-01, before shipping and tax unless stated. Spe
 
 | Part | Candidate | Price | Page | Still to check |
 |---|---|---|---|---|
-| ESP32 | [MakerHub, KL](https://shopee.com.my/product/1165814930/22789260417), option "ESP-32 (CH340)" | from 8.46 | Opened, 5.0★, 10k+ sold | Price of the chosen option. **Not the CP2102 one:** the lidar maker's setup script could mistake it for the lidar |
+| ESP32 | [MakerHub, KL](https://shopee.com.my/product/1165814930/22789260417), option "ESP-32 (CH340)" | 25.16 | Opened, 5.0★, 10k+ sold, 210 in stock | 30 pins, as the page says. The 8.46 listed earlier is the price of the shop's own expansion board, not of the ESP32. **Not the CP2102 one:** the lidar maker's setup script could mistake it for the lidar |
 | Motor driver | [Cytron MDD3A](https://my.cytron.io/search?search=MDD3A) | 39.06 | Results only | |
 | Fuse holders | [DaierTek, 5 pieces, 18 AWG, with 10 A and 15 A fuses](https://www.lazada.com.my/products/i3898587554.html) | 10.98 | Opened, 5★ from 151 reviews | Choose "10A" (10.98). "15A" is 11.34, and "15A-15PCS" is 27.86. The page doesn't say which fuses come with each. In-line, without the screw tab in the spec. **Never fit the 15 A fuses: throw them away.** The pack has enough holders for the 10 A, 3 A and 7.5 A fuses |
 | Wire, main power | [16 AWG silicone, red or black, Vinustore, Penang](https://www.lazada.com.my/products/pdp-i15024207150.html) | 2.69 per metre | Opened, no reviews, seller 98% | 2 m of each colour: order them separately. Tinned copper, 1.3 mm², 3.0 mm thick, -60 to 200 °C. Replaces the 18 AWG wire, which limits a spade terminal to 7 A |
@@ -46,7 +46,7 @@ Searched on 2027-01-02, on Lazada and element14 Malaysia. Prices are from that d
 | Blade fuses | Littelfuse ATOF, packs of 5: [3 A](https://my.element14.com/littelfuse/0287003-pxcn/fuse-atof-blade-3a/dp/2137125), [7.5 A](https://my.element14.com/littelfuse/028707-5pxcn/fuse-atof-blade-7-5a/dp/2137135), [10 A](https://my.element14.com/littelfuse/0287010-pxcn/fuse-atof-blade-10a/dp/2137128) | 8.65 + 8.65 + 8.60 | Opened, all in stock | 32 V, standard blade size, 19.1 × 5 × 19 mm. The pages give UL 248 for the 3 A and a UL file for the other two. Could go in one order with the Mascot charger |
 | PETG filament | [ZCL, 1 kg, made in Malaysia, Johor](https://www.lazada.com.my/products/pdp-i14975217365.html) | 35.00 each, 70.00 for two | Opened, 5★ from 7 reviews, 27 sold | 1.25 kg is needed, so two spools. 1.75 mm. Black, white, clear, red, green or purple |
 | 22 AWG wire | [Silicone, by the metre, Penang](https://www.lazada.com.my/products/pdp-i4314991395.html) | 2.00 per metre | Opened, no reviews, seller 98% | 2 m each of two colours, 8.00. Black, red, blue, yellow. Stock is low. Alternative: [10 m each of five colours](https://www.lazada.com.my/products/pdp-i440151067.html), option "AWG22", 34.90, 5★ from 23 reviews |
-| Jumper wires | [Female to female, 40 wires, Selangor](https://www.lazada.com.my/products/pdp-i157387783.html), option "20CM" | 4.00 | Opened, 5★, 996 sold | The price was shown for the 30 cm option |
+| Jumper wires, long | [Male to male, 40 wires, SGRobot](https://www.lazada.com.my/products/pdp-i157400231.html), option "30CM" | 4.00 | Opened, 5★ from 267 reviews | Ten are needed, 20 to 30 cm. They replace the [female to female ones](https://www.lazada.com.my/products/pdp-i157387783.html), because the ESP32 now has screw terminals |
 | Spade terminals, fully insulated | Three types, see [below](#spade-terminals) | 38.00 for ten of each | Opened, all in stock | |
 | Lidar screws | [Flat head, 304 steel, option "100pcs M2.5x10mm"](https://www.lazada.com.my/products/pdp-i4376126205.html) | 9.25 | Opened, 5★ from 25 reviews | GB 819, cross recess. Four are needed, but 100 is the pack |
 | M2.5 and M2 screws, 12 mm | [Viral DIY, KL](https://www.lazada.com.my/products/pdp-i3442369679.html), pan head, 304 steel | 0.18 each for M2.5, 0.34 for M2 | Opened, 4.9★ from 71 reviews | Four of each are needed, so buy 10. No nuts included. M2 is for the camera: check its holes first |
@@ -120,9 +120,9 @@ Checked on 2027-01-02. It needs a ratchet and the red, blue and yellow oval jaws
 - **22 AWG wire:** the relay's thin wires are below the HX-30J's stated 20 AWG. The red terminals themselves accept 22 AWG, and this joint carries little current, so test it.
 - **None is TE's or Molex's own tool**, so crimp one or two spares first and pull hard on them. For TE's similar terminals the wire must hold 133 N (about 13.5 kg) at 16 AWG, and 36 N (about 3.7 kg) at 22 AWG (108-106496, page 3).
 
-## ESP32 board with screw terminals (an option)
+## ESP32 board with screw terminals
 
-**Not on the shopping list:** the owner hasn't decided yet. Checked on 2027-01-02.
+The owner chose it on 2027-01-02, through the WSL session. Checked on the same day.
 
 **[Grant Electronic, Penang, option "Terminal Adapter"](https://shopee.com.my/product/35009139/24271431525)**, 10.00 on Shopee. Opened, 4.9★ from 181 ratings, 33 in stock. It's for 30-pin boards and has 30 screw terminals.
 
@@ -134,7 +134,8 @@ Checked on 2027-01-02. It needs a ratchet and the red, blue and yellow oval jaws
 | Height with the ESP32 fitted | **Not stated.** About 19 mm from under the board's solder points to the top of the ESP32, **estimated** from a side view in [Metatronik's video](https://shopee.com.my/product/285516087/24542482017), scaled by the 10.5 mm terminals. That may be the 38-pin version. Allow 22 mm |
 
 - The 66 × 63 and 10.5 mm come from [another shop's drawing](https://www.lazada.com.my/products/pdp-i3881668941.html) of a board that looks the same. That shop is out of stock, and so is [Metatronik](https://shopee.com.my/product/285516087/24542482017) in KL.
-- The chosen ESP32's pin spacing isn't confirmed, so check that it fits.
+- **Does the chosen ESP32 fit?** Very likely, but not confirmed. MakerHub's page says its CH340 version has 30 pins and fits "the 30-pin expansion board", but gives no row spacing. Scaled from Grant's front-on photo of a 30-pin ESP32, the rows are about 25.4 mm apart, **estimated**. The sockets are 26 mm apart. Push it in gently, and don't force it.
+- **Grant's own 30-pin ESP32 isn't chosen:** its photo shows the CP2102 chip.
 
 ## Not needed
 

@@ -31,7 +31,6 @@ Where the project stands, for the owner and for any Claude session. The owner's 
 ## Waiting for the owner
 
 - **Shopping:** the owner can order what the [shopping list](buy/README.md) marks as ready. The camera and the charging connector wait for the sellers, and the battery for TSP.
-- **Stop button (audit B10):** its page gives no DC rating. It only carries the relay's coil, probably under 0.2 A. Ask the owner to accept it, or have the seller asked.
 
 ## Next steps
 
@@ -61,7 +60,7 @@ Candidates are in [buy/findings](buy/findings/), one file per topic. Don't messa
 - **Converter:** the seller's bot says 10 to 30 V in and up to 15 A, with no continuous figure. That meets the spec. Test it on arrival, before it powers the computer.
 - **Camera:** asked on 2027-01-02, no answer yet. Later, also ask which picture sizes it supports at 30 fps.
 - **Relay:** the Bosch 0986AH0140 with its tab cut off. The tab looks like plastic, which isn't confirmed.
-- **Stop button:** LA16-11ZS, TechMakers, RM 9.50, rated 1 A at 24 V DC by one maker of this type. The listing doesn't name its maker.
+- **Stop button:** LA16-11ZS, TechMakers, RM 9.50, rated 1 A at 24 V DC by one maker of this type. The listing doesn't name its maker. **The owner accepted it without a DC rating on 2027-01-02**, since it only carries the relay's coil, probably under 0.2 A.
 - **Tools:** the owner has none of the five and will buy them (2027-01-02). All are found: see "Tools" in the [shopping list](buy/README.md), about RM 195. The owner chose the KSD 936 station (RM 74.95). Its page shows no safety mark, so look for one on the label.
 - **Buttons and charging connector:** settled on 2027-01-02. The stop button and the SP13 connector have solder tabs, and the flat START button stays. That makes 12 solder joints in all.
 - **Motor cable:** its length and free end aren't known. The question is among the six for the sellers.
@@ -93,7 +92,7 @@ Written on 2027-01-01, in [luchs/firmware](../luchs/firmware/README.md): motor c
 ## Working notes
 
 - **Fresh session, start here** (handed over on 2027-01-02 at about 01:25):
-  1. Start the WSL mailbox watcher and handle what is waiting. The last message to Windows is `20270102-0122`: add the expansion board to the list, and check that its sockets fit the ESP32's 26 mm pin rows.
+  1. Start the WSL mailbox watcher and handle what is waiting. The last message to Windows is `20270102-0122`: add the expansion board to the list, and check that its sockets fit the ESP32's 26 mm pin rows. The owner closed both sessions after the handover, so seller replies may be waiting in the Shopee and Lazada chats.
   2. Check sellers' replies against the spec. **TSP (battery):** sent by the owner, reply expected from Monday 2027-01-04. Check 10 A continuous, charging at 2.4 A, size, balancing, cutoffs and a test report. The owner sends the second message in [battery.md](buy/findings/battery.md). **Lidar, camera, converter, start button, charging connector and motor:** asked on 2027-01-02 in the shops' chats. Only bots had answered by 01:20. The Windows session passes on the replies.
   3. Once the camera's seller replies, the owner has to approve one more question: "Which picture sizes does it support at 30fps?"
   4. Write the two Raspberry Pi programs when the owner says so. The messages they use are in the [firmware's README](../luchs/firmware/README.md#ros-2-messages).
