@@ -6,6 +6,8 @@ The program for luchs's ESP32. It drives the two wheel motors, reads their encod
 
 ## Wiring
 
+The ESP32 stands on an expansion board, with a screw terminal for each pin.
+
 For an original ESP32 on a 30-pin board. An S3 needs other pins.
 
 | ESP32 pin | Goes to |

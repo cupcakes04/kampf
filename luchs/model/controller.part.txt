@@ -16,5 +16,4 @@ part "ESP32 board" {
   color module "#c3c8cb"
   color usb "#c3c8cb"
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
-  frame screws = axis(holes, at: board.top)
 }

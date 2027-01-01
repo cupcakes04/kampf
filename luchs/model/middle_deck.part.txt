@@ -10,6 +10,7 @@ part "Middle deck" {
   use camera_bracket = part("camera_bracket.part")
   use charge_mount = part("charge_mount.part")
   use converter_mount = part("converter_mount.part")
+  use controller_mount = part("controller_mount.part")
 
   param thick = 4 mm in 3..6 mm "Deck thickness"
   param rim_h = 8 mm in 4..8 mm "Depth of the rim below the deck"
@@ -64,8 +65,12 @@ part "Middle deck" {
   lidar_holes = hole(plate.bottom, at: [[lidar_plate.screw_x, lidar_plate.screw_y1, 0], [-lidar_plate.screw_x, lidar_plate.screw_y1, 0], [lidar_plate.screw_x, lidar_plate.screw_y2, 0], [-lidar_plate.screw_x, lidar_plate.screw_y2, 0]], d: clear_d, countersink_d: head_d)
 
   // The 5 V converter lies above the left wheel, in open air and below the lidar's view.
-  let converter_at = [-77 mm, 0 mm]
+  let converter_at = [77 mm, 0 mm]
   converter_holes = hole(plate.bottom, at: [[converter_at[0], converter_at[1] + converter_mount.screw_y, 0], [converter_at[0], converter_at[1] - converter_mount.screw_y, 0]], d: clear_d, countersink_d: head_d)
+
+  // The ESP32 sits at the left, beside the lidar and above the plug-in board.
+  let controller_at = [-78.3 mm, -5 mm]
+  controller_holes = hole(plate.bottom, at: [[controller_at[0], controller_at[1] + controller_mount.screw_y, 0], [controller_at[0], controller_at[1] - controller_mount.screw_y, 0]], d: clear_d, countersink_d: head_d)
 
   top_edge = chamfer(edges(plate.top, plate.sides), 1 mm)
 
@@ -80,7 +85,10 @@ part "Middle deck" {
   frame under = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   frame camera_front = place(origin: [0, -camera_y, 0], z: [0, 0, 1], x: [1, 0, 0])
   frame converter_screws = axis(converter_holes, at: plate.bottom)
-  frame converter_seat = place(origin: [converter_at[0], converter_at[1], thick], z: [0, 0, 1], x: [1, 0, 0])
+  // The converter's terminals face out to the right.
+  frame converter_seat = place(origin: [converter_at[0], converter_at[1], thick], z: [0, 0, 1], x: [-1, 0, 0])
+  frame controller_screws = axis(controller_holes, at: plate.bottom)
+  frame controller_seat = place(origin: [controller_at[0], controller_at[1], thick], z: [0, 0, 1], x: [1, 0, 0])
   frame switch_seat = place(origin: [0, 103 mm, thick], z: [0, 0, 1], x: [1, 0, 0])
   frame charge_screws = axis(charge_holes, at: plate.top)
   frame charge_under = place(origin: [charge_at[0], charge_at[1], 0], z: [0, 0, 1], x: [-cos(charge_turn), -sin(charge_turn), 0])

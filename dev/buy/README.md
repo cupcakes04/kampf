@@ -12,7 +12,7 @@ Details, other options and seller questions, by topic: [computer](findings/compu
 |---|---|---|---|---|
 | ☐ | [Raspberry Pi 5, 8 GB](https://my.cytron.io/p-raspberry-pi-5-with-8gb-ram) | 1 | 776.00 | Your choice |
 | ☐ | [Active cooler for it](https://my.cytron.io/p-raspberry-pi-5-heatsink-and-active-cooler) | 1 | 22.50 | |
-| ☐ | [Motor JGB37-520 with encoder](https://shopee.com.my/product/1079294791/29784895202) | 2 | 90.42 | Choose "12V 110 RPM Single Motor", twice. Many other parts wait for its real size. Asked about its cable, waiting for an answer |
+| ☐ | [Motor JGB37-520 with encoder](https://shopee.com.my/product/1079294791/29784895202) | 2 | 90.42 | Choose "12V 110 RPM Single Motor", twice. Many other parts wait for its real size. No need to wait for the answer about its cable |
 | ☐ | [Motor driver, Cytron MDD3A](https://my.cytron.io/search?search=MDD3A) * | 1 | 39.06 | |
 | ☐ | [ESP32, 30 pins](https://shopee.com.my/product/1165814930/22789260417) | 1 | from 8.46 | Choose "ESP-32 (CH340)" only. With the CP2102 chip it could be mistaken for the lidar |
 | ☐ | [Power switch, 20 mm round](https://shopee.com.my/product/365942974/26957985280) | 1 | 2.48 | Choose "1 pcs". Don't use the wires that come with it |
@@ -33,11 +33,11 @@ Details, other options and seller questions, by topic: [computer](findings/compu
 
 | ✓ | Part | Price | Before you buy |
 |---|---|---|---|
-| ☐ | [Lidar, YDLIDAR X3](https://shopee.com.my/product/957629053/25964631043) | 289.93 | Asked. The shop's bot says X3, not X3 Pro, but the page's tables say X3 Pro. No person has confirmed it. The printed plate is drawn for the X3 |
-| ☐ | [Front camera, OV9732](https://shopee.com.my/product/504384336/24891433972) | 66.81 | **Asked, waiting for an answer:** whether 100° is the horizontal view, whether the board comes out of its case, and whether it runs 640 × 480 at 30 fps |
-| ☐ | [5 V converter, AOKIN](https://www.lazada.com.my/products/i15044660756.html), "12V 24V to 5V 15A" | 34.73 with shipping | Asked. The shop's bot says 10 V is the lowest input, and that the continuous current isn't specified |
-| ☐ | [Start button, 12 mm flat head](https://www.lazada.com.my/products/i14980124888.html) | 5.80 | Asked. The shop's bot says 4 A at most, but not at which voltage. 1 A or more at 12 V DC is needed |
-| ☐ | [Charging connector, SP13 2-pin](https://www.lazada.com.my/products/i4670549410.html), "Nut Type" | 23.00 | Needs four solder joints. Asked, but the shop's bot didn't know the current rating or depth. Still open: whether the panel half has holes (it must), and whether there's a cap |
+| ☐ | [Lidar, YDLIDAR X3](https://shopee.com.my/product/957629053/25964631043) | 289.93 | **Good enough to order.** The shop's bot says X3, though the page's tables say X3 Pro. Keep that chat, and measure the lidar when it arrives |
+| ☐ | [Front camera, OV9732](https://shopee.com.my/product/504384336/24891433972) | 66.81 | **Don't order yet, waiting for an answer:** whether 100° is the horizontal view, whether the board comes out of its case, and whether it runs 640 × 480 at 30 fps |
+| ☐ | [5 V converter, AOKIN](https://www.lazada.com.my/products/i15044660756.html), "12V 24V to 5V 15A" | 34.73 with shipping | **Good enough to order.** 15 A and 10 V input are stated, but no continuous current. Test it on arrival, before it powers the computer |
+| ☐ | [Start button, 12 mm flat head](https://www.lazada.com.my/products/i14980124888.html) | 5.80 | **Good enough to order.** The shop's bot says 4 A at most, with no voltage stated. It only switches the relay's coil |
+| ☐ | [Charging connector, SP13 2-pin](https://www.lazada.com.my/products/i4670549410.html), "Nut Type" | 23.00 | **Don't order yet: a person must answer first.** The panel half must have holes, not pins, for safety. The shop's bot didn't say, and didn't know the current rating or depth. Needs four solder joints |
 | ☐ | [Charger, Mascot 3546 3-cell](https://my.element14.com/mascot/3546135000/battery-charger-sm-3-cell-2-2a/dp/3267245) and its [UK plug](https://my.element14.com/mascot/127200/uk-exchangeable-ac-plug-adapter/dp/3267251) | 340.42 | You accepted its [safety declaration](findings/charger.md#certificates). Buy it once the battery's seller confirms charging at 2.4 A |
 
 ## 3. Battery: don't buy one yet

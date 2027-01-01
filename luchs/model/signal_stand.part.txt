@@ -9,7 +9,7 @@ part "Plug-in board stand" {
   param top_t = 2.5 mm in 2..3 mm "Thickness of the top"
   param foot_w = 30.5 mm in 28..31 mm "Width of the feet"
 
-  // why: the board is wider than the gap beside the rim, so it stands above it. The ESP32's USB cable passes underneath.
+  // why: the board is wider than the gap beside the rim, so it stands above it.
   sketch top_plan on xy(height - top_t) { top = rect(35 mm, 46.4 mm, corner: 1.5 mm) }
   top = extrude(top_plan, top_t)
   sketch foot_plan on xy { feet = rect(foot_w, 3.5 mm, center: [17.5 mm - foot_w / 2, 21.45 mm]) + rect(foot_w, 3.5 mm, center: [17.5 mm - foot_w / 2, -21.45 mm]) }

@@ -4,10 +4,10 @@ Where the project stands, for the owner and for any Claude session. The owner's 
 
 ## Where things stand
 
-- **luchs** (wheeled base): audited, redesigned and safety-checked on 2027-01-01. On 2027-01-02 its wiring was changed, then [safety-checked](audits/safety-check-2027-01-02.md), and the whole project was [audited](audits/audit-2027-01-02.md) again. Nearly all findings are done: the open ones are under "Waiting for the owner". The owner's [shopping list](buy/README.md) says what to buy.
+- **luchs** (wheeled base): audited, redesigned and safety-checked on 2027-01-01. On 2027-01-02 its wiring was changed, then [safety-checked](audits/safety-check-2027-01-02.md), and the whole project was [audited](audits/audit-2027-01-02.md) again. All findings that could be settled now are done. The owner's [shopping list](buy/README.md) says what to buy.
 - **greif** (3-joint arm with gripper): designed, **on hold**. Its known fixes are listed at the top of its spec.
 - Nothing has been bought, printed, wired or measured. Every number is a calculation, a simulation or a seller's figure.
-- The redesign and the firmware are committed on the local branch `redesign`. Nothing has been pushed to GitHub: the owner hasn't asked for that.
+- Everything is committed on the local branch `redesign`. Nothing has been pushed. **The GitHub repo is public**, and these notes have personal remarks in them, so ask the owner before any push.
 
 ## What the redesign changed
 
@@ -16,10 +16,10 @@ Where the project stands, for the owner and for any Claude session. The owner's 
 | Front cameras | two, turned outward | one, in the middle, tilted up 15° |
 | Computer | not chosen | Raspberry Pi 5, 8 GB, turned so that its USB ports face left. On the right, the plugs would have hit the back post |
 | Charging socket | left rear | right rear, to make room for the USB plugs |
-| 5 V converter | 5 A, under the computer | 15 A, on the left of the middle deck in open air |
+| 5 V converter | 5 A, under the computer | 15 A, on the right of the middle deck in open air |
 | Power switch | 19 × 13 mm rocker | round 20 mm car switch |
 | Casters | 1.5 mm above the floor | 1 mm, so the robot rocks less |
-| ESP32 | about 10 mm of room for its USB plug | about 60 mm |
+| ESP32 | under the computer | on an expansion board with screw terminals, on the left of the middle deck |
 | Wiring | | two measuring wires, a diode across the relay's coil, 4.7 kΩ resistors, a 7.5 A fuse on the 5 V side, smaller motor fuses in a new place |
 
 **Checked afterwards:** no overlaps except the camera's two tilt screws, which touch their bracket by 0.08 mm and did before. All five stress tests gave an estimated pass, with safety factors from 3.1 to 4.9. The simulated drive still works.
@@ -30,12 +30,12 @@ Where the project stands, for the owner and for any Claude session. The owner's 
 
 ## Waiting for the owner
 
-- **ESP32's place (audit B3):** its plugs don't fit in the tray as drawn. Either a 30-pin expansion board with screw terminals, or a taller place for the ESP32. **Don't print the board tray before this is settled.**
-- **Saving the work (B9):** nothing from 2027-01-02 is committed. **The GitHub repo is public** (checked on 2027-01-02), and these notes have personal remarks in them. So a commit is fine, but ask the owner before any push.
+- **Shopping:** the owner can order what the [shopping list](buy/README.md) marks as ready. The camera and the charging connector wait for the sellers, and the battery for TSP.
+- **Stop button (audit B10):** its page gives no DC rating. It only carries the relay's coil, probably under 0.2 A. Ask the owner to accept it, or have the seller asked.
 
 ## Next steps
 
-1. Settle the points above and the open buying questions below, then put the owner's choices in "Chosen parts" in the luchs spec.
+1. Settle the open buying questions below, then put the owner's choices in "Chosen parts" in the luchs spec.
 2. The owner buys. **Don't place orders.**
 3. Measure the real parts. Update the 3D model and the spec.
 4. Print. First read the "Before printing anything" table in the luchs spec.
@@ -92,15 +92,18 @@ Written on 2027-01-01, in [luchs/firmware](../luchs/firmware/README.md): motor c
 
 ## Working notes
 
-- **Fresh session, start here:**
-  1. Start the WSL mailbox watcher and handle what is waiting.
-  2. Ask the owner about the points under "Waiting for the owner", if they are still open.
-  3. Check sellers' replies against the spec. **TSP (battery):** sent by the owner, reply expected from Monday 2027-01-04. Check 10 A continuous, charging at 2.4 A, size, balancing, cutoffs and a test report. The owner sends the second message in [battery.md](buy/findings/battery.md). **Lidar, camera, converter, start button, charging connector and motor:** asked on 2027-01-02 in the shops' chats. Only bots had answered by 01:16. The Windows session passes on the replies.
+- **Fresh session, start here** (handed over on 2027-01-02 at about 01:25):
+  1. Start the WSL mailbox watcher and handle what is waiting. The last message to Windows is `20270102-0122`: add the expansion board to the list, and check that its sockets fit the ESP32's 26 mm pin rows.
+  2. Check sellers' replies against the spec. **TSP (battery):** sent by the owner, reply expected from Monday 2027-01-04. Check 10 A continuous, charging at 2.4 A, size, balancing, cutoffs and a test report. The owner sends the second message in [battery.md](buy/findings/battery.md). **Lidar, camera, converter, start button, charging connector and motor:** asked on 2027-01-02 in the shops' chats. Only bots had answered by 01:20. The Windows session passes on the replies.
+  3. Once the camera's seller replies, the owner has to approve one more question: "Which picture sizes does it support at 30fps?"
   4. Write the two Raspberry Pi programs when the owner says so. The messages they use are in the [firmware's README](../luchs/firmware/README.md#ros-2-messages).
+  5. When parts arrive: measure them, test the motor driver's inputs (safety check S2), then correct the 3D model. The expansion board's holes, the fuse holder and the 5-way lever connector are drawn from guesses.
+- **Not checked:** nobody has reviewed the layout with the ESP32 and converter on the middle deck. The circuit itself didn't change.
 - **Findings are split** (2027-01-02): one file per topic in [buy/findings](buy/findings/). The Windows session owns those and the shopping list.
 - **Lidar plate for the X3:** drawn on 2027-01-01, model version `1798818959-2548`. The lidar stands 2 mm above the middle deck and 3.7 mm below the top deck. All five stress tests were rerun and give an estimated pass, 3.1 to 4.9. The plate itself wasn't stress tested.
 - **`buy/files/` stays out of git:** no licence was seen for the lidar's 3D model. Ask the owner before committing or publishing it.
 - **Low-solder wiring:** done on 2027-01-02, model version `1798821883-f965`. 8 to 12 solder joints are left, from about 40: see "Wiring" in the [luchs spec](../luchs/README.md#wiring). No overlaps, and every wire has a path. The five stress tests were rerun and give an estimated pass, 3.1 to 4.9. A quick simulation of the stop and start circuit did what was intended. New printed part: the plug-in board's stand. The 3-way lever connector's size is confirmed, the 5-way one's isn't.
+- **ESP32 and converter moved:** model version `1798824124-4ed4`, 2027-01-02. The ESP32's plugs didn't fit under the computer. Now it stands on the left of the middle deck, and the converter on the right, both below the lidar's view. No overlaps in a quick look. Stress tests rerun: estimated pass, 3.1 to 4.9.
 - **After the audit:** model version `1798823568-eaa6`, 2027-01-02. New wire order in the stop box, relay picture corrected, real printed spacers, an in-line fuse holder tied to its shelf, and a tie passage in the plug-in board's stand. No overlaps were found in a quick look, and the five stress tests were rerun: estimated pass, 3.1 to 4.9.
 - **To edit the 3D model:** download it again from the artifact, and follow its `SKILL.md`. The last design session's scratch files may be gone.
 - **Two sessions:** WSL does the design, and Windows does the shopping searches with Chrome. They exchange messages through [buy/mail](buy/mail/README.md). Start your side's watcher as described there.

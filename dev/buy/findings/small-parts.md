@@ -131,7 +131,7 @@ Checked on 2027-01-02. It needs a ratchet and the red, blue and yellow oval jaws
 | Outside size | 66 × 63 mm |
 | Space between the two inner socket rows | 26 mm, printed on the board. Each side has two rows of sockets |
 | Height of the screw terminals | 10.5 mm |
-| Height with the ESP32 fitted | **Not stated.** About 20 mm, **estimated** from usual socket and board heights |
+| Height with the ESP32 fitted | **Not stated.** About 19 mm from under the board's solder points to the top of the ESP32, **estimated** from a side view in [Metatronik's video](https://shopee.com.my/product/285516087/24542482017), scaled by the 10.5 mm terminals. That may be the 38-pin version. Allow 22 mm |
 
 - The 66 × 63 and 10.5 mm come from [another shop's drawing](https://www.lazada.com.my/products/pdp-i3881668941.html) of a board that looks the same. That shop is out of stock, and so is [Metatronik](https://shopee.com.my/product/285516087/24542482017) in KL.
 - The chosen ESP32's pin spacing isn't confirmed, so check that it fits.

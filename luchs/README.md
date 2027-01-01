@@ -31,8 +31,8 @@ A round robot, 240 mm across, made of three printed decks held apart by posts.
 
 | Level | Height above the floor | What is there |
 |---|---|---|
-| Bottom deck | 15 to 85 mm | Camera at the front, with the battery behind it. Motors across the middle. ESP32 and motor driver at the back, with the computer above them |
-| Middle deck | 85 to 139 mm | Lidar, looking out between the posts. 5 V converter on the left, lying below the lidar's view. Power switch at the back, charging socket under the right rear |
+| Bottom deck | 15 to 85 mm | Camera at the front, with the battery behind it. Motors across the middle. Motor driver and plug-in board at the back, with the computer between and above them |
+| Middle deck | 85 to 139 mm | Lidar, looking out between the posts. ESP32 on the left and 5 V converter on the right, both below the lidar's view. Power switch at the back, charging socket under the right rear |
 | Top deck | 139 mm and up | greif, at the centre. Emergency stop and start buttons at the back |
 
 The wheels sit inside the round outline, so nothing sticks out when the arm is folded.
@@ -48,7 +48,7 @@ The wheels sit inside the round outline, so nothing sticks out when the arm is f
 | Highest point without the arm | | about 183 mm, the stop button | model |
 | Floor clearance | 14.9 mm | 15 mm | choice |
 | Radius used for navigation, arm folded | 75 mm | 120 mm, plus a safety margin | calculated |
-| Mass without the arm | 0.86 kg | 2.66 kg, or about 2.8 kg with wiring | model, wiring estimated |
+| Mass without the arm | 0.86 kg | 2.70 kg, or about 2.8 kg with wiring | model, wiring estimated |
 | Mass with the arm, gripper empty | | about 3.5 kg | calculated |
 | Centre of mass, without the arm | 15 mm behind the axle | over the axle, within about 1 mm | calculated from the model |
 
@@ -109,6 +109,7 @@ Changed on 2027-01-02, because the owner finds soldering hard. The steps are in 
 | Joints | How |
 |---|---|
 | Battery power, relay, diodes, 47 kΩ resistors | Lever connectors: three 5-way and eight 3-way, taped under the middle deck and to the sides of the battery box |
+| ESP32 | Screw terminals on its expansion board |
 | Motor signals, 4.7 kΩ and 10 kΩ resistors, encoder supply | A plug-in board (mini breadboard) on a printed stand at the left rear |
 | Switch and relay | Crimped terminals |
 | Stop box | One 4-pin plug. Its wires, side by side: PLUS, SHARED, **unused**, COIL PLUS. Keep this order: if COIL PLUS touched one of the first two, the stop button would do nothing. Crimped splices make the wires longer inside the box |
@@ -149,7 +150,7 @@ Room measured in the 3D model. The heat itself was not simulated.
 | | Free space above | Heatsink |
 |---|---|---|
 | Computer | about 15 mm above its cooler | The active cooler is needed. Air enters at the open sides and leaves through slots in the deck above |
-| ESP32 | 11.9 mm | Not normally needed. One up to about 8 mm tall fits |
+| ESP32 | open air on top | Not needed. Nothing may stand more than about 117 mm above the floor here, or it gets in the lidar's view |
 | Motor driver | 4.9 mm | No room for a tall one |
 | 5 V converter | open air on top, 2 mm or more below | None. It lies on the middle deck, away from the battery |
 
@@ -171,13 +172,13 @@ The stop button's box, the camera mount, and the converter's mount and cover wer
 
 Printer: Bambu Lab A1, 256 × 256 mm bed. Each deck prints in one piece. Material: PETG, about 1.25 kg in total.
 
-Print: decks, posts, wheels, motor brackets, caster housings, battery box, the trays and mounts for the boards, computer, converter, lidar and camera, the plug-in board's stand, and eight small spacers for the computer and the camera. The files are in the 3D model's Build it tab.
+Print: decks, posts, wheels, motor brackets, caster housings, battery box, the trays and mounts for the boards, ESP32, computer, converter, lidar and camera, the plug-in board's stand, and eight small spacers for the computer and the camera. The files are in the 3D model's Build it tab.
 
 **Don't print until the bought parts are measured.** The motors, couplings, casters, switch, charging socket, fuse holder, relay, ESP32 and converter are drawn from sellers' or typical sizes.
 
 ## Open points
 
-- **ESP32's place:** its tray leaves 4 mm below the board, and plugs on downward pins need about 17 mm. Redraw the tray before printing it. An expansion board with screw terminals is one way.
+- **ESP32's place:** since 2027-01-02, it stands on an expansion board with screw terminals, on the middle deck. The board's holes in the drawing are a guess, so measure the real one before printing the mount. With the ESP32 on, it may be up to 23 mm tall.
 - **Battery access:** removing the battery means taking off the top two decks.
 - **Mounting holes:** the lidar's plate is drawn for the YDLIDAR X3. The shop's tables call it an X3 Pro, so compare its feet before printing. The camera's mount has slots to suit several models, but may need redrawing for the one chosen.
 - **Arm screws:** they may stick out at most 5 mm below the top deck, nuts included. That leaves about 2.5 mm above the 40.5 mm YDLIDAR X3.
@@ -222,6 +223,7 @@ The arm's parts are bought later. They are in the [greif spec](../greif/README.m
 | Part | Qty | Must have | Example |
 |---|---|---|---|
 | Microcontroller | 1 | ESP32 (original or S3), 30 pins or more, USB | ESP32 DevKit V1 |
+| Expansion board | 1 | For a 30-pin ESP32, with a screw terminal for every pin; its sockets match the ESP32's pins; up to 66 × 63 mm, and up to 23 mm tall with the ESP32 on it | "Terminal adapter" for the ESP32 |
 | Motor driver | 1 | 2 channels with two inputs each; both inputs low = motor stopped; works at 12.6 V; 3 A continuous per channel; 3.3 V logic | Cytron MDD3A |
 | Step-down converter | 1 | **Fixed** output between 5.0 and 5.2 V, not adjustable; works down to 10 V input or lower, up to 13 V or more; 15 A or more stated, because sellers give only a maximum and it must carry 5 A all the time; protected against short circuit and overheating; up to 55 × 50 × 20 mm with its tabs | AOKIN 12 V to 5 V 15 A, 52 × 48 × 19 mm |
 | Battery charger | 1 | 12.6 V CC/CV output for 3S lithium-ion; 2 A; safety-certified, with the certificate named and shown. For the Mascot 3546, the owner accepted the maker's own declaration (2027-01-02). Its own plug gets replaced by the one matching the charging connector | 12.6 V 2 A charger |
@@ -235,7 +237,7 @@ The arm's parts are bought later. They are in the [greif spec](../greif/README.m
 | Resistors | 1 set | 4 × 4.7 kΩ, 2 × 47 kΩ, 2 × 10 kΩ, any through-hole type | |
 | Computer power lead | 1 | USB-C, rated **5 A**, right-angle plug if possible. It gets cut to about 30 cm. Many cheap leads are only rated 3 A | |
 | USB data cables | 3 | 15 to 30 cm, for the ESP32, the camera and the lidar's adapter | |
-| Jumper wires | 20 + 10 + 4 | 20 male to female, **30 cm**; 10 female to female, 20 cm; 4 male to male, 10 cm | |
+| Jumper wires | 20 + 10 + 4 | 20 male to female, **30 cm**; 10 male to male, 20 to 30 cm; 4 male to male, 10 cm | |
 | Filament | about 1.25 kg | PETG. One colour is cheaper than the three in the model | |
 | Lidar screws | 4 | M2.5 × 10 mm, flat head (ISO 7046) | |
 | Other | | Foam sheet 3 to 5 mm; heat-shrink tube; cable ties **200 mm** long, up to 4.8 mm wide, rated for 85 °C; medium threadlocker; four M2.5 × **12 mm** screws with nuts for the computer; four **M2** × 12 mm screws with nuts for the camera, once its holes are checked | |
@@ -251,7 +253,7 @@ These match the 3D model as it is now. Buy them once the motors are chosen and m
 | Shaft coupling | 2 | 6 mm bore; 22 mm flange; four M3 threaded holes on a 16 mm circle |
 | Tyre O-ring | 4 | 80 mm outside, 5 mm thick, rubber |
 | Ball caster | 2 | Steel ball; 21 mm high; 50 × 32 mm plate; holes 39 mm apart (CY-15A type) |
-| Screws and inserts | | Without spares: M3 flat-head screws, 58 × 10 mm and 4 × 16 mm; M3 button-head screws, 16 × 8 mm and 8 × 10 mm; 66 M3 heat-set inserts, 5 mm long; 8 self-tapping screws, 2.5 × 6 mm |
+| Screws and inserts | | Without spares: M3 flat-head screws, 60 × 10 mm and 4 × 16 mm; M3 button-head screws, 16 × 8 mm and 8 × 10 mm; 68 M3 heat-set inserts, 5 mm long; 8 self-tapping screws, 2.5 × 6 mm |
 
 ### Chosen parts
 

@@ -1,0 +1,36 @@
+partdown 3
+part "ESP32 mount" {
+  material "PETG"
+  color "#2f8088"
+  made by print(walls: 4, infill: 40)
+  or made by print(process: "SLS"), material "PA12"
+
+  // rough: the hole positions are a guess for a 66 x 63 mm expansion board. Measure the real one, then set these two sizes.
+  param hole_w = 57 mm in 48..58 mm "Board's holes, sideways"
+  param hole_l = 60 mm in 48..61 mm "Board's holes, front to back"
+  param peg_h = 5 mm in 4..6 mm "Height under the board"
+  param screw_y = 39 mm in 38..41 mm "Deck screws, front and back"
+
+  sketch plan on xy {
+    main = rect(63 mm, 66 mm, corner: 4 mm)
+    tongue = slot(from: [0, -screw_y], to: [0, screw_y], width: 10 mm)
+    air = rect(40 mm, 20 mm, center: [0, 17 mm], corner: 4 mm) + rect(40 mm, 20 mm, center: [0, -17 mm], corner: 4 mm)
+    outline = main + tongue - air
+  }
+  base = extrude(plan, 2 mm)
+
+  // Pegs keep the board's solder joints off the plate.
+  sketch peg_plan on xy { pegs = repeat(circle(d: 6.5 mm), at: grid(center: [0, 0], count: [2, 2], step: [hole_w, hole_l])) }
+  pegs = extrude(peg_plan, peg_h)
+  peg_holes = hole(pegs.top, at: grid(center: [0, 0], count: [2, 2], step: [hole_w, hole_l]), d: 2.1 mm, depth: 4.5 mm)
+
+  // The screws from below end in these bosses.
+  sketch boss_plan on xy { bosses = repeat(circle(d: 9 mm), at: [[0, screw_y], [0, -screw_y]]) }
+  bosses = extrude(boss_plan, 7.5 mm)
+  deck_inserts = hole(base.bottom, at: [[0, screw_y, 0], [0, -screw_y, 0]], d: 4 mm, depth: 6.5 mm)
+
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame inserts = axis(deck_inserts, at: base.bottom)
+  frame board_seat = place(origin: [0, 0, peg_h], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(base.bottom, at: [0, 0])
+}

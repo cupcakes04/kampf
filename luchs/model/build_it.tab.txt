@@ -6,7 +6,7 @@
  "before": [
   {
    "title": "Measure the bought parts first",
-   "note": "Do this before you print. Several sizes here are only typical.\nMotors: body up to 70 mm long without the shaft, and six face holes on a 31 mm circle. The shaft must reach 20 mm or more beyond the gearbox face.\nCouplings: 6 mm bore, and four M3 holes on a 16 mm circle.\nCasters: {ball_caster.height as length} high, with holes {caster_housing.caster_pitch as length} apart.\nBattery: up to 73 × 40 × 60 mm. Its protection board must charge and discharge through the same two wires (common port), and stop overcharging, draining too far and short circuits.\nSwitch: a round one for a {middle_deck.switch_d as length:1} hole.\nConverter: up to 55 × 50 × 20 mm with its tabs. Set the size of its mount to match.\nLidar: the plate is drawn for a YDLIDAR X3, from its maker's 3D model. Check that it is up to 41 mm tall, that its motor hangs about 14 mm below its feet, and that the feet are 62 mm apart in front and 50 mm behind. The shop's tables call it an X3 Pro, which may differ.\nCharging socket: a {charge_mount.hole_d as length:1} hole. Stop button: a {stop_housing.stop_d as length:1} hole, and up to 32 mm deep. Start button: a {stop_housing.start_d as length:1} hole.\nRelay: a body up to 30 × 30 × 28 mm.\nESP32 board and motor driver: compare their holes with the pegs on the board tray. See which way the ESP32's pins point: a plug on them needs about 17 mm, and the tray gives {board_tray.peg_h as length}. Don't print the tray until that is solved.\nFuse holder: an in-line one, about 28 × 20 × 11 mm lying flat.\nMotor driver: with nothing connected, measure from each of M1A, M1B, M2A and M2B to GND, and write it down. A steady reading of some kΩ suggests that a loose wire won't start a motor.\nIf something differs, change that size in the design, then print."
+   "note": "Do this before you print. Several sizes here are only typical.\nMotors: body up to 70 mm long without the shaft, and six face holes on a 31 mm circle. The shaft must reach 20 mm or more beyond the gearbox face.\nCouplings: 6 mm bore, and four M3 holes on a 16 mm circle.\nCasters: {ball_caster.height as length} high, with holes {caster_housing.caster_pitch as length} apart.\nBattery: up to 73 × 40 × 60 mm. Its protection board must charge and discharge through the same two wires (common port), and stop overcharging, draining too far and short circuits.\nSwitch: a round one for a {middle_deck.switch_d as length:1} hole.\nConverter: up to 55 × 50 × 20 mm with its tabs. Set the size of its mount to match.\nLidar: the plate is drawn for a YDLIDAR X3, from its maker's 3D model. Check that it is up to 41 mm tall, that its motor hangs about 14 mm below its feet, and that the feet are 62 mm apart in front and 50 mm behind. The shop's tables call it an X3 Pro, which may differ.\nCharging socket: a {charge_mount.hole_d as length:1} hole. Stop button: a {stop_housing.stop_d as length:1} hole, and up to 32 mm deep. Start button: a {stop_housing.start_d as length:1} hole.\nRelay: a body up to 30 × 30 × 28 mm.\nMotor driver: compare its holes with the pegs on the board tray.\nExpansion board: push the ESP32 in first, and check that its pins match the sockets. Its holes are a guess in the drawing, so measure them and set them in the ESP32 mount. With the ESP32 on, it may be up to 23 mm tall, or it gets in the lidar's view.\nFuse holder: an in-line one, about 28 × 20 × 11 mm lying flat.\nMotor driver: with nothing connected, measure from each of M1A, M1B, M2A and M2B to GND, and write it down. A steady reading of some kΩ suggests that a loose wire won't start a motor.\nIf something differs, change that size in the design, then print."
   },
   {
    "title": "Print one post and try an insert",
@@ -42,7 +42,8 @@
     "converter_mount.part",
     "relay_holder.part",
     "signal_stand.part",
-    "spacer.part"
+    "spacer.part",
+    "controller_mount.part"
    ],
    "note": "About {parts.mass as mass}, for the posts, brackets and holders",
    "inputs": [
@@ -156,14 +157,14 @@
    "count": 4
   },
   {
-   "name": "Jumper wires, female to female, 20 cm",
-   "note": "For the encoders' signals, if the motors' cables end in pins",
-   "count": 10
+   "name": "Jumper wires, male to female, 30 cm",
+   "note": "From the plug-in board to the motor driver, and from the encoders to the board and the ESP32. Two get cut for the measuring wires. The ends with pins go into the board and the screw terminals.",
+   "count": 20
   },
   {
-   "name": "Jumper wires, male to female, 30 cm",
-   "note": "From the plug-in board to the ESP32, the motor driver and the encoders. 20 cm is too short for some of them. Two get cut for the measuring wires.",
-   "count": 20
+   "name": "Jumper wires, male to male, 20 to 30 cm",
+   "note": "From the plug-in board to the ESP32's screw terminals. Eight are needed.",
+   "count": 10
   },
   {
    "name": "Jumper wires, male to male, 10 cm",
@@ -311,7 +312,7 @@
   },
   {
    "title": "Melt inserts into the holders",
-   "note": "These are the battery box, board tray, lidar plate, camera bracket, converter mount, charging plug mount and relay holder.\nOn the board tray, do the underside and the tops of the four columns.",
+   "note": "These are the battery box, board tray, lidar plate, camera bracket, converter mount, ESP32 mount, charging plug mount and relay holder.\nOn the board tray, do the underside and the tops of the four columns.",
    "moves": [
     {
      "add": "box_inserts",
@@ -365,6 +366,13 @@
     {
      "add": "converter_inserts",
      "on": "converter_mount",
+     "from": "-z",
+     "by": "press",
+     "with": "soldering_iron"
+    },
+    {
+     "add": "controller_mount_inserts",
+     "on": "controller_mount",
      "from": "-z",
      "by": "press",
      "with": "soldering_iron"
@@ -657,21 +665,9 @@
    ]
   },
   {
-   "title": "Screw the boards to the tray",
-   "note": "ESP32 in the middle, with its USB socket facing left. Motor driver on the right, seen from behind.\nThe small screws cut their own thread, so stop as soon as they are snug.\nKeep your fingers off the motor driver's test buttons once it has power: they run the motors at full speed.",
+   "title": "Screw the motor driver to the tray",
+   "note": "It goes on the right, seen from behind, with its big terminals toward the middle.\nThe small screws cut their own thread, so stop as soon as they are snug.\nKeep your fingers off its test buttons once it has power: they run the motors at full speed.",
    "moves": [
-    {
-     "add": "controller",
-     "on": "board_tray",
-     "from": "+z"
-    },
-    {
-     "add": "controller_screws",
-     "on": "controller",
-     "from": "+z",
-     "by": "screw",
-     "with": "screwdriver"
-    },
     {
      "add": "motor_driver",
      "on": "board_tray",
@@ -688,7 +684,7 @@
   },
   {
    "title": "Screw the tray to the deck",
-   "note": "It sits behind the motors. Four flat screws come from below.\nPlug the USB cable into the ESP32 now, and lead it out to the left. The computer's plate will cover it later.",
+   "note": "It sits behind the motors. Four flat screws come from below.",
    "moves": [
     {
      "add": "board_tray",
@@ -709,7 +705,7 @@
   },
   {
    "title": "Tape down the plug-in board",
-   "note": "Most of the small wires plug in here, so they need no solder.\nStick the stand to the deck at the left rear with foam tape. The ESP32's USB cable passes under it.\nSet the board on top. Pass a cable tie through the openings in both feet, just under the top, and close it along the groove in the board's middle.\nThe five holes in each short row are joined inside. The rows on the two sides of the groove are not.",
+   "note": "Most of the small wires plug in here, so they need no solder.\nStick the stand to the deck at the left rear with foam tape.\nSet the board on top. Pass a cable tie through the openings in both feet, just under the top, and close it along the groove in the board's middle.\nThe five holes in each short row are joined inside. The rows on the two sides of the groove are not.",
    "moves": [
     {
      "add": "signal_stand",
@@ -725,7 +721,7 @@
   },
   {
    "title": "Wire the motors and encoders",
-   "note": "Each motor has six wires. Go by the seller's labels, since colours vary.\nThe left motor's two wires go to M1A and M1B on the driver, and the right motor's to M2A and M2B. Swapped sides would make the robot turn the wrong way.\nSolder a resettable fuse into one of each motor's two wires. The motor's own cable is probably too short for the way round, so solder 22 AWG wire to the fuse's other leg. That makes four joints: twist the ends together first, then solder, and tug them once they are cold. Practise on scrap wire before this. Don't use a lever connector here, because these fuses get too hot for it.\nLead those two wires through the open space at the front right, between the camera and the post, with the lower fuse about 28 mm above the deck, and the other 20 mm above it. Turn their flat sides toward the post.\nThe fuses get very hot if they trip, so keep them in open air, at least 10 mm from plastic, other wires and the battery. Tie the wires on both sides of each fuse, so that it can't swing, but never tie the fuse itself. Don't touch them after a jam. Cover only their soldered leads.\nThey take roughly half a minute to trip, so they are only a backup. The firmware's cutoff is the real protection against a jammed motor.\nThe encoders' signal wires go straight to the ESP32: left to pins 18 and 19, right to 21 and 22. Their supply and ground go to the plug-in board in the next step.\nNever put 5 V or 12 V on an encoder wire.",
+   "note": "Each motor has six wires. Go by the seller's labels, since colours vary.\nThe left motor's two wires go to M1A and M1B on the driver, and the right motor's to M2A and M2B. Swapped sides would make the robot turn the wrong way.\nSolder a resettable fuse into one of each motor's two wires. The motor's own cable is probably too short for the way round, so solder 22 AWG wire to the fuse's other leg. That makes four joints: twist the ends together first, then solder, and tug them once they are cold. Practise on scrap wire before this. Don't use a lever connector here, because these fuses get too hot for it.\nLead those two wires through the open space at the front right, between the camera and the post, with the lower fuse about 28 mm above the deck, and the other 20 mm above it. Turn their flat sides toward the post.\nThe fuses get very hot if they trip, so keep them in open air, at least 10 mm from plastic, other wires and the battery. Tie the wires on both sides of each fuse, so that it can't swing, but never tie the fuse itself. Don't touch them after a jam. Cover only their soldered leads.\nThey take roughly half a minute to trip, so they are only a backup. The firmware's cutoff is the real protection against a jammed motor.\nThe encoders' supply and ground go to the plug-in board in the next step. Their signal wires go to the ESP32 later: push a male-to-female jumper wire on each now, and write on it which motor and signal it is.\nNever put 5 V or 12 V on an encoder wire.",
    "wires": [
     {
      "color": "red",
@@ -850,110 +846,13 @@
       "attached",
       "screw"
      ]
-    },
-    {
-     "color": [
-      "green",
-      "yellow"
-     ],
-     "d": "1.1 mm",
-     "from": [
-      "right_motor",
-      "-6 mm",
-      "7 mm",
-      "-66 mm"
-     ],
-     "via": [
-      [
-       "6 mm",
-       "10 mm",
-       "40 mm"
-      ],
-      [
-       "8 mm",
-       "21 mm",
-       "33 mm"
-      ]
-     ],
-     "to": [
-      "controller",
-      "10 mm",
-      "-13 mm",
-      "1.6 mm"
-     ],
-     "ends": [
-      "attached",
-      "plug"
-     ]
-    },
-    {
-     "color": [
-      "green",
-      "yellow"
-     ],
-     "d": "1.1 mm",
-     "from": [
-      "left_motor",
-      "-6 mm",
-      "7 mm",
-      "-66 mm"
-     ],
-     "via": [
-      [
-       "-6 mm",
-       "10 mm",
-       "40 mm"
-      ],
-      [
-       "-7 mm",
-       "21 mm",
-       "33 mm"
-      ]
-     ],
-     "to": [
-      "controller",
-      "-8 mm",
-      "-13 mm",
-      "1.6 mm"
-     ],
-     "ends": [
-      "attached",
-      "plug"
-     ]
     }
    ]
   },
   {
    "title": "Plug in the signal wires and resistors",
-   "note": "Use one short row of the board for each line here, and leave an empty row between them.\nRow 1: ESP32 pin 25, driver M1A, and a 4.7 kΩ resistor.\nRow 2: pin 26, driver M1B, and a 4.7 kΩ resistor.\nRow 3: pin 32, driver M2A, and a 4.7 kΩ resistor.\nRow 4: pin 33, driver M2B, and a 4.7 kΩ resistor.\nGround row A: ESP32 GND, driver GND, the other legs of two resistors, and a link to ground row B.\nGround row B: that link, the other legs of the other two resistors, and a link to ground row C.\nGround row C: that link, and both encoders' grounds.\n3.3 V row: ESP32 3.3 V, and both encoders' supplies.\nOn the driver, the order is M1A, M1B, 5VO, GND, M2A, M2B. Leave 5VO empty, since the ESP32 is powered by USB.\nThe resistors should keep the motors off while the ESP32 starts. Check them with the multimeter at the driver's end: each of the four signal pins should read about 4.7 kΩ to GND.\nBend each resistor's legs to fit, cut them to about 8 mm, and push them right in. Tie the jumper wires together beside the board, so that they can't pull out. Tape the plugs down at the motor driver too: a wire that comes off there could start a motor.\nThese pins are for an original ESP32. Avoid 0, 2, 5, 12, 14 and 15, which can switch on by themselves while it starts.",
+   "note": "The ESP32 isn't there yet. For each of its wires, push one end of a long male-to-male jumper wire into the board now, and write the pin's number on the other end.\nUse one short row of the board for each line here, and leave an empty row between them.\nRow 1: ESP32 pin 25, driver M1A, and a 4.7 kΩ resistor.\nRow 2: pin 26, driver M1B, and a 4.7 kΩ resistor.\nRow 3: pin 32, driver M2A, and a 4.7 kΩ resistor.\nRow 4: pin 33, driver M2B, and a 4.7 kΩ resistor.\nGround row A: ESP32 GND, driver GND, the other legs of two resistors, and a link to ground row B.\nGround row B: that link, the other legs of the other two resistors, and a link to ground row C.\nGround row C: that link, and both encoders' grounds.\n3.3 V row: ESP32 3.3 V, and both encoders' supplies.\nOn the driver, the order is M1A, M1B, 5VO, GND, M2A, M2B. Leave 5VO empty, since the ESP32 is powered by USB.\nThe resistors should keep the motors off while the ESP32 starts. Check them with the multimeter at the driver's end: each of the four signal pins should read about 4.7 kΩ to GND.\nBend each resistor's legs to fit, cut them to about 8 mm, and push them right in. Tie the jumper wires together beside the board, so that they can't pull out. Tape the plugs down at the motor driver too: a wire that comes off there could start a motor.\nThese pins are for an original ESP32. Avoid 0, 2, 5, 12, 14 and 15, which can switch on by themselves while it starts.",
    "wires": [
-    {
-     "color": [
-      "orange",
-      "yellow",
-      "green",
-      "blue",
-      "black",
-      "red"
-     ],
-     "d": "1.1 mm",
-     "from": [
-      "controller",
-      "-10 mm",
-      "13 mm",
-      "1.6 mm"
-     ],
-     "to": [
-      "signal_board",
-      "8 mm",
-      "12 mm",
-      "8.5 mm"
-     ],
-     "ends": [
-      "plug",
-      "plug"
-     ]
-    },
     {
      "color": [
       "orange",
@@ -1098,7 +997,7 @@
   },
   {
    "title": "Strap in the 5 V converter",
-   "note": "Its mount goes on top of the middle deck, at the left, with two flat screws from below.\nLay the converter between the low stops, with its terminals facing out to the left.\nRead the labels on its four terminals, and write down their order. It may differ from the drawing.\nPass two cable ties under it, through the slots. Pull the inner one tight over its top. Leave the outer one open until the terminal cover goes on. Keep their heads at the side, so that nothing sticks up into the lidar's view.\nIt gets warm in use, so cover nothing but its terminals, and keep wires off it.",
+   "note": "Its mount goes on top of the middle deck, at the right, with two flat screws from below.\nLay the converter between the low stops, with its terminals facing out to the right.\nRead the labels on its four terminals, and write down their order. It may differ from the drawing.\nPass two cable ties under it, through the slots. Pull the inner one tight over its top. Leave the outer one open until the terminal cover goes on. Keep their heads at the side, so that nothing sticks up into the lidar's view.\nIt gets warm in use, so cover nothing but its terminals, and keep wires off it.",
    "moves": [
     {
      "add": "converter_mount",
@@ -1120,6 +1019,41 @@
    ],
    "inputs": [
     "3.5 mm <= middle_deck.thick <= 5 mm"
+   ]
+  },
+  {
+   "title": "Fit the ESP32",
+   "note": "Its mount goes on top of the middle deck, at the left, with two flat screws from below.\nScrew the expansion board on with four small screws. They cut their own thread, so stop as soon as they are snug.\nPush the ESP32 into the sockets, with its USB socket toward the back. Check that every pin is in its hole, and that the names beside the terminals match the names on the ESP32.",
+   "moves": [
+    {
+     "add": "controller_mount",
+     "on": "middle_deck",
+     "from": "+z"
+    },
+    {
+     "add": "controller_mount_screws",
+     "on": "middle_deck",
+     "from": "-z",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "expansion_board",
+     "on": "controller_mount",
+     "from": "+z"
+    },
+    {
+     "add": "controller_screws",
+     "on": "expansion_board",
+     "from": "+z",
+     "by": "screw",
+     "with": "screwdriver"
+    },
+    {
+     "add": "controller",
+     "on": "expansion_board",
+     "from": "+z"
+    }
    ]
   },
   {
@@ -1254,7 +1188,7 @@
   },
   {
    "title": "Tape on the lever connectors",
-   "note": "Lay the middle deck upside down. Clean the plastic first, then use foam tape.\nUnder the deck go three 5-way ones, and four 3-way ones. As the robot will stand, their order from the left is BATTERY SENSE, PLUS, MINUS, MOTOR SENSE, MOTOR PLUS, SHARED. Keep them off the two screw heads in front of them. The fourth 3-way, 5 V, goes near the left rear cable hole.\nOn the battery box go four 3-way ones: FUSE IN and FUSE OUT on the left, COIL PLUS and COIL MINUS on the right. Their wire holes face up.\nWrite the name on each one. PLUS and MINUS look the same and sit side by side, so put red tape on PLUS and black tape on MINUS. Turn the levers away from the tape, so that they can open.",
+   "note": "Lay the middle deck upside down. Clean the plastic first, then use foam tape.\nUnder the deck go three 5-way ones, and four 3-way ones. As the robot will stand, their order from the left is BATTERY SENSE, PLUS, MINUS, MOTOR SENSE, MOTOR PLUS, SHARED. Keep them off the two screw heads in front of them. The fourth 3-way, 5 V, goes near the right rear cable hole.\nOn the battery box go four 3-way ones: FUSE IN and FUSE OUT on the left, COIL PLUS and COIL MINUS on the right. Their wire holes face up.\nWrite the name on each one. PLUS and MINUS look the same and sit side by side, so put red tape on PLUS and black tape on MINUS. Turn the levers away from the tape, so that they can open.",
    "moves": [
     {
      "add": [
@@ -1288,8 +1222,136 @@
    ]
   },
   {
+   "title": "Wire the ESP32",
+   "note": "Stand the middle deck on its left edge, at the robot's left. Lead all these wires up through the left rear hole. Pass the thin end of the ESP32's USB cable through first, and plug it in.\nPut each wire's pin into the terminal with its number, tighten the screw, and tug it.\nFrom the plug-in board: 25, 26, 32, 33, GND and 3.3 V.\nFrom the encoders: left to 18 and 19, right to 21 and 22.\nTwo more, 34 and 35, come with the measuring wires.\nLeave the 5 V terminal empty, which may be marked VIN. Tie the wires together below the hole, and keep them lower than the top of the ESP32, out of the lidar's view.",
+   "wires": [
+    {
+     "color": [
+      "orange",
+      "yellow",
+      "green",
+      "blue"
+     ],
+     "d": "1.1 mm",
+     "from": [
+      "expansion_board",
+      "26 mm",
+      "4 mm",
+      "12.1 mm"
+     ],
+     "via": [
+      [
+       "-66 mm",
+       "51.6 mm",
+       "87 mm"
+      ]
+     ],
+     "to": [
+      "signal_board",
+      "8 mm",
+      "12 mm",
+      "8.5 mm"
+     ],
+     "ends": [
+      "screw",
+      "plug"
+     ]
+    },
+    {
+     "color": [
+      "black",
+      "red"
+     ],
+     "d": "1.1 mm",
+     "from": [
+      "expansion_board",
+      "-26 mm",
+      "18 mm",
+      "12.1 mm"
+     ],
+     "via": [
+      [
+       "-66 mm",
+       "51.6 mm",
+       "87 mm"
+      ]
+     ],
+     "to": [
+      "signal_board",
+      "8 mm",
+      "18 mm",
+      "8.5 mm"
+     ],
+     "ends": [
+      "screw",
+      "plug"
+     ]
+    },
+    {
+     "color": [
+      "green",
+      "yellow"
+     ],
+     "d": "1.1 mm",
+     "from": [
+      "right_motor",
+      "-6 mm",
+      "7 mm",
+      "-66 mm"
+     ],
+     "via": [
+      [
+       "-66 mm",
+       "51.6 mm",
+       "87 mm"
+      ]
+     ],
+     "to": [
+      "expansion_board",
+      "-26 mm",
+      "-8 mm",
+      "12.1 mm"
+     ],
+     "ends": [
+      "attached",
+      "screw"
+     ]
+    },
+    {
+     "color": [
+      "green",
+      "yellow"
+     ],
+     "d": "1.1 mm",
+     "from": [
+      "left_motor",
+      "-6 mm",
+      "7 mm",
+      "-66 mm"
+     ],
+     "via": [
+      [
+       "-66 mm",
+       "51.6 mm",
+       "87 mm"
+      ]
+     ],
+     "to": [
+      "expansion_board",
+      "-26 mm",
+      "-2 mm",
+      "12.1 mm"
+     ],
+     "ends": [
+      "attached",
+      "screw"
+     ]
+    }
+   ]
+  },
+  {
    "title": "Wire the battery side",
-   "note": "A lithium pack can burn if its wires touch each other. Keep the battery unplugged, and the 10 A fuse out, until every wire is in place. If the battery came with bare wires, stop and have the seller fit its plug.\nLay the middle deck beside the robot, with enough wire to stand it there. Use 16 AWG wire for all of this, except where it says otherwise.\nPlus: the XT60 lead's red wire goes to FUSE IN, and from there to the 10 A fuse holder. Its other lead goes to FUSE OUT. Keep the part before the fuse as short as you can.\nFrom FUSE OUT to the switch, and from the switch to PLUS. Use the 4.8 mm blue terminals on the switch, and never the 6.3 mm ones, which would sit loose and get hot. Don't use the wires that came with the switch. Lead the wires out sideways under it.\nFrom PLUS to the converter's input, and to relay blade 30 with a 6.3 mm blue terminal.\nMinus: the XT60 lead's black wire goes to MINUS. From there go to the converter, the motor driver and COIL MINUS.\nThe converter's wires go up through the left front hole in the middle deck. Crimp a fork terminal on each, and screw them tight.\nTug the motor driver's minus wire: if it came loose, the motors' current would flow back through the ESP32.\nCharging socket: solder its plus to one lead of the 3 A fuse holder, and its minus to a 22 AWG wire. Cover both with heat-shrink. The fuse holder's other lead goes to FUSE OUT, and the minus wire to MINUS. These contacts stay live with the switch off, so keep the cap on.\nSolder the socket's plug to the charger's lead, and check plus and minus with the multimeter before you ever join them. Have someone qualified check these four joints.",
+   "note": "A lithium pack can burn if its wires touch each other. Keep the battery unplugged, and the 10 A fuse out, until every wire is in place. If the battery came with bare wires, stop and have the seller fit its plug.\nLeave enough wire for the middle deck to stand on its left edge, at the robot's left. Use 16 AWG wire for all of this, except where it says otherwise.\nPlus: the XT60 lead's red wire goes to FUSE IN, and from there to the 10 A fuse holder. Its other lead goes to FUSE OUT. Keep the part before the fuse as short as you can.\nFrom FUSE OUT to the switch, and from the switch to PLUS. Use the 4.8 mm blue terminals on the switch, and never the 6.3 mm ones, which would sit loose and get hot. Don't use the wires that came with the switch. Lead the wires out sideways under it.\nFrom PLUS to the converter's input, and to relay blade 30 with a 6.3 mm blue terminal.\nMinus: the XT60 lead's black wire goes to MINUS. From there go to the converter, the motor driver and COIL MINUS.\nThe converter's wires go up through the right front hole in the middle deck. Crimp a fork terminal on each, and screw them tight.\nTug the motor driver's minus wire: if it came loose, the motors' current would flow back through the ESP32.\nCharging socket: solder its plus to one lead of the 3 A fuse holder, and its minus to a 22 AWG wire. Cover both with heat-shrink. The fuse holder's other lead goes to FUSE OUT, and the minus wire to MINUS. These contacts stay live with the switch off, so keep the cap on.\nSolder the socket's plug to the charger's lead, and check plus and minus with the multimeter before you ever join them. Have someone qualified check these four joints.",
    "moves": [
     {
      "add": "battery",
@@ -1688,7 +1750,7 @@
   },
   {
    "title": "Add the two measuring wires",
-   "note": "They let the ESP32 see the battery's voltage, and whether the stop button has cut the motors. They need no solder.\nBattery: put one leg of a 47 kΩ resistor in PLUS and the other in BATTERY SENSE beside it. Cut the female end off a male-to-female jumper wire, strip it, fold it double, and put it in BATTERY SENSE too. Its pin goes to a free row on the plug-in board.\nIn that row, add a 10 kΩ resistor to ground row B, and a jumper wire to ESP32 pin 34.\nMotors: the same from MOTOR PLUS and MOTOR SENSE, to another free row and pin 35. Its 10 kΩ resistor goes to ground row C.\nSlide heat-shrink over the 47 kΩ resistors' bare legs, because one end carries 12 V. Keep them at the connectors, so that the long wires never carry 12 V.\nA full battery gives about 2.2 V at the pin. Read both pins as analog inputs, because that is too low to count as a digital high.\nIf one comes loose at its lever connector, the firmware should stop the motors. But if one comes loose at the ESP32, the pin can read anything, so the check in the test step matters.\nThese pin numbers are for an original ESP32. An S3 board needs others.",
+   "note": "They let the ESP32 see the battery's voltage, and whether the stop button has cut the motors. They need no solder.\nBattery: put one leg of a 47 kΩ resistor in PLUS and the other in BATTERY SENSE beside it. Cut the female end off a male-to-female jumper wire, strip it, fold it double, and put it in BATTERY SENSE too. Its pin goes to a free row on the plug-in board.\nIn that row, add a 10 kΩ resistor to ground row B, and a long jumper wire to the ESP32's terminal 34.\nMotors: the same from MOTOR PLUS and MOTOR SENSE, to another free row and terminal 35. Its 10 kΩ resistor goes to ground row C.\nSlide heat-shrink over the 47 kΩ resistors' bare legs, because one end carries 12 V. Keep them at the connectors, so that the long wires never carry 12 V.\nA full battery gives about 2.2 V at the pin. Read both pins as analog inputs, because that is too low to count as a digital high.\nIf one comes loose at its lever connector, the firmware should stop the motors. But if one comes loose at the ESP32, the pin can read anything, so the check in the test step matters.\nThese pin numbers are for an original ESP32. An S3 board needs others.",
    "wires": [
     {
      "color": "gray",
@@ -1769,6 +1831,36 @@
       "plug",
       "plug"
      ]
+    },
+    {
+     "color": [
+      "purple",
+      "white"
+     ],
+     "d": "1.1 mm",
+     "from": [
+      "signal_board",
+      "-8 mm",
+      "13 mm",
+      "8.5 mm"
+     ],
+     "via": [
+      [
+       "-66 mm",
+       "51.6 mm",
+       "87 mm"
+      ]
+     ],
+     "to": [
+      "expansion_board",
+      "26 mm",
+      "-10 mm",
+      "12.1 mm"
+     ],
+     "ends": [
+      "plug",
+      "screw"
+     ]
     }
    ]
   },
@@ -1778,7 +1870,7 @@
   },
   {
    "title": "Join the computer's power lead",
-   "note": "Cut the lead about 30 cm from the USB-C plug. A long one loses too much voltage.\nCheck with the multimeter which of its bare wires is plus and which is minus. If there is a bare braid, it's usually part of the minus.\nThere are thinner wires too. Cut each to a different length, and cover each one on its own with heat-shrink: if one touched plus, it could destroy the computer.\nPut its minus wire up through the left rear hole in the middle deck. Put its plus wire in the 5 V connector beside that hole. The lead must be rated for 5 A.\nLead one end of the 7.5 A fuse holder up through the hole, and put its other end in the same connector.\nCrimp a fork terminal on the fuse holder's lead and on the minus wire, and screw them into the 5 V output.\nLower the cover over the four terminals, with a wire in each slot, and pull the outer cable tie tight over it. The cover should keep fingers and loose metal off the screws.\nKeep the plug loose for later.",
+   "note": "Cut the lead about 30 cm from the USB-C plug. A long one loses too much voltage.\nCheck with the multimeter which of its bare wires is plus and which is minus. If there is a bare braid, it's usually part of the minus.\nThere are thinner wires too. Cut each to a different length, and cover each one on its own with heat-shrink: if one touched plus, it could destroy the computer.\nPut its minus wire up through the right rear hole in the middle deck. Put its plus wire in the 5 V connector beside that hole. The lead must be rated for 5 A.\nLead one end of the 7.5 A fuse holder up through the hole, and put its other end in the same connector.\nCrimp a fork terminal on the fuse holder's lead and on the minus wire, and screw them into the 5 V output.\nLower the cover over the four terminals, with a wire in each slot, and pull the outer cable tie tight over it. The cover should keep fingers and loose metal off the screws.\nKeep the plug loose for later.",
    "wires": [
     {
      "color": "red",
@@ -1801,9 +1893,19 @@
      ],
      "via": [
       [
-       "-107 mm",
-       "-7.3 mm",
+       "107 mm",
+       "7.3 mm",
        "103.5 mm"
+      ],
+      [
+       "105 mm",
+       "40 mm",
+       "98 mm"
+      ],
+      [
+       "66 mm",
+       "51.6 mm",
+       "87 mm"
       ]
      ]
     },
@@ -1848,14 +1950,24 @@
      ],
      "via": [
       [
-       "-107 mm",
-       "-7.3 mm",
-       "103.5 mm"
+       "108 mm",
+       "11 mm",
+       "103 mm"
       ],
       [
-       "-107 mm",
-       "36 mm",
-       "95 mm"
+       "105 mm",
+       "40 mm",
+       "98 mm"
+      ],
+      [
+       "67 mm",
+       "51.6 mm",
+       "92 mm"
+      ],
+      [
+       "66 mm",
+       "51 mm",
+       "80 mm"
       ]
      ]
     }
@@ -1898,7 +2010,7 @@
   },
   {
    "title": "Connect the computer",
-   "note": "Check the power lead with the multimeter once more: 5.0 to 5.2 V, with plus and minus the right way round. Then switch off and plug it into the computer.\nPlug in the ESP32's USB cable, which has been on the board since the tray went in. Two more go to the camera and the lidar's adapter. The fourth port stays free for the arm's camera.\nThe lidar's cable goes down through the slot behind it.\nA Raspberry Pi 5 can't tell that this converter gives 5 A, and then limits its USB ports. Add the line usb_max_current_enable=1 to its config.txt, but only with a converter that is rated for the current.\nWith the computer busy, run vcgencmd get_throttled. It should say 0x0. If not, the 5 V is too low: shorten the lead.\nTie the cables clear of the wheels and the computer's fan.",
+   "note": "Check the power lead with the multimeter once more: 5.0 to 5.2 V, with plus and minus the right way round. Then switch off and plug it into the computer.\nPlug in the ESP32's USB cable. Two more go to the camera and the lidar's adapter. The fourth port stays free for the arm's camera.\nThe lidar's cable goes down through the slot behind it.\nA Raspberry Pi 5 can't tell that this converter gives 5 A, and then limits its USB ports. Add the line usb_max_current_enable=1 to its config.txt, but only with a converter that is rated for the current.\nWith the computer busy, run vcgencmd get_throttled. It should say 0x0. If not, the 5 V is too low: shorten the lead.\nTie the cables clear of the wheels and the computer's fan.",
    "wires": [
     {
      "color": "gray",
@@ -1918,6 +2030,13 @@
      "ends": [
       "plug",
       "attached"
+     ],
+     "via": [
+      [
+       "-66 mm",
+       "51.6 mm",
+       "87 mm"
+      ]
      ]
     },
     {
@@ -1964,7 +2083,7 @@
   },
   {
    "title": "Test it with the wheels off the floor",
-   "note": "Don't press START until the firmware has all five of these: it stops when commands stop, it stops when a wheel jams, it brakes a wheel that runs by itself, it has a watchdog, and it stays still after START until a new command comes.\nPlug the stop box in, and lay it beside you.\nThe wheels can start without warning. Stand the deck on a box, so that they spin freely. Keep fingers, hair and cables away from them.\nPlug the battery in, switch on, and check that the computer starts. The motors should stay off until you press START.\nYour firmware must stop both motors if no command comes for 0.5 s, or if a driven wheel's encoder stops counting for 1 s. A jammed motor can get hot enough to soften its bracket, and the 10 A fuse won't blow. The resettable fuses are only a slow backup.\nAlso turn on the ESP32's hardware watchdog, so that it restarts if its program hangs.\nRun each motor slowly. Forward should turn both wheels forward, and each encoder should count up. If one is backward, swap its two motor wires.\nTest it while the wheels turn. First close the program that sends the commands, with the USB cable left in: the wheels should stop within 0.5 s. Then unplug one encoder signal at a time. Last, pull the ESP32's USB cable. The motors should stop each time. Don't test by holding a wheel.\nAlso pull each of the four signal wires out of the plug-in board, one at a time, at the ESP32's side: that wheel should stop or stay still.\nDo the same at the motor driver's end, with a finger on STOP. The wheel may run by itself for about half a second, and then the firmware should brake it. If it keeps running, press STOP, and don't use the robot.\nPull the wires from pins 34 and 35 at the ESP32, one at a time. Write down what the status message says. If it still says READY, a loose wire there won't show by itself.\nThen press the stop button while the wheels turn. They should stop, and the computer should stay on. While STOP is pressed, the status message must say NO_SUPPLY. Twist the button to release it: it must still say NO_SUPPLY, and the wheels should stay off until you press START. If either fails, don't use the robot.\nDo that again while the computer keeps asking for speed. After START, the wheels must stay still until a new command arrives. The firmware has to see that the motors had no supply, set both outputs to zero and forget its old speed.\nCheck that the ESP32 reads the battery's voltage correctly. Below 10.8 V it should warn you. If it stays below 10.5 V for a few seconds, it should stop the motors, and the computer should shut itself down. The converter may cut out at 10 V, and a sudden power cut can damage the memory card.\nIf anything gets hot or smells, switch off and unplug the battery.\nSwitch off and unplug it when you finish."
+   "note": "Don't press START until the firmware has all five of these: it stops when commands stop, it stops when a wheel jams, it brakes a wheel that runs by itself, it has a watchdog, and it stays still after START until a new command comes.\nPlug the stop box in, and lay it beside you.\nThe wheels can start without warning. Stand the deck on a box, so that they spin freely. Keep fingers, hair and cables away from them.\nPlug the battery in, switch on, and check that the computer starts. The motors should stay off until you press START.\nYour firmware must stop both motors if no command comes for 0.5 s, or if a driven wheel's encoder stops counting for 1 s. A jammed motor can get hot enough to soften its bracket, and the 10 A fuse won't blow. The resettable fuses are only a slow backup.\nAlso turn on the ESP32's hardware watchdog, so that it restarts if its program hangs.\nRun each motor slowly. Forward should turn both wheels forward, and each encoder should count up. If one is backward, swap its two motor wires.\nTest it while the wheels turn. First close the program that sends the commands, with the USB cable left in: the wheels should stop within 0.5 s. Then unplug one encoder signal at a time. Last, pull the ESP32's USB cable. The motors should stop each time. Don't test by holding a wheel.\nAlso pull each of the four signal wires out of the plug-in board, one at a time, at the ESP32's side: that wheel should stop or stay still.\nDo the same at the motor driver's end, with a finger on STOP. The wheel may run by itself for about half a second, and then the firmware should brake it. If it keeps running, press STOP, and don't use the robot.\nTake the wires off the ESP32's terminals 34 and 35, one at a time. Write down what the status message says. If it still says READY, a loose wire there won't show by itself.\nThen press the stop button while the wheels turn. They should stop, and the computer should stay on. While STOP is pressed, the status message must say NO_SUPPLY. Twist the button to release it: it must still say NO_SUPPLY, and the wheels should stay off until you press START. If either fails, don't use the robot.\nDo that again while the computer keeps asking for speed. After START, the wheels must stay still until a new command arrives. The firmware has to see that the motors had no supply, set both outputs to zero and forget its old speed.\nCheck that the ESP32 reads the battery's voltage correctly. Below 10.8 V it should warn you. If it stays below 10.5 V for a few seconds, it should stop the motors, and the computer should shut itself down. The converter may cut out at 10 V, and a sudden power cut can damage the memory card.\nIf anything gets hot or smells, switch off and unplug the battery.\nSwitch off and unplug it when you finish."
   },
   {
    "title": "Pack the battery and close the deck",

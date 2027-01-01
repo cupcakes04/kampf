@@ -1,0 +1,23 @@
+partdown 3
+part "Expansion board" {
+  material "Circuit board" (density: 1850 kg/m3)
+  color "#2c6e49"
+  mass 30 g
+  bought
+  designation "Expansion board with screw terminals for a 30-pin ESP32, about 66 x 63 mm, up to 23 mm tall with the ESP32 on it"
+  use mount = part("controller_mount.part")
+  // rough: the outline is from a shop's drawing of a board that looks the same. The holes are a guess.
+  sketch board_plan on xy { board = rect(63 mm, 66 mm, corner: 2 mm) }
+  board = extrude(board_plan, 1.6 mm)
+  sketch socket_plan on board.top { sockets = rect(2.5 mm, 38.1 mm, center: [-13 mm, 0]) + rect(2.5 mm, 38.1 mm, center: [13 mm, 0]) }
+  sockets = extrude(socket_plan, 8.5 mm)
+  sketch terminal_plan on board.top { terminals = rect(8 mm, 50 mm, center: [-26 mm, 0]) + rect(8 mm, 50 mm, center: [26 mm, 0]) }
+  terminals = extrude(terminal_plan, 10.5 mm)
+  holes = hole(board.bottom, at: [[mount.hole_w / 2, mount.hole_l / 2, 0], [-mount.hole_w / 2, mount.hole_l / 2, 0], [mount.hole_w / 2, -mount.hole_l / 2, 0], [-mount.hole_w / 2, -mount.hole_l / 2, 0]], d: 3 mm)
+  color sockets "#4a5054"
+  color terminals "#3f9a5f"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame screws = axis(holes, at: board.top)
+  // The ESP32 stands 2.5 mm above its sockets, on its pin strips, with its USB socket to the back.
+  frame controller_seat = place(origin: [0, 0, 12.6 mm], z: [0, 0, 1], x: [0, -1, 0])
+}

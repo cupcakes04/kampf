@@ -5,9 +5,9 @@ part "Board tray" {
   made by print(walls: 4, infill: 40)
   or made by print(process: "SLS"), material "PA12"
 
-  // why: a separate tray, so a board with other holes needs only this reprinted.
+  // why: a separate tray, so a motor driver with other holes needs only this reprinted. The ESP32 is on the middle deck, since its plugs didn't fit under the computer.
   param col_h = 23 mm in 20..26 mm "Height of the columns"
-  param peg_h = 4 mm in 3..6 mm "Height of the pegs under the boards"
+  param peg_h = 4 mm in 3..6 mm "Height of the pegs under the motor driver"
   param col_x1 = -29 mm in -30..-28 mm "Left front column"
   param col_x2 = 32.3 mm in 31..33 mm "Right front column"
   param col_x3 = 47.5 mm in 46..49 mm "Back columns, sideways"
@@ -15,13 +15,11 @@ part "Board tray" {
   param col_y2 = 92 mm in 90..93 mm "Back columns"
 
   let t = 2.5 mm
-  let controller_at = [2 mm, 42 mm]
   let driver_at = [61.2 mm, 48 mm]
-  let controller_pegs = grid(center: controller_at, count: [2, 2], step: [46 mm, 23.5 mm])
   let driver_pegs = grid(center: driver_at, count: [2, 2], step: [43.18 mm, 36.58 mm])
 
   // One plate in front, with two arms that pass the caster housing.
-  // why: it stops short at the left, so that the USB plug of the ESP32 board has room.
+  // why: it stops short at the left, where the plug-in board stands.
   sketch plan on xy {
     main = rect(140 mm, 43 mm, center: [16 mm, 47.5 mm], corner: 4 mm)
     arms = rect(13 mm, 44 mm, center: [col_x3, 76 mm], corner: 5 mm) + rect(13 mm, 44 mm, center: [-col_x3, 76 mm], corner: 5 mm)
@@ -33,11 +31,9 @@ part "Board tray" {
   sketch column_plan on xy { columns = repeat(circle(d: 8.5 mm), at: [[col_x1, col_y1], [col_x2, col_y1], [col_x3, col_y2], [-col_x3, col_y2]]) }
   columns = extrude(column_plan, col_h)
 
-  // Short pegs keep the boards' solder joints off the plate.
-  sketch peg_plan on xy { pegs = repeat(circle(d: 5.6 mm), at: controller_pegs) + repeat(circle(d: 5.6 mm), at: driver_pegs) }
+  // Short pegs keep the board's solder joints off the plate.
+  sketch peg_plan on xy { pegs = repeat(circle(d: 5.6 mm), at: driver_pegs) }
   pegs = extrude(peg_plan, t + peg_h)
-  // rough: only the motor driver's holes are from a datasheet. Measure the ESP32 board.
-  peg_holes_b = hole(pegs.top, at: controller_pegs, d: 2.1 mm, depth: 5.5 mm)
   peg_holes_c = hole(pegs.top, at: driver_pegs, d: 2.1 mm, depth: 5.5 mm)
 
   deck_inserts = hole(plate.bottom, at: [[col_x1, col_y1, 0], [col_x2, col_y1, 0], [col_x3, col_y2, 0], [-col_x3, col_y2, 0]], d: 4 mm, depth: 7 mm)
@@ -47,7 +43,6 @@ part "Board tray" {
   frame inserts = axis(deck_inserts, at: plate.bottom)
   frame upper_inserts = axis(top_inserts, at: columns.top)
   frame computer_level = place(origin: [0, 0, col_h], z: [0, 0, 1], x: [1, 0, 0])
-  frame controller_seat = place(origin: [2 mm, 42 mm, t + peg_h], z: [0, 0, 1], x: [1, 0, 0])
   frame driver_seat = place(origin: [61.2 mm, 48 mm, t + peg_h], z: [0, 0, 1], x: [1, 0, 0])
   frame print_bed = place(plate.bottom, at: [0, 46 mm])
 }
