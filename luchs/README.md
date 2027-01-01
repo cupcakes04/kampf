@@ -27,7 +27,7 @@ The ESP32 on the robot runs the motors and reads the lidar. It sends the data ov
 ## To decide
 
 1. **Buy the kit without printed parts, or buy each part separately?** See [parts.md](parts.md).
-2. **Camera and computer.** The FYP hardware page wants a Pi-class board and a USB camera. The kit has neither, so they need space, power and a mast I design myself. Option: get it driving with lidar only, then add the camera.
+2. **Camera and computer.** The FYP hardware page wants a Pi-class board and a USB camera. The kit has neither, so they need space, power and a mast that needs designing. Option: get it driving with lidar only, then add the camera.
 3. **Battery.** The kit is designed for 6 AA alkaline cells. Two 18650 lithium cells also fit, but the seller says that is at your own risk, and they need protected cells and a proper charger.
 4. **Budget.** Not set. The FYP notes mention about RM 700 as the usual project cap.
 

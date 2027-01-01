@@ -19,13 +19,13 @@ Prices are in USD from the Maker's Pet site, looked up on 2027-01-01. Shipping a
 | M3 × 6 mm button-head hex screws | 13 | local shop | | [ ] |
 | Metal shaft for the caster roller | 1 | local shop | Size not listed; measure it in the 3D model | [ ] |
 
-The parts with a price add up to about **$123**.
+The parts with a price add up to about **$122**.
 
 ### Or buy the kit
 
-The [120 mm Build Pack](https://makerspet.com/product/arduino-ros2-self-driving-robot-120mm-build-pack/) is **$77 to $150**, depending on the options: with or without lidar, with or without printed parts, and which battery holder. The page text I could read doesn't give a price per option.
+The [120 mm Build Pack](https://makerspet.com/product/arduino-ros2-self-driving-robot-120mm-build-pack/) is **$77 to $150**, depending on the options: with or without lidar, with or without printed parts, and which battery holder. The price per option only shows once the options are selected on the page, so it is not noted here.
 
-With lidar and **no** printed parts, it covers the electronics above and still leaves the printing to me. Select those options on the page, then compare with the $123.
+With lidar and **no** printed parts, it covers the electronics above and still leaves the printing to do. Select those options on the page, then compare with the $122.
 
 ## Print
 
@@ -41,10 +41,10 @@ Material: PETG is recommended, PLA is fine indoors. The base is about 124 mm acr
 | Caster mounts | 1 pair | body v1.0.0 | [ ] |
 | Wheels, 43 mm | 2 | [wheels v1.0.0](https://github.com/makerspet/store/tree/main/WHEEL-43MM/v1.0.0) | [ ] |
 | Motor clamps | 1 pair | [clamps v1.0.0](https://github.com/makerspet/store/tree/main/N20-CLAMPS/v1.0.0) | [ ] |
-| Camera mast | 1 | none, I design it | [ ] |
+| Camera mast | 1 | none, needs designing | [ ] |
 
 - For the caster roller and wheels, set **Seam Position** to **Random** in the slicer, or they may knock as they roll.
-- I haven't opened the print files yet. The links come from the seller's pages.
+- The print files have not been opened or test-printed yet. The links come from the seller's pages.
 
 ## Order
 
