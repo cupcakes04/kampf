@@ -73,11 +73,7 @@ assembly "Luchs robot base" {
   joint battery_box_on = fixed(bottom_deck.deck_turned, battery_box.base, same_way: true)
   joint battery_in = fixed(battery_box.pack_seat, battery.base, same_way: true)
   use fuse_holder = part("fuse_holder.part")
-  use fuse_screw = part("round_screw.part", length: 6 mm)
-  use fuse_insert = part("insert.part")
   joint fuse_on = fixed(battery_box.fuse_seat, fuse_holder.seat, same_way: true)
-  joint fuse_screw_on = fixed(fuse_holder.screw, fuse_screw.head)
-  joint fuse_insert_in = fixed(battery_box.fuse_seat, fuse_insert.mouth)
   joint tray_on = fixed(bottom_deck.deck, board_tray.base, same_way: true)
   joint converter_mount_on = fixed(middle_deck.converter_seat, converter_mount.seat, same_way: true)
   joint converter_on = fixed(converter_mount.converter_seat, converter.seat, same_way: true)
@@ -86,6 +82,8 @@ assembly "Luchs robot base" {
   joint driver_on = fixed(board_tray.driver_seat, motor_driver.seat, same_way: true)
   joint computer_plate_on = fixed(board_tray.computer_level, computer_plate.base, same_way: true)
   joint computer_on = fixed(computer_plate.computer_seat, computer.seat, same_way: true)
+  use computer_spacers = part("spacer.part", length: 4 mm, bore: 2.9 mm, outside: 6 mm, copies: 4)
+  joint computer_spacers_on = fixed(computer.spacer_tops, computer_spacers.top)
   joint switch_on = fixed(middle_deck.switch_seat, power_switch.seat, same_way: true)
 
   use charge_socket = part("charge_socket.part")
@@ -116,6 +114,8 @@ assembly "Luchs robot base" {
   joint camera_bracket_on = fixed(middle_deck.camera_front, camera_bracket.base, same_way: true)
   joint camera_cradle_on = fixed(camera_bracket.cradle_seat, camera_cradle.pivot, same_way: true)
   joint camera_on = fixed(camera_cradle.camera_seat, camera.back, same_way: true)
+  use camera_spacers = part("spacer.part", length: 5.5 mm, bore: 2.4 mm, outside: 5 mm, copies: 4)
+  joint camera_spacers_on = fixed(camera.spacer_tops, camera_spacers.top)
 
   // Flat screws, all flush with the decks.
   use post_screws_a = part("flat_screw.part", copies: 4)
@@ -217,4 +217,38 @@ assembly "Luchs robot base" {
   joint i22 = fixed(converter_mount.inserts, converter_inserts.mouth)
   joint i20 = fixed(camera_cradle.insert_right, tilt_inserts[0].mouth, same_way: true)
   joint i21 = fixed(camera_cradle.insert_left, tilt_inserts[1].mouth, same_way: true)
+
+  // Lever connectors join the power wires without solder. Foam tape holds them.
+  // why: they lie in the free space over the motors, away from the lidar plate's screws, and on the battery box's sides.
+  use levers_5 = part("lever_5.part", copies: 3)
+  use levers_3 = part("lever_3.part", copies: 8)
+  frame plus_at = place(origin: [-43.5 mm, 11.3 mm, 85 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame minus_at = place(origin: [-11.5 mm, 11.3 mm, 85 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame motor_plus_at = place(origin: [41.4 mm, 11.3 mm, 85 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame battery_sense_at = place(origin: [-69.5 mm, 11.3 mm, 85 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame motor_sense_at = place(origin: [14.95 mm, 11.3 mm, 85 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame shared_at = place(origin: [67.85 mm, 11.3 mm, 85 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame five_volt_at = place(origin: [-59.5 mm, 33.5 mm, 85 mm], z: [0, 0, -1], x: [-1, 0, 0])
+  frame coil_plus_at = place(origin: [39.5 mm, -56 mm, 52 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame coil_minus_at = place(origin: [39.5 mm, -35.5 mm, 52 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame fuse_in_at = place(origin: [-39.5 mm, -35.5 mm, 52 mm], z: [-1, 0, 0], x: [0, -1, 0])
+  frame fuse_out_at = place(origin: [-39.5 mm, -56 mm, 52 mm], z: [-1, 0, 0], x: [0, -1, 0])
+  joint plus_on = fixed(plus_at, levers_5[0].seat, same_way: true)
+  joint minus_on = fixed(minus_at, levers_5[1].seat, same_way: true)
+  joint motor_plus_on = fixed(motor_plus_at, levers_5[2].seat, same_way: true)
+  joint battery_sense_on = fixed(battery_sense_at, levers_3[0].seat, same_way: true)
+  joint motor_sense_on = fixed(motor_sense_at, levers_3[1].seat, same_way: true)
+  joint shared_on = fixed(shared_at, levers_3[2].seat, same_way: true)
+  joint five_volt_on = fixed(five_volt_at, levers_3[3].seat, same_way: true)
+  joint coil_plus_on = fixed(coil_plus_at, levers_3[4].seat, same_way: true)
+  joint coil_minus_on = fixed(coil_minus_at, levers_3[5].seat, same_way: true)
+  joint fuse_in_on = fixed(fuse_in_at, levers_3[6].seat, same_way: true)
+  joint fuse_out_on = fixed(fuse_out_at, levers_3[7].seat, same_way: true)
+
+  // The small signal wires and resistors plug in here, at the left rear.
+  use signal_stand = part("signal_stand.part")
+  use signal_board = part("signal_board.part")
+  frame stand_at = place(origin: [-73 mm, 50.8 mm, 19 mm], z: [0, 0, 1], x: [1, 0, 0])
+  joint stand_on = fixed(stand_at, signal_stand.base, same_way: true)
+  joint signal_board_on = fixed(signal_stand.board_seat, signal_board.seat, same_way: true)
 }

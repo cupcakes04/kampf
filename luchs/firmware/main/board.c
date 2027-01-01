@@ -126,13 +126,13 @@ void board_init(void)
     init_adc();
 }
 
-void board_set_outputs(const float output[2])
+void board_set_outputs(const float output[2], bool brake_high)
 {
     for (int i = 0; i < 2; i++) {
         uint32_t duty = (uint32_t)lroundf(fminf(fabsf(output[i]), 1.0f) * PWM_FULL);
         ledc_channel_t a = (ledc_channel_t)(2 * i), b = (ledc_channel_t)(2 * i + 1);
-        ESP_ERROR_CHECK(ledc_set_duty(LEDC_HIGH_SPEED_MODE, a, output[i] > 0 ? duty : 0));
-        ESP_ERROR_CHECK(ledc_set_duty(LEDC_HIGH_SPEED_MODE, b, output[i] < 0 ? duty : 0));
+        ESP_ERROR_CHECK(ledc_set_duty(LEDC_HIGH_SPEED_MODE, a, brake_high ? PWM_FULL : output[i] > 0 ? duty : 0));
+        ESP_ERROR_CHECK(ledc_set_duty(LEDC_HIGH_SPEED_MODE, b, brake_high ? PWM_FULL : output[i] < 0 ? duty : 0));
         ESP_ERROR_CHECK(ledc_update_duty(LEDC_HIGH_SPEED_MODE, a));
         ESP_ERROR_CHECK(ledc_update_duty(LEDC_HIGH_SPEED_MODE, b));
     }

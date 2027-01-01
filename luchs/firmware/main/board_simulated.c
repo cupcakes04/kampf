@@ -14,9 +14,9 @@ void board_motors_off(void) {}
 
 void board_init(void) { last_us = esp_timer_get_time(); }
 
-void board_set_outputs(const float output[2])
+void board_set_outputs(const float output[2], bool brake_high)
 {
-    for (int i = 0; i < 2; i++) wanted[i] = output[i];
+    for (int i = 0; i < 2; i++) wanted[i] = brake_high ? 0 : output[i];
 }
 
 void board_read(int32_t counts[2], float *battery_v, float *supply_v)

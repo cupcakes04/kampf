@@ -1,0 +1,16 @@
+partdown 3
+part "Lever connector, 5-way" {
+  material "PC"
+  color "#d9dcd8"
+  mass 4 g
+  bought
+  designation "Lever wire connector, 5-way, for 24 to 12 AWG (WAGO 221-415 size)"
+  // rough: size from memory of the common type. Measure the real one.
+  sketch body_plan on xy { body = rect(30 mm, 18.6 mm, corner: 1 mm) }
+  body = extrude(body_plan, 6.4 mm)
+  // The levers flip up, away from the face that is taped down.
+  sketch lever_plan on body.top { levers = repeat(rect(4.6 mm, 13 mm, center: [0, -2 mm]), at: row(from: [-11.2 mm, 0], to: [11.2 mm, 0], count: 5)) }
+  levers = extrude(lever_plan, 2 mm)
+  color levers "#e07b1f"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

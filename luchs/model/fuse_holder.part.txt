@@ -4,14 +4,10 @@ part "Fuse holder" {
   color "#c8453a"
   mass 10 g
   bought
-  designation "Blade fuse holder with screw tab and lid, with a 10 A fuse"
-  // rough: size of a common single holder.
-  sketch tab_plan on xy { tab = rect(16 mm, 12 mm, center: [-3 mm, 0], corner: 3 mm) }
-  tab = extrude(tab_plan, 2 mm)
-  sketch body_plan on xy { body = rect(13 mm, 14 mm, center: [-13 mm, 0], corner: 2 mm) }
-  body = extrude(body_plan, 24 mm)
-  screw_hole = hole(tab.top, at: [0, 0], d: 3.4 mm)
+  designation "In-line blade fuse holder with lid and wire leads, 18 AWG or thicker, with a 10 A fuse"
+  // rough: size of a common in-line holder, lying flat with its lid outward. Measure the real one.
+  sketch body_plan on xy { body = rect(28 mm, 20 mm, corner: 2 mm) }
+  body = extrude(body_plan, 11 mm)
   lid_line = chamfer(edges(body.top, body.sides), 1.5 mm)
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
-  frame screw = place(origin: [0, 0, 2 mm], z: [0, 0, 1])
 }

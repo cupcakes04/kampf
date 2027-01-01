@@ -62,7 +62,7 @@ static void control_task(void *unused)
         taskEXIT_CRITICAL(&lock);
 
         drive_output_t out = drive_step(&drive, &in, dt);
-        board_set_outputs(out.output);
+        board_set_outputs(out.output, out.brake_high);
         ESP_ERROR_CHECK(esp_task_wdt_reset());
 #ifdef CONFIG_LUCHS_CRASH_TEST
         static int driven_ms;

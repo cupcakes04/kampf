@@ -1,0 +1,26 @@
+partdown 3
+part "Plug-in board stand" {
+  material "PETG"
+  color "#2f8088"
+  made by print(walls: 4, infill: 40)
+  or made by print(process: "SLS"), material "PA12"
+
+  param height = 15 mm in 15..18 mm "Height, to clear the deck's rim"
+  param top_t = 2.5 mm in 2..3 mm "Thickness of the top"
+  param foot_w = 30.5 mm in 28..31 mm "Width of the feet"
+
+  // why: the board is wider than the gap beside the rim, so it stands above it. The ESP32's USB cable passes underneath.
+  sketch top_plan on xy(height - top_t) { top = rect(35 mm, 46.4 mm, corner: 1.5 mm) }
+  top = extrude(top_plan, top_t)
+  sketch foot_plan on xy { feet = rect(foot_w, 3.5 mm, center: [17.5 mm - foot_w / 2, 21.45 mm]) + rect(foot_w, 3.5 mm, center: [17.5 mm - foot_w / 2, -21.45 mm]) }
+  feet = extrude(foot_plan, height - top_t)
+
+  // A cable tie passes through both feet here, then up around the board's ends and along the groove in its middle.
+  // why: the board covers the whole top, so a tie can't come up through that.
+  sketch tie_plan on xz { ties = rect(5.5 mm, 2.5 mm, center: [0, height - top_t - 1.25 mm]) }
+  ties = cut(tie_plan)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame board_seat = place(origin: [0, 0, height], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(top.end, at: [0, 0])
+}

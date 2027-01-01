@@ -1,0 +1,14 @@
+partdown 3
+part "Plug-in board" {
+  material "ABS"
+  color "#eceeea"
+  mass 13 g
+  bought
+  designation "Mini breadboard, 170 holes, about 47 x 35 x 8.5 mm"
+  sketch board_plan on xy { board = rect(35 mm, 47 mm, corner: 1 mm) }
+  board = extrude(board_plan, 8.5 mm)
+  // The gap between its two halves. The tie that holds it lies here.
+  sketch gap_plan on board.top { gap = rect(3 mm, 47 mm) }
+  gap = cut(gap_plan, depth: 2 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

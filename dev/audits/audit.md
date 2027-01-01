@@ -33,7 +33,7 @@ Severity: **Blocker** = unsafe, or would cause a wrong purchase. Count: 1 Blocke
 | A6 | The full list costs roughly RM 1,430 to RM 2,540 | Should fix | Before buying | Owner chooses the computer and what may go over budget | Going over RM 1,000 is OK |
 | A7 | The computer advice is out of date on speed, software support and price | Should fix | Before buying | Update it as described below | Raspberry Pi 5 chosen. 8 GB |
 | A8 | Parts needed for a working robot are missing from "To buy" | Should fix | Before buying | Add the list below | Done: added to "To buy" |
-| A9 | The ESP32 can't tell that stop was pressed, so the robot may jump when START is pressed | Should fix | Before power-on | Two resistors and one firmware rule | Wiring and rule added. The measuring pins must be analog, because 2.2 V is too low for a digital high. Firmware still to be written |
+| A9 | The ESP32 can't tell that stop was pressed, so the robot may jump when START is pressed | Should fix | Before power-on | Two resistors and one firmware rule | Wiring and rule added. The measuring pins must be analog, because 2.2 V is too low for a digital high. Firmware written on 2027-01-01 |
 | A10 | The resettable motor fuses may not trip, and there is no room for them where the steps put them | Should fix | Before power-on | Treat the firmware as the only real protection, and name a place for them | Done: placed at the front right. Later changed to 0.75 A hold and 1.5 A trip by the [safety check](safety-check-2027-01-01.md) |
 | A11 | The ESP32's USB plug has about 10 mm of room, and is fitted after it is covered | Should fix | Before printing | Move or turn the board, and plug it in earlier | Done: about 60 mm of room, and plugged in earlier |
 | A12 | The "motors off at start-up" resistors only work with some drivers and some ESP32 pins | Should fix | Before buying | Add a line to the driver row, and fix the pin list | Done in the spec and wiring |
@@ -43,7 +43,7 @@ Severity: **Blocker** = unsafe, or would cause a wrong purchase. Count: 1 Blocke
 | A14 | The robot rocks about 1° between its casters | Minor | Before printing | Reduce the gap, or move weight forward | Gap cut to 1 mm. The balance point stays over the axle |
 | A15 | A level camera sees only the lower 0.73 m of a person at 0.9 m | Minor | Before power-on | Start with the full 15° tilt | Done: starts at 15° |
 | A16 | The documents disagree on 5.0 V or 5.1 V, and a Raspberry Pi 5 needs a setting changed | Minor | Before power-on | One wording, and one line in the setup steps | Done in the spec and steps |
-| A17 | The ready-made Arduino library for micro-ROS has no confirmed Jazzy release | Minor | Before power-on | Plan for the ESP-IDF component | Open: firmware choice |
+| A17 | The ready-made Arduino library for micro-ROS has no confirmed Jazzy release | Minor | Before power-on | Plan for the ESP-IDF component | Done: the firmware uses the ESP-IDF component |
 | A18 | A few single faults stop the emergency stop from working, without any sign | Minor | Before power-on | Test the stop button at the start of every session | Test added to the steps and the safety rules |
 | A19 | The mass leaves out cables and wiring | Minor | Before printing | Use 2.8 kg, not 2.56 kg | Done in the spec |
 | A20 | Many charging connector sets have the pins on the wrong half | Minor | Before buying | Ask the seller for a photo of the panel half | Done in the spec |

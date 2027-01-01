@@ -1,0 +1,17 @@
+partdown 3
+part "Spacer" {
+  material "PETG"
+  color "#2f8088"
+  made by print(walls: 4, infill: 100)
+  or made by print(process: "SLS"), material "PA12"
+
+  param length = 4 mm in 3..8 mm "Length"
+  param bore = 2.9 mm in 2.2..3.2 mm "Hole for the screw"
+  param outside = 6 mm in 5..6.5 mm "Outside diameter"
+
+  // Keeps a board's solder joints off the plate behind it.
+  sketch plan on xy { ring = circle(d: outside) - circle(d: bore) }
+  ring = extrude(plan, length)
+  frame top = place(origin: [0, 0, length], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 0], z: [0, 0, -1])
+}

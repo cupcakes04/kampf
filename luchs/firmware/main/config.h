@@ -41,6 +41,8 @@
 #define JAM_TIME_S 1.0f
 #define JAM_MIN_COUNTS 20        // about 1.3 mm of wheel travel, in the driven direction
 #define CONTROL_WATCHDOG_MS 300
+#define RUNAWAY_SPEED 0.05f      // m/s. A wheel this fast while its output is 0...
+#define RUNAWAY_TIME_S 0.5f      // ...for this long is running by itself
 
 #define SUPPLY_ON_V 9.0f         // motor supply counts as on above this...
 #define SUPPLY_OFF_V 8.0f        // ...and as off below this

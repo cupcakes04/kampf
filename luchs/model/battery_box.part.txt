@@ -36,7 +36,9 @@ part "Battery box" {
   // why: the main fuse sits right beside the pack, so its unfused lead stays short.
   sketch shelf_plan on xy { shelf = rect(36 mm, 18 mm, center: [screw_x + 14 mm, 46 mm], corner: 2 mm) - rect(in_x + wall, 80 mm, center: [0, mid_y]) }
   shelf = extrude(shelf_plan, 6 mm)
-  fuse_insert = hole(shelf.top, at: [screw_x + 26 mm, 46 mm], d: 4 mm, depth: 6 mm)
+  // A cable tie passes under the shelf here and over the fuse holder, which has no screw tab.
+  sketch fuse_tie_plan on xz { fuse_tie = rect(5.5 mm, 2.5 mm, center: [screw_x + 20 mm, 1.25 mm]) }
+  fuse_tie = cut(fuse_tie_plan)
 
   // Slots let heat out. They are too narrow for a finger.
   sketch vent_plan on xz {
@@ -50,7 +52,7 @@ part "Battery box" {
 
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   frame inserts = axis(ear_inserts, at: ears.bottom)
-  frame fuse_seat = place(shelf.top, at: [screw_x + 26 mm, 46 mm])
+  frame fuse_seat = place(shelf.top, at: [screw_x + 20 mm, 46 mm])
   frame pack_seat = place(origin: [0, mid_y, wall], z: [0, 0, 1], x: [1, 0, 0])
   frame print_bed = place(block.bottom, at: [0, mid_y])
 }

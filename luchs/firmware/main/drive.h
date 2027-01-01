@@ -9,6 +9,7 @@ typedef enum {
     DRIVE_WAIT_FOR_ZERO,    // supply is back, but the computer still asks for the old speed
     DRIVE_READY,            // follows commands
     DRIVE_JAMMED,           // a driven wheel didn't turn. Cleared by the stop button
+    DRIVE_RUNAWAY,          // a wheel ran by itself. Cleared by the stop button
     DRIVE_BATTERY_UNREADABLE,
     DRIVE_BATTERY_EMPTY,    // stays until the robot is switched off
 } drive_state_t;
@@ -23,6 +24,7 @@ typedef struct {
 
 typedef struct {
     float output[2];        // -1 to 1, left and right. 0 brakes the motor
+    bool brake_high;        // brake with both driver inputs on instead. See update_runaway()
 } drive_output_t;
 
 typedef struct {
@@ -41,6 +43,8 @@ typedef struct {
     float jam_time[2];
     int32_t jam_counts[2];
     int jam_direction[2];
+    float runaway_time[2];
+    bool runaway;
     bool supply_on;
     float supply_time;      // how long the supply has disagreed with supply_on
     float low_time, empty_time;

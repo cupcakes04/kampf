@@ -48,7 +48,7 @@ The wheels sit inside the round outline, so nothing sticks out when the arm is f
 | Highest point without the arm | | about 183 mm, the stop button | model |
 | Floor clearance | 14.9 mm | 15 mm | choice |
 | Radius used for navigation, arm folded | 75 mm | 120 mm, plus a safety margin | calculated |
-| Mass without the arm | 0.86 kg | 2.59 kg, or about 2.8 kg with wiring | model, wiring estimated |
+| Mass without the arm | 0.86 kg | 2.66 kg, or about 2.8 kg with wiring | model, wiring estimated |
 | Mass with the arm, gripper empty | | about 3.5 kg | calculated |
 | Centre of mass, without the arm | 15 mm behind the axle | over the axle, within about 1 mm | calculated from the model |
 
@@ -81,9 +81,9 @@ The wheels sit inside the round outline, so nothing sticks out when the arm is f
 - **ROS 2 version:** Jazzy, on Ubuntu 24.04. The older Humble (Ubuntu 22.04) reaches end of support in May 2027. The computer, the PC and micro-ROS on the ESP32 should all use the same version.
 - **Lidar position:** middle deck, centred on the turning axis, scanning about 122 mm above the floor. It stands on four printed posts, because the YDLIDAR X3's motor hangs 13.5 mm below its feet. All this comes from the maker's 3D model, so measure the real part. The deck posts block a few thin slices of the view, so filter those angles out in software.
 - **The lidar misses low things:** anything shorter than about 120 mm, such as shoes. The camera has to spot those.
-- **Front camera:** one, in the middle, looking straight ahead. With a 90 to 100° lens it sees 45 to 50° to each side. The lidar sees all round, but not low things at the sides, so luchs turns to face a direction before it drives that way. This differs from the two cameras that the FYP is leaning towards (Q15).
+- **Front camera:** one, in the middle, looking straight ahead. With a 90 to 100° lens it sees 45 to 50° to each side. The sensor is wide (16:9), so a 640 × 480 picture may be cropped and see only about 42° to each side. Plan on 1280 × 720. The lidar sees all round, but not low things at the sides, so luchs turns to face a direction before it drives that way. This differs from the two cameras that the FYP is leaning towards (Q15).
 - **Camera tilt:** start at 15° up, the most the mount allows. By calculation, it then sees up to 1.2 m high on a person 0.9 m away, and the floor from about 0.16 m ahead. Level, it would see only up to 0.73 m.
-- **Camera height:** about 58 mm above the floor at 15°, against 250 mm in the FYP simulation. The detector was only tested at 250 mm, and it already missed a person at 0.9 m, when only the legs were in view. Test it again at the real height.
+- **Camera height:** the lens is about 65 mm above the floor at 15°, against 250 mm in the FYP simulation. The detector was only tested at 250 mm, and it already missed a person at 0.9 m, when only the legs were in view. Test it again at the real height.
 - **Detector load:** about 55 to 65 ms per image for YOLO26 nano on the Raspberry Pi 5's CPU, by Ultralytics' figures. Navigation uses the same CPU, so expect less in practice.
 
 ## Power
@@ -94,7 +94,7 @@ The wheels sit inside the round outline, so nothing sticks out when the arm is f
 | Motors and arm servos | straight from the battery, through a 10 A fuse and a switch | choice |
 | Charging | through a keyed plug at the right rear with its own 3 A fuse, without removing the battery | model |
 | Emergency stop | button on top, at the back. Releases a relay that feeds the motors, and later the arm. The computer stays on. After a stop, press START to get power back | model |
-| Computer | 5 V from a step-down converter. Set `usb_max_current_enable=1` in the Raspberry Pi's config.txt, or its USB ports stay limited to 0.6 A in total | choice |
+| Computer | 5 V from a step-down converter, through a lead of about 30 cm. At 5 A, 1 m of thin wire would lose about 0.5 V. Set `usb_max_current_enable=1` in the Raspberry Pi's config.txt, or its USB ports stay limited to 0.6 A in total | choice |
 | ESP32, lidar and camera | 5 V over USB from the computer. No hub | choice |
 | Measuring | two ESP32 analog pins read the battery's voltage and the motors' supply, each through a 47 kΩ and a 10 kΩ resistor. 12.6 V reads as about 2.2 V | choice |
 | Low battery | warn below 10.8 V. Below 10.5 V for a few seconds, stop the motors and shut the computer down. The converter may cut out at 10 V | choice |
@@ -102,15 +102,29 @@ The wheels sit inside the round outline, so nothing sticks out when the arm is f
 
 If every motor and servo stalled at once, they would draw about 16 to 19 A, more than the 10 A fuse, switch and battery allow. Never fit a bigger fuse. Plan the arm's power supply and limit the servo current in software before fitting the arm.
 
+## Wiring
+
+Changed on 2027-01-02, because the owner finds soldering hard. The steps are in the 3D model's Build it tab.
+
+| Joints | How |
+|---|---|
+| Battery power, relay, diodes, 47 kΩ resistors | Lever connectors: three 5-way and eight 3-way, taped under the middle deck and to the sides of the battery box |
+| Motor signals, 4.7 kΩ and 10 kΩ resistors, encoder supply | A plug-in board (mini breadboard) on a printed stand at the left rear |
+| Switch and relay | Crimped terminals |
+| Stop box | One 4-pin plug. Its wires, side by side: PLUS, SHARED, **unused**, COIL PLUS. Keep this order: if COIL PLUS touched one of the first two, the stop button would do nothing. Crimped splices make the wires longer inside the box |
+| **Soldered:** the motors' two resettable fuses (4 joints), the charging socket and its plug (4), and the buttons if they only have pins (4) | 8 to 12 joints, against about 40 before |
+
 ## Safety rules
 
-From the audit and three safety checks, the last one on the redesign ([report](../dev/audits/safety-check-2027-01-01.md)). They can miss things, so have someone qualified check the battery and charging wiring before first use.
+From the audits and four safety checks, the last one on the new wiring ([report](../dev/audits/safety-check-2027-01-02.md)). They can miss things, so have someone qualified check the battery and charging wiring before first use.
 
 - **Motor cutoff, in the ESP32 firmware:** stop both motors if no command comes for 0.5 s, or if a driven wheel's encoder stops counting for 1 s. A jammed motor can get hot enough to soften its bracket, and the fuse won't blow. Turn on the ESP32's hardware watchdog too. Test the cutoff by closing the program that sends commands, with the USB cable left in.
 - **Motor cutoff, in hardware:** a resettable fuse (PTC) in one lead of each motor. It is only a slow backup: it takes roughly half a minute to trip. It gets very hot when it trips, so it hangs in the open space at the front right, at least 10 mm from plastic, other wires and the battery.
-- **Motors off at start-up:** a 4.7 kΩ resistor from each motor driver input to ground. Don't use ESP32 pins 0, 2, 5, 12, 14 or 15 for the motors.
+- **Motors off at start-up:** a 4.7 kΩ resistor from each motor driver input to ground, on the plug-in board. The driver's datasheet mentions no such resistors of its own. Check all four with a multimeter at the driver's end. Don't use ESP32 pins 0, 2, 5, 12, 14 or 15 for the motors.
+- **A wheel that runs by itself, in the ESP32 firmware:** if a signal wire comes off the motor driver, that wheel might run at full speed. After 0.5 s, the firmware switches both inputs of each motor on, which brakes it. Tape the plugs down at the driver.
 - **After an emergency stop, in the ESP32 firmware:** when the motors have no supply, set both outputs to zero and reset the speed control. Accept new commands only once the supply is back and the computer has asked for zero speed, or gone quiet for 0.5 s. Otherwise the robot could jump when START is pressed.
-- **Test the stop button at the start of every session,** with the wheels turning slowly. A stuck relay, or a short between the button's wires, would give no other sign.
+- **Test the stop button at the start of every session,** with the wheels turning slowly. They must stop, and `/base_status` must say `NO_SUPPLY`, both while the button is pressed and after you release it. Otherwise, don't drive. A stuck relay, a short between the button's wires, or a loose wire at ESP32 pin 35 would give no other sign.
+- **The computer's cut USB-C lead:** it has thin wires besides plus and minus. Cover each one on its own. One touching plus could destroy the computer.
 - **5 V converter:** it gets warm, so cover nothing but its terminals, with the printed cover. A 7.5 A fuse in its 5 V plus wire protects the computer's lead.
 - **Pushing or carrying:** press the stop button first. Turning the motors by hand makes them generate power, which could switch the relay on.
 - **Firmware first:** the [firmware](firmware/README.md) has the motor cutoffs, the watchdog and the restart rule above, but it has only been tested in simulation. Do the tests in its README, wheels off the floor, before luchs drives.
@@ -157,12 +171,13 @@ The stop button's box, the camera mount, and the converter's mount and cover wer
 
 Printer: Bambu Lab A1, 256 × 256 mm bed. Each deck prints in one piece. Material: PETG, about 1.25 kg in total.
 
-Print: decks, posts, wheels, motor brackets, caster housings, battery box, and the trays and mounts for the boards, computer, converter, lidar and camera. The files are in the 3D model's Build it tab.
+Print: decks, posts, wheels, motor brackets, caster housings, battery box, the trays and mounts for the boards, computer, converter, lidar and camera, the plug-in board's stand, and eight small spacers for the computer and the camera. The files are in the 3D model's Build it tab.
 
 **Don't print until the bought parts are measured.** The motors, couplings, casters, switch, charging socket, fuse holder, relay, ESP32 and converter are drawn from sellers' or typical sizes.
 
 ## Open points
 
+- **ESP32's place:** its tray leaves 4 mm below the board, and plugs on downward pins need about 17 mm. Redraw the tray before printing it. An expansion board with screw terminals is one way.
 - **Battery access:** removing the battery means taking off the top two decks.
 - **Mounting holes:** the lidar's plate is drawn for the YDLIDAR X3. The shop's tables call it an X3 Pro, so compare its feet before printing. The camera's mount has slots to suit several models, but may need redrawing for the one chosen.
 - **Arm screws:** they may stick out at most 5 mm below the top deck, nuts included. That leaves about 2.5 mm above the 40.5 mm YDLIDAR X3.
@@ -174,7 +189,7 @@ Print: decks, posts, wheels, motor brackets, caster housings, battery box, and t
 
 For whoever does the shopping: **any model that meets the requirements is fine.** The examples only show what kind of part is meant. Nothing has been bought.
 
-**Status (2027-01-01):** the search is under way. Candidates and prices are in [findings.md](../dev/buy/findings.md). Leave "Buy last" until the motors are chosen. Find and compare only: the owner decides what to buy.
+**Status (2027-01-01):** the search is under way. Candidates and prices are in [findings](../dev/buy/findings/). Leave "Buy last" until the motors are chosen. Find and compare only: the owner decides what to buy.
 
 How to choose:
 1. Every "must have" has to be stated in the listing, or confirmed by the seller. If it isn't, skip it.
@@ -209,22 +224,22 @@ The arm's parts are bought later. They are in the [greif spec](../greif/README.m
 | Microcontroller | 1 | ESP32 (original or S3), 30 pins or more, USB | ESP32 DevKit V1 |
 | Motor driver | 1 | 2 channels with two inputs each; both inputs low = motor stopped; works at 12.6 V; 3 A continuous per channel; 3.3 V logic | Cytron MDD3A |
 | Step-down converter | 1 | **Fixed** output between 5.0 and 5.2 V, not adjustable; works down to 10 V input or lower, up to 13 V or more; 15 A or more stated, because sellers give only a maximum and it must carry 5 A all the time; protected against short circuit and overheating; up to 55 × 50 × 20 mm with its tabs | AOKIN 12 V to 5 V 15 A, 52 × 48 × 19 mm |
-| Battery charger | 1 | 12.6 V CC/CV output for 3S lithium-ion; 2 A; safety-certified, with the certificate named and shown. Its own plug gets replaced by the one matching the charging connector | 12.6 V 2 A charger |
-| Fuse and holder | 1 | 10 A blade fuse; holder with a lid and a screw tab | |
+| Battery charger | 1 | 12.6 V CC/CV output for 3S lithium-ion; 2 A; safety-certified, with the certificate named and shown. For the Mascot 3546, the owner accepted the maker's own declaration (2027-01-02). Its own plug gets replaced by the one matching the charging connector | 12.6 V 2 A charger |
+| Fuse and holder | 1 | 10 A blade fuse from a named maker, such as Littelfuse, with its rating marked on it; in-line holder with a lid and wire leads, 18 AWG or thicker, about 28 × 20 × 11 mm. A cable tie holds it | |
 | Power switch | 1 | Rated 15 A or more at 12 V **DC**, as sold for cars. Ignore AC ratings; round, for a 20 mm hole | 20 mm round rocker switch |
 | Charging connector | 1 pair | 2-pin; keyed and locking; 13 mm panel hole; female contacts on the panel side (ask for a photo, and don't accept pins there); 5 A or more; about 20 mm deep behind the panel; with a cap and matching plug | SP13 type |
 | Stop button | 1 | 16 mm hole; latching, twist to release; **normally closed** contact, 1 A or more at 12 V DC; head up to 30 mm wide, up to 32 mm deep behind the panel | 16 mm emergency stop |
 | Start button | 1 | 12 mm hole; momentary; normally open; flat head; 1 A or more at 12 V DC; up to 26 mm deep | 12 mm push button |
 | Relay | 1 | 12 V automotive; normally open, 4 blades (30, 85, 86, 87); 30 A or more; 6.3 mm blades; no mounting tab, or one that can be cut off; body up to 30 × 30 × 28 mm | 12 V 30 A car relay |
-| Small wiring parts | 1 set | Two in-line blade fuse holders, one with a 3 A fuse and one with a 7.5 A fuse; four insulated fork terminals for the converter's screws; two 1N4007 diodes; 3-pin JST-SM plug pair; 22 AWG wire in three colours; four 5-way lever connectors; eight insulated 6.3 mm spade terminals; two spare 10 A fuses | |
+| Small wiring parts | 1 set | Two in-line blade fuse holders, one with a 3 A fuse and one with a 7.5 A fuse; four insulated fork terminals for the converter's screws; two 1N4007 diodes; one 4-pin JST-SM plug pair with 15 cm of wire or more on each half, 22 to 20 AWG; five red insulated butt splices for 22 to 18 AWG; 2 m of 22 AWG wire in each of two colours; lever connectors rated 20 A or more, from a known brand (WAGO 221 type): four 5-way and ten 3-way; mini breadboard with 170 holes, about 47 × 35 × 8.5 mm; thin double-sided foam tape; **fully** insulated female spade terminals, with the metal blade covered too: two **blue 4.8 mm** (16 to 14 AWG) for the power switch, two **blue 6.3 mm** (16 to 14 AWG) for relay blades 30 and 87, two **red 6.3 mm** (22 to 18 AWG) for relay blades 85 and 86, and a few spares. **The two blue sizes look alike, so don't mix them:** a loose one gets hot; two spare 10 A fuses | |
 | Resistors | 1 set | 4 × 4.7 kΩ, 2 × 47 kΩ, 2 × 10 kΩ, any through-hole type | |
-| Computer power lead | 1 | USB-C, rated **5 A**, bare wires at one end, right-angle plug if possible. Many cheap leads are only rated 3 A | |
+| Computer power lead | 1 | USB-C, rated **5 A**, right-angle plug if possible. It gets cut to about 30 cm. Many cheap leads are only rated 3 A | |
 | USB data cables | 3 | 15 to 30 cm, for the ESP32, the camera and the lidar's adapter | |
-| Jumper wires | 20 | Female to female, 20 cm | |
+| Jumper wires | 20 + 10 + 4 | 20 male to female, **30 cm**; 10 female to female, 20 cm; 4 male to male, 10 cm | |
 | Filament | about 1.25 kg | PETG. One colour is cheaper than the three in the model | |
 | Lidar screws | 4 | M2.5 × 10 mm, flat head (ISO 7046) | |
-| Other | | Foam sheet 3 to 5 mm; heat-shrink tube; cable ties, two of them rated for 85 °C; medium threadlocker; 12 M2.5 screws and nuts, 8 to 12 mm | |
-| Wire and connectors | 1 set | 18 AWG silicone wire, plug pair rated 15 A or more | XT30 or XT60 |
+| Other | | Foam sheet 3 to 5 mm; heat-shrink tube; cable ties **200 mm** long, up to 4.8 mm wide, rated for 85 °C; medium threadlocker; four M2.5 × **12 mm** screws with nuts for the computer; four **M2** × 12 mm screws with nuts for the camera, once its holes are checked | |
+| Wire and connectors | 1 set | **16 AWG** silicone wire, red and black, for everything behind the 10 A fuse alone. Not 18 AWG: a 6.3 mm spade terminal is tested at 10 A with 16 AWG, but only 7 A with 18 AWG (TE 108-106496 and 108-2043). XT60 lead, male, with 16 AWG or thicker wires already fitted | XT60 |
 
 ### Buy last
 
@@ -236,7 +251,7 @@ These match the 3D model as it is now. Buy them once the motors are chosen and m
 | Shaft coupling | 2 | 6 mm bore; 22 mm flange; four M3 threaded holes on a 16 mm circle |
 | Tyre O-ring | 4 | 80 mm outside, 5 mm thick, rubber |
 | Ball caster | 2 | Steel ball; 21 mm high; 50 × 32 mm plate; holes 39 mm apart (CY-15A type) |
-| Screws and inserts | | Without spares: M3 flat-head screws, 58 × 10 mm and 4 × 16 mm; M3 button-head screws, 1 × 6 mm, 16 × 8 mm and 8 × 10 mm; 67 M3 heat-set inserts, 5 mm long; 8 self-tapping screws, 2.5 × 6 mm |
+| Screws and inserts | | Without spares: M3 flat-head screws, 58 × 10 mm and 4 × 16 mm; M3 button-head screws, 16 × 8 mm and 8 × 10 mm; 66 M3 heat-set inserts, 5 mm long; 8 self-tapping screws, 2.5 × 6 mm |
 
 ### Chosen parts
 

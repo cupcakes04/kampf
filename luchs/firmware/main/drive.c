@@ -80,7 +80,7 @@ static void update_state(drive_t *d, const drive_input_t *in)
         d->jam_time[0] = d->jam_time[1] = 0;
         return;
     }
-    if (d->state == DRIVE_JAMMED) return;
+    if (d->state == DRIVE_JAMMED || d->state == DRIVE_RUNAWAY) return;
     if (!plausible(in->battery_v)) {
         d->state = DRIVE_BATTERY_UNREADABLE;
         return;
@@ -129,9 +129,32 @@ static float wheel_output(drive_t *d, int i, float target, float dt)
     return clamp(expected + clamp(SPEED_KP * error + d->integral[i], MAX_CORRECTION), 1.0f);
 }
 
-drive_output_t drive_step(drive_t *d, const drive_input_t *in, float dt)
+// If a signal wire comes off the motor driver, that input may read as "on" and the
+// wheel runs, whatever the output is. Switching both inputs of each motor on brakes
+// it (MDD3A datasheet, table 3), and it only needs the wire that is still there.
+static void update_runaway(drive_t *d, drive_output_t *out, float dt)
 {
-    drive_output_t out = {{0, 0}};
+    if (!d->supply_on) {
+        d->runaway = false;
+        d->runaway_time[0] = d->runaway_time[1] = 0;
+        return;
+    }
+    for (int i = 0; i < 2; i++) {
+        bool alone = out->output[i] == 0 && fabsf(d->speed[i]) > RUNAWAY_SPEED;
+        d->runaway_time[i] = alone ? d->runaway_time[i] + dt : 0;
+        if (d->runaway_time[i] >= RUNAWAY_TIME_S) d->runaway = true;
+    }
+    if (!d->runaway) return;
+    reset_motion(d);
+    out->output[0] = out->output[1] = 0;
+    out->brake_high = true;
+    // An empty battery stays visible, because the computer has to shut down.
+    if (d->state != DRIVE_BATTERY_EMPTY) d->state = DRIVE_RUNAWAY;
+}
+
+static drive_output_t control(drive_t *d, const drive_input_t *in, float dt)
+{
+    drive_output_t out = {0};
     if (!d->started) {
         d->started = true;
         memcpy(d->last_counts, in->counts, sizeof d->last_counts);
@@ -182,6 +205,13 @@ drive_output_t drive_step(drive_t *d, const drive_input_t *in, float dt)
     return out;
 }
 
+drive_output_t drive_step(drive_t *d, const drive_input_t *in, float dt)
+{
+    drive_output_t out = control(d, in, dt);
+    update_runaway(d, &out, dt);
+    return out;
+}
+
 const char *drive_state_name(drive_state_t state)
 {
     switch (state) {
@@ -189,6 +219,7 @@ const char *drive_state_name(drive_state_t state)
     case DRIVE_WAIT_FOR_ZERO: return "WAIT_FOR_ZERO";
     case DRIVE_READY: return "READY";
     case DRIVE_JAMMED: return "JAMMED";
+    case DRIVE_RUNAWAY: return "RUNAWAY";
     case DRIVE_BATTERY_UNREADABLE: return "BATTERY_UNREADABLE";
     case DRIVE_BATTERY_EMPTY: return "BATTERY_EMPTY";
     }

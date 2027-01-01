@@ -7,10 +7,10 @@ part "Onboard computer" {
   designation "Raspberry Pi 5, 4 or 8 GB, with its active cooler"
   // rough: the board's outline, holes and order of ports are real. The heights and the cooler are stand-ins.
   let holes_at = [[-39 mm, -24.5 mm], [19 mm, -24.5 mm], [-39 mm, 24.5 mm], [19 mm, 24.5 mm]]
-  sketch spacer_plan on xy { spacers = repeat(circle(d: 5 mm), at: holes_at) }
-  spacers = extrude(spacer_plan, 5 mm)
   sketch board_plan on xy(4 mm) { board = rect(85 mm, 56 mm, center: [0, 0], corner: 3 mm) }
   board = extrude(board_plan, 1.6 mm)
+  // Four printed spacers hold the board 4 mm above its plate.
+  holes = hole(board.end, at: holes_at, d: 2.7 mm)
   // From the front: network, then two pairs of USB ports.
   sketch port_plan on xy(5 mm) { ports = rect(21 mm, 16 mm, center: [34.5 mm, -17.8 mm]) + rect(18 mm, 14 mm, center: [36 mm, 1.1 mm]) + rect(18 mm, 14 mm, center: [36 mm, 19 mm]) }
   ports = extrude(port_plan, 16 mm)
@@ -25,4 +25,5 @@ part "Onboard computer" {
   color power "#c3c8cb"
   color sink "#c3c8cb"
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame spacer_tops = axis(holes, at: board.start)
 }

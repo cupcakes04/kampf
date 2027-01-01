@@ -19,6 +19,7 @@ typedef struct {
     bool blocked[2];        // wheel can't turn
     bool encoder_dead[2];   // one signal wire missing: the count only flickers
     bool encoder_reversed[2];
+    int loose_high[2];      // 1 or 2: the driver's input A or B has lost its wire and reads as on
     bool sending;           // the computer repeats its command at 20 Hz
     float linear, angular;
     int step;
@@ -49,7 +50,12 @@ static void step(robot_t *r)
     }
     r->out = drive_step(&r->d, &in, DT);
     for (int i = 0; i < 2; i++) {
-        float o = r->out.output[i];
+        // What the driver's two inputs do, averaged over the PWM. Both on is a brake.
+        float a = r->out.brake_high ? 1 : fmaxf(r->out.output[i], 0);
+        float b = r->out.brake_high ? 1 : fmaxf(-r->out.output[i], 0);
+        if (r->loose_high[i] == 1) a = 1;
+        if (r->loose_high[i] == 2) b = 1;
+        float o = a - b;
         r->peak_output = fmaxf(r->peak_output, fabsf(o));
         // Output 0 brakes the motor; friction takes the first 5%.
         float push = fabsf(o) > 0.05f ? o - copysignf(0.05f, o) : 0;
@@ -348,6 +354,75 @@ static void test_broken_measuring_wires(void)
     }
 }
 
+// A signal wire comes off at the motor driver, and that input reads as on.
+static void test_loose_driver_wire(void)
+{
+    for (int wheel = 0; wheel < 2; wheel++) {
+        for (int input = 1; input <= 2; input++) {
+            robot_t r;
+            robot_init(&r);             // standing still, no commands
+            run(&r, 1.5f);
+            r.loose_high[wheel] = input;
+            run(&r, 0.3f);
+            CHECK(fabsf(r.speed[wheel]) > 0.3f);    // it really does run
+            run(&r, 0.7f);
+            CHECK(r.d.state == DRIVE_RUNAWAY && r.out.brake_high);
+            CHECK(fabsf(r.speed[wheel]) < 0.02f);
+            CHECK(fabsf(r.position[wheel]) < 0.3f);
+            r.sending = true;           // commands don't release it
+            r.linear = 0.2f;
+            run(&r, 3);
+            CHECK(r.d.state == DRIVE_RUNAWAY && fabsf(r.speed[wheel]) < 0.01f);
+
+            r.supply = 0;               // stop button, wire repaired, START
+            run(&r, 1);
+            CHECK(r.d.state == DRIVE_NO_SUPPLY && !r.out.brake_high);
+            r.loose_high[wheel] = 0;
+            r.sending = false;
+            r.supply = 12;
+            run(&r, 1.5f);
+            CHECK(r.d.state == DRIVE_READY);
+
+            robot_driving(&r);          // the same while driving, either way
+            r.linear = input == 1 ? 0.2f : -0.2f;
+            run(&r, 3);
+            r.loose_high[wheel] = input;
+            run(&r, 2.5f);
+            r.sending = false;
+            run(&r, 1.5f);
+            CHECK(r.d.state == DRIVE_RUNAWAY);
+            CHECK(fabsf(r.speed[0]) < 0.02f && fabsf(r.speed[1]) < 0.02f);
+
+            robot_init(&r);             // an empty battery must stay visible
+            r.battery = 10;
+            run(&r, 6);
+            r.loose_high[wheel] = input;
+            run(&r, 1.5f);
+            CHECK(r.d.state == DRIVE_BATTERY_EMPTY && r.out.brake_high);
+            CHECK(fabsf(r.speed[wheel]) < 0.02f);
+        }
+    }
+}
+
+static void test_no_false_runaway(void)
+{
+    const float speeds[] = {0.4f, -0.4f, 0.1f};
+    for (int s = 0; s < 3; s++) {
+        robot_t r;
+        robot_driving(&r);
+        r.linear = speeds[s];
+        run(&r, 4);
+        r.sending = false;      // commands stop at full speed
+        run(&r, 2);
+        CHECK(r.d.state == DRIVE_READY && !r.out.brake_high);
+        r.sending = true;
+        run(&r, 2);
+        r.linear = 0;           // an ordinary stop
+        run(&r, 2);
+        CHECK(r.d.state == DRIVE_READY && !r.out.brake_high);
+    }
+}
+
 static void test_counter_wraps(void)
 {
     robot_t r;
@@ -378,6 +453,8 @@ int main(void)
         {"flickering motor supply", test_supply_flicker},
         {"low and empty battery", test_battery},
         {"broken measuring wires", test_broken_measuring_wires},
+        {"wire off the motor driver: wheel braked", test_loose_driver_wire},
+        {"ordinary stops don't count as a runaway", test_no_false_runaway},
         {"encoder total wraps around", test_counter_wraps},
     };
     for (size_t i = 0; i < sizeof tests / sizeof *tests; i++) {
