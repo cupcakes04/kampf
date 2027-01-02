@@ -1,10 +1,40 @@
 # Battery
 
-**Don't buy one yet: no pack found meets the safety requirements.** They are in the [luchs spec](../../README.md#to-buy). Most likely to work: a custom pack, ordered against a written spec.
+**Chosen by the owner on 2027-01-02: a custom pack for RM 128, before delivery. Not bought yet.** The owner is asking the seller for the delivery fee. What the pack must do is in the [luchs spec](../../README.md#to-buy).
+
+## The chosen pack
+
+From the seller's reply, which the owner pasted into the WSL session on 2027-01-02 without the sender's name. It is presumably from TSP. These are the seller's claims.
+
+| | Quoted |
+|---|---|
+| Cells | Samsung INR18650-35E, 3S2P, 7000 mAh |
+| Current | 10 A continuous, with a 15 A board |
+| Size | 68 × 60 × 40 mm. The limit is 73 × 60 × 40 mm |
+| Plug | XT60, female |
+| Charging | 2.4 A through the same XT60, with a 12.6 V lithium-ion charger |
+| Protection | Balancing, overcharge, over-discharge and short circuit |
+| Price | 128.00 per pack, before delivery |
+| Delivery fee and time | Not stated |
+
+**Add to the order:** 40 mm at most when finished, enclosed contacts on the battery's plug, and a photo of the cells before wrapping.
+
+### Test reports
+
+The seller sent none, and said cell reports can be found online by model number. **The owner accepted a report for the cells only.** The WSL session found two for the Samsung INR18650-35E, both IEC 62133-2:
+
+- [CN233H95 001](<https://www.labatteria.co.il/wp-content/uploads/2026/07/Samsung-SDI-CB-report-_35E.pdf>), 2023-03-01
+- [DEKRA 4347912.50](<https://sfilev2.f-static.com/image/users/40284/ftp/my_files/434791250_NL-53895_INR18650-35E%20%20INR1966-IECTRF%EF%BC%88CB%20test%20report%20of%20dekra%EF%BC%89.pdf?id=33271537>), 2018-08-10
+
+**They cover the cells, not the finished pack.** Both are copies on other companies' sites and weren't checked with the labs. They don't prove that the seller's cells are genuine.
+
+## Before the choice: what was searched
+
+The rest of this page is the earlier search, kept in case the order falls through.
 
 Prices are in RM, seen on 2027-01-01, before shipping and tax unless stated. Specs are sellers' claims, and nothing has been measured. "Opened" means the product page was read. "Results only" means it was seen only in search results.
 
-## Custom pack: who to ask
+### Custom pack makers
 
 **First: [TSP New Energy Technology](https://www.tspmy.com/custom-battery-pack-malaysia/)**, Kapar, Selangor. It also has the Shopee shop listed below. Its page, read on 2027-01-02:
 
@@ -15,36 +45,14 @@ Prices are in RM, seen on 2027-01-01, before shipping and tax unless stated. Spe
 | Cell balancing | "balancing on multi-series packs" |
 | 10 A continuous | No figure. The protection board is "chosen for your continuous and peak current" |
 | Plug fitted | Bare wires, or matched to your plug. A photo's caption mentions XT60 |
-| IEC 62133 or UN 38.3 report | **Not mentioned, so ask** |
+| IEC 62133 or UN 38.3 report | Not mentioned |
 | Price, lead time, warranty | Not stated |
 
 - **WhatsApp:** [+60 10-375 3526](https://wa.me/60103753526). **Phone:** +60 3-3291 9021. Monday to Friday, 9:00 to 18:00.
 
 **Second: DNK Power**, China. Search results show minimum orders of 50, 100 and 10,000 for custom packs on different pages, and no minimum for samples (reported by the WSL session). It would also have to ship lithium batteries here.
 
-**Messages for the owner to send**, on [TSP's WhatsApp](https://wa.me/60103753526).
-
-**1. Send this first:**
-
-> Hi, I'm building a small indoor robot and need 1 custom battery pack. Can you help?
->
-> - 11.1V (3S2P 18650), 5000mAh or more
-> - 10A continuous
-> - Max size 73 x 60 x 40 mm
-> - XT60 plug
->
-> How much would it be, and how long does it take? Thanks!
-
-**2. Send this when they say they can do it. Don't pay until they have answered it:**
-
-> Great, thanks! A few things to check before I order:
->
-> 1. Can it be charged at 2.4A, through the same XT60 plug?
-> 2. Does the BMS have cell balancing, and overcharge, over-discharge and short circuit protection?
-> 3. Can you fit the female XT60 on the battery side?
-> 4. Which cells do you use, and do you have a test report such as UN 38.3 or IEC 62133?
-
-## Ready-made packs from shops
+### Ready-made packs from shops
 
 **Closest: [Vinustore, Penang, option "3S2P 5200mAh"](https://www.lazada.com.my/products/i15024185128.html)**, 92.90. Opened, no reviews, seller 98%. The listing states: six DMEGC INR18650-26E cells, 56.94 Wh, 12.6 V full, protection board rated 10 A, 16 AWG bare wires. It also says the 10 A board rating "is not a tested continuous-current rating for the complete pack".
 
@@ -67,7 +75,7 @@ Prices are in RM, seen on 2027-01-01, before shipping and tax unless stated. Spe
 - [TSP, Selangor, 12V 7000mAh](https://shopee.com.my/product/1263580297/28650946102), 126.00, 4.9★, 34 sold, makes custom packs. The photo shows a long flat pack that probably doesn't fit, so ask for a 2 × 3 block.
 - **Avoid:** the "12800mAh" 3S2P packs at about RM 50. Six 18650 cells can't hold that much.
 
-## Packs from makers and distributors
+### Packs from makers and distributors
 
 None passes. "Not stated" means the page or datasheet doesn't say.
 

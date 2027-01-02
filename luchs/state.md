@@ -1,5 +1,7 @@
 # State of luchs, 2027-01-02
 
+**On hold since 2027-01-02.** The owner wants to try [fennek](../fennek/README.md), a much cheaper robot, before spending this much. Don't order anything for luchs until the owner says so. To resume, begin at "Pick up here" in the [working notes](#working-notes).
+
 Where the wheeled base stands. What it is: [spec](README.md). What to buy: [shopping list](buy/README.md). The whole fleet: [dev/state.md](../dev/state.md).
 
 ## Where things stand
@@ -38,7 +40,7 @@ The redesign of 2027-01-01 and the new wiring and layout of 2027-01-02 together.
 
 ## Waiting for the owner
 
-- **Shopping:** the owner can order what the [shopping list](buy/README.md) marks as ready. The camera and the charging connector wait for the sellers, the battery for TSP, and the charger for the battery.
+- **Shopping:** the owner can order what the [shopping list](buy/README.md) marks as ready. The camera and the charging connector wait for the sellers. The battery and its charger are chosen and can be ordered whenever the owner likes. The owner is asking for the battery's delivery fee.
 
 ## Next steps
 
@@ -62,14 +64,17 @@ Candidates are in [luchs/buy/findings](buy/findings/), one file per topic. Don't
 
 **Still open**
 
-- **Battery:** none passes yet. First to ask: TSP in Kapar, Selangor, for a custom pack. Its [site](https://www.tspmy.com/custom-battery-pack-malaysia/) says "we build single packs so you can test one", and gives WhatsApp +60 10-375 3526. It states no price and claims no IEC 62133 or UN 38.3 report. DNK Power in China also makes custom packs, but its pages disagree on the minimum order. The pack must accept charging at 2.4 A. **The owner sent TSP the first message on 2027-01-02.** The second one, with the safety questions, is in [battery.md](buy/findings/battery.md). TSP is open Monday to Friday, so expect a reply from Monday 2027-01-04.
-- **Charger:** the Mascot 3546 for 3 cells, element14 Malaysia, RM 340.42 with its UK plug, before delivery and tax. **The owner accepted Mascot's own safety declaration on 2027-01-02** (EU declaration signed 2025-11-24). The independent certificate (UL, ULL-101750) expired on 2025-04-24, and no newer one was found. No SIRIM or ST mark. Buy it once the battery's seller confirms charging at 2.4 A.
 - **Camera:** asked on 2027-01-02 whether 100° is the horizontal view, whether the board comes out of its case, and whether it runs 640 × 480 at 30 fps. No answer yet. Later, also ask which picture sizes it supports at 30 fps.
 - **Charging connector:** the bot says a male plug and a female socket, but not which half goes on the panel. Wait for a person's answer. The panel half must have holes, not pins, for safety.
 - **Motor cable:** asked on 2027-01-02, with only an automatic greeting back. Its length and free end aren't known, but the motors can be bought without waiting: the steps lengthen the cable.
 
 **Settled, with points to check on the real part**
 
+- **Battery:** chosen by the owner on 2027-01-02, **not bought yet**. A custom pack, RM 128 before delivery, presumably from TSP (the owner pasted the quote without the sender's name). 3S2P of Samsung INR18650-35E, 7000 mAh, 10 A continuous, 15 A board with balancing and cutoffs for overcharge, over-discharge and short circuit, 68 × 60 × 40 mm, female XT60, charging at 2.4 A through the same plug.
+  - **Check of the numbers:** copies of Samsung's datasheet give 8 A continuous and 1.7 A standard charge per cell, so two in parallel cover 10 A and 2.4 A. In the 3D model the box leaves 1 mm in width and 3.5 mm in height, so 40 mm must be the finished size.
+  - **Test report:** the owner accepted a report for the cells only, not for the pack. Two IEC 62133-2 reports for the Samsung INR18650-35E++ (both say the "+" can be blank): [CN233H95 001](https://www.labatteria.co.il/wp-content/uploads/2026/07/Samsung-SDI-CB-report-_35E.pdf), 2023-03-01, and [DEKRA 4347912.50](https://sfilev2.f-static.com/image/users/40284/ftp/my_files/434791250_NL-53895_INR18650-35E%20%20INR1966-IECTRF%EF%BC%88CB%20test%20report%20of%20dekra%EF%BC%89.pdf?id=33271537), 2018-08-10. Both say the cell meets the standard. They were read in part, are copies on other companies' sites, and weren't checked with the labs. They don't prove that the seller's cells are genuine.
+  - **Left to do:** the owner is asking for the delivery fee. Worth adding to the order: 40 mm at most when finished, enclosed contacts on the battery's plug, and a photo of the cells before wrapping.
+- **Charger:** the Mascot 3546 for 3 cells, element14 Malaysia, RM 340.42 with its UK plug, before delivery and tax. **The owner accepted Mascot's own safety declaration on 2027-01-02** (EU declaration signed 2025-11-24). The independent certificate (UL, ULL-101750) expired on 2025-04-24, and no newer one was found. No SIRIM or ST mark. The battery's seller confirmed charging at 2.4 A, so it is clear to buy. Order it once the battery is ordered.
 - **Motor:** settled, with one estimate. It is about 56 to 58 mm long, estimated from the seller's drawing, and its encoder runs at 3.3 V.
 - **Lidar:** good enough to order. The shop's bot says it's the X3. The YDLIDAR X3 (RM 289.93) fits: measured in its 3D model (`luchs/buy/files/X3_Lidar.stp`), it is 40.5 mm tall, and its light openings are centred 31.2 mm above its lowest point. The limits are 41 mm and 25 mm. Its motor hangs 13.5 mm below its four mounting feet, so the plate was redrawn with posts. The shop's tables say X3 Pro and the file is for the X3, so measure the real one.
 - **Converter:** the seller's bot says 10 to 30 V in and up to 15 A, with no continuous figure. Good enough to order: the spec asks for 15 A stated, and luchs needs 5 A. Test it on arrival, before it powers the computer.
@@ -100,8 +105,8 @@ Written on 2027-01-01, in [luchs/firmware](firmware/README.md): motor cutoffs, w
 ## Working notes
 
 - **Pick up here** (2027-01-02, morning):
-  1. Ask the Windows session for new seller replies. None have reached this repo since 01:20.
-  2. Check sellers' replies against the spec. **TSP (battery):** sent by the owner, reply expected from Monday 2027-01-04. Check 10 A continuous, charging at 2.4 A, size, balancing, cutoffs and a test report. When TSP says it can make the pack, the owner sends the second message in [battery.md](buy/findings/battery.md). **Lidar, camera, converter, start button, charging connector and motor:** asked on 2027-01-02 in the shops' chats. Only bots had answered by 01:20. The Windows session passes on the replies.
+  1. When the owner resumes luchs, ask the Windows session for new seller replies. At its last check, on 2027-01-02 at about 10:17, nobody had answered our questions. TSP had only said "Yes" on Shopee to making custom packs, with no delivery fee.
+  2. Check sellers' replies against the spec. **Battery:** answered and chosen, only the delivery fee is open. **Lidar, camera, converter, start button, charging connector and motor:** asked on 2027-01-02 in the shops' chats. Only bots had answered by 01:20. The Windows session passes on the replies.
   3. Once the camera's seller replies, the owner has to approve one more question: "Which picture sizes does it support at 30fps?"
   4. Write the two Raspberry Pi programs when the owner says so. The messages they use are in the [firmware's README](firmware/README.md#ros-2-messages).
   5. When parts arrive: measure them, test the motor driver's inputs (safety check S2), then correct the 3D model. Push the ESP32 gently into its expansion board: it very likely fits, with 30 pins each and rows about 25.4 mm apart by a photo, against 26 mm on the board. The expansion board's holes, the fuse holder and the 5-way lever connector are drawn from guesses.

@@ -1,8 +1,8 @@
 # Battery charger
 
-**Leading candidate: [Mascot 3546 LI, 3-cell, part 3546135000](https://my.element14.com/mascot/3546135000/battery-charger-sm-3-cell-2-2a/dp/3267245)**, from element14 Malaysia. It costs 330.62, plus 9.80 for the [UK plug, part 127200](https://my.element14.com/mascot/127200/uk-exchangeable-ac-plug-adapter/dp/3267251): **340.42** in total, before any delivery charge and tax. Both are in UK stock, 3 to 4 business days.
+**Chosen: [Mascot 3546 LI, 3-cell, part 3546135000](https://my.element14.com/mascot/3546135000/battery-charger-sm-3-cell-2-2a/dp/3267245)**, from element14 Malaysia. It costs 330.62, plus 9.80 for the [UK plug, part 127200](https://my.element14.com/mascot/127200/uk-exchangeable-ac-plug-adapter/dp/3267251): **340.42** in total, before any delivery charge and tax. Both are in UK stock, 3 to 4 business days.
 
-**Accepted by the owner on 2027-01-02**, on the strength of Mascot's own declaration (reported by the WSL session). **Buy it once the battery's seller confirms charging at 2.4 A.**
+**Accepted by the owner on 2027-01-02**, on the strength of Mascot's own declaration (reported by the WSL session). **Ready to order, once the battery is ordered:** the battery's seller confirmed charging at 2.4 A. Not bought yet.
 
 Prices are in RM, seen on 2027-01-01, before shipping and tax unless stated. Specs are sellers' claims, and nothing has been measured. "Opened" means the product page was read. "Results only" means it was seen only in search results.
 
@@ -35,7 +35,7 @@ Checked on 2027-01-02.
 
 ## Before using it
 
-- **It can give 2.4 A,** so the battery must accept that. It is under the 3 A charging fuse.
+- **It can give 2.4 A,** which the seller of the [chosen battery](battery.md#the-chosen-pack) says it accepts. It is under the 3 A charging fuse.
 - **Charge with the robot switched off.** The charger stops when the current falls below 100 mA, and a running robot would upset that (judgement).
 - **Output plug:** 2.1 and 2.5 mm barrel plugs. The spec already replaces the plug with the SP13 one. Check the polarity with a meter first.
 

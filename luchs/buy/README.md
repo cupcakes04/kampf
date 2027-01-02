@@ -1,8 +1,10 @@
 # What to buy for luchs
 
+**luchs is on hold since 2027-01-02, so don't order anything here yet.** [fennek](../../fennek/README.md) comes first. "Ready to order" below counts once you resume luchs.
+
 Updated 2027-01-02. Prices are in RM, from 2027-01-01 and 02, before most shipping and tax. **Nothing has been bought.** Tick a box when you've ordered the part.
 
-**Total: about RM 2,150 to 2,650.** Parts 1, 2 and 5 add up to about RM 2,036. The battery, part 4, shipping and tax are an estimate. Tools and the greif arm aren't included.
+**Total: about RM 2,190 to 2,530.** Parts 1, 2, 3 and 5 add up to about RM 2,164. Part 4, shipping and tax are an estimate. Tools and the greif arm aren't included.
 
 Details, other options and seller questions, by topic: [computer](findings/computer.md), [motor](findings/motor.md), [lidar](findings/lidar.md), [battery](findings/battery.md), [charger](findings/charger.md), [camera](findings/camera.md), [converter](findings/converter.md), [relay, buttons and switch](findings/relay-and-buttons.md), [small parts](findings/small-parts.md), [tools](findings/tools.md), and [greif](../../greif/buy/README.md) for later. What each part must do is in the [luchs spec](../README.md#to-buy).
 
@@ -39,11 +41,21 @@ Details, other options and seller questions, by topic: [computer](findings/compu
 | ☐ | [5 V converter, AOKIN](https://www.lazada.com.my/products/i15044660756.html), "12V 24V to 5V 15A" | 34.73 with shipping | **Good enough to order.** 15 A and 10 V input are stated, but no continuous current. Test it on arrival, before it powers the computer |
 | ☐ | [Start button, 12 mm flat head](https://www.lazada.com.my/products/i14980124888.html) | 5.80 | **Good enough to order.** The shop's bot says 4 A at most, with no voltage stated. It only switches the relay's coil |
 | ☐ | [Charging connector, SP13 2-pin](https://www.lazada.com.my/products/i4670549410.html), "Nut Type" | 23.00 | **Don't order yet: a person must answer first.** The panel half must have holes, not pins, for safety. The shop's bot didn't say, and didn't know the current rating or depth. Needs four solder joints |
-| ☐ | [Charger, Mascot 3546 3-cell](https://my.element14.com/mascot/3546135000/battery-charger-sm-3-cell-2-2a/dp/3267245) and its [UK plug](https://my.element14.com/mascot/127200/uk-exchangeable-ac-plug-adapter/dp/3267251) | 340.42 | You accepted its [safety declaration](findings/charger.md#certificates). Buy it once the battery's seller confirms charging at 2.4 A |
+| ☐ | [Charger, Mascot 3546 3-cell](https://my.element14.com/mascot/3546135000/battery-charger-sm-3-cell-2-2a/dp/3267245) and its [UK plug](https://my.element14.com/mascot/127200/uk-exchangeable-ac-plug-adapter/dp/3267251) | 340.42 | **Ready to order, once the battery is ordered.** The battery's seller confirmed charging at 2.4 A, and you accepted its [safety declaration](findings/charger.md#certificates) |
 
-## 3. Battery: don't buy one yet
+## 3. Battery: ready to order, RM 128
 
-No ready-made pack found meets the safety requirements. TSP in Kapar, Selangor, builds single custom packs. You've already messaged it, so wait for its answers. Its [WhatsApp](https://wa.me/60103753526) is open Monday to Friday, 9:00 to 18:00. What it must confirm is in [battery.md](findings/battery.md). Buy only if it confirms every point, including the test report. Count on RM 93 to 250, which is a guess.
+| ✓ | Part | Qty | Price | Note |
+|---|---|---|---|---|
+| ☐ | Custom 3S2P pack, Samsung INR18650-35E, 7000 mAh, female XT60 | 1 | 128.00 before delivery | Your choice. You're asking the seller for the delivery fee |
+
+**Add these to the order:**
+
+- 40 mm thick at most when finished, because the battery box has little room to spare
+- enclosed (female) contacts on the battery's plug
+- a photo of the cells before they are wrapped
+
+The full quote and the cells' test reports are in [battery.md](findings/battery.md).
 
 ## 4. Wait until the parts above have arrived
 
