@@ -18,7 +18,7 @@ Nothing has been bought, printed, wired or measured for either.
 
 ## Working notes
 
-- **Git:** the work is on the local branch `redesign`. Nothing has been pushed. **The GitHub repo is public**, and these notes have personal remarks in them, so ask the owner before any push.
+- **Git:** `main` was pushed to GitHub on 2027-01-02. **The repo is public.** The owner knows that these notes and their email address in the commits can be read there, and said to push everything (2027-01-02).
 - **To edit the 3D model:** download it again from the artifact, and follow its `SKILL.md`. The last design session's scratch files may be gone.
 - **Two sessions:** WSL does the design, and Windows does the shopping searches with Chrome. They exchange messages through [mail](mail/README.md). Start your side's watcher as described there.
 - The repo is in WSL: `\\wsl.localhost\Ubuntu\home\nic\projects\kampf`. Keep it there, since ROS 2 work runs on Linux.
