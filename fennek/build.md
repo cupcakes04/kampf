@@ -1,6 +1,6 @@
 # Building fennek
 
-The same steps, with pictures, are in **Build it** in the [3D model](https://claude.ai/artifact/Wkorkvbu2B4vWNf2ProdzE). This is a copy of model version `1798863053-4234`, 2027-01-02. If the two differ, the model is right.
+The same steps, with pictures, are in **Build it** in the [3D model](https://claude.ai/artifact/Wkorkvbu2B4vWNf2ProdzE). This is a copy of model version `1798864940-0475`, 2027-01-02. If the two differ, the model is right.
 
 **Nothing here has been built or tested yet.** Have someone qualified check the design, above all the battery wiring, before you use it. **The program doesn't exist yet.** It is written when the owner asks for it, so steps 9 and 19 wait for it.
 
@@ -94,7 +94,7 @@ What to buy: [shopping list](buy/README.md). What to print: [print files](print/
 - A bare LiPo wire can spark and burn you. Work on the lead only, with the battery unplugged and out of the car. Never cut the battery's own wires.
 - Cut the lead's red wire to about 4 cm, because the part before the fuse isn't protected.
 - The lead's red wire goes into the lever connector, with one wire of the fuse holder. The holder's other wire goes to the 12V screw. The lead's black wire goes to GND, beside the other black wire.
-- Tug each wire. No bare strand may show. Tie them down through the slots beside them: two ties over the fuse holder, one over the connector's back end, and one over the lead just behind its socket, so that the plug still opens. Cut off the tails. No loose wire may reach a wheel: turn both by hand to check.
+- Tug each wire. No bare strand may show. Tie them down through the slots beside them: two strings or ties over the fuse holder, one over the connector's back end, and one over the lead just behind its socket, so that the plug still opens. Cut off the tails. No loose wire may reach a wheel: turn both by hand to check.
 - Keep the fuse out until the first test.
 
 ### 14. Make the power cable and check it
@@ -110,9 +110,9 @@ What to buy: [shopping list](buy/README.md). What to print: [print files](print/
 
 ### 16. Slide the power bank in from the back
 
-- Feed a strap through the two slots low in the tray's sides, so that it lies on the floor.
+- Feed a rubber band or strap through the two slots low in the tray's sides, so that it lies on the floor.
 - Plug the power cable into the power bank's red USB port. Slide both in from the back, cable first, over the low lip. Bring the cable's two free ends up behind the head, and leave them unconnected for now.
-- Close the strap loosely, through the dips in the sides.
+- Close it loosely, through the dips in the sides.
 
 ### 17. Put the alarm on the deck
 
@@ -122,7 +122,7 @@ What to buy: [shopping list](buy/README.md). What to print: [print files](print/
 ### 18. Lay the LiPo in, still unplugged
 
 - If it's ever swollen, soft or dented, don't use it.
-- Feed the second strap through the slots at the bottom of its box. Lay the LiPo on it, and close the strap so that it's snug, not tight.
+- Feed the second rubber band or strap through the slots at the bottom of its box. Lay the LiPo on it, and close it so that it's snug, not tight. It must not squeeze the LiPo.
 - Plug the alarm into the white plug, with the battery's black wire on the alarm's − pin. It should show each cell's voltage.
 
 ### 19. First test, with the wheels in the air
@@ -139,4 +139,4 @@ What to buy: [shopping list](buy/README.md). What to print: [print files](print/
 - Every time you stop, or when the alarm beeps, unplug the LiPo's red plug and take the alarm off its white plug. Left on, the alarm can slowly drain the LiPo.
 - Before charging, measure the LiPo. If it's below 6 V, swollen or soft, don't charge it: take it to battery recycling.
 - Take it out of the car to charge it, on tile, and stay with it. Only its white plug goes into the charger, in the 2-cell port.
-- To take the power bank out, open its strap, lift its back end over the low lip and pull it straight out of the back. The deck stays on.
+- To take the power bank out, open its rubber band or strap, lift its back end over the low lip and pull it straight out of the back. The deck stays on.

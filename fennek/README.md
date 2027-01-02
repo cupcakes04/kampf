@@ -1,6 +1,6 @@
 # fennek
 
-**Shopping list:** [buy/README.md](buy/README.md), about RM 81.
+**Shopping list:** [buy/README.md](buy/README.md), about RM 94 with the screws' delivery (2027-01-02).
 
 A small, cheap robot car that drives around and streams live video. It reuses parts of an old car that the owner already has, on a new 3D-printed body. It is for finding out what the owner wants from a robot before spending about RM 2,150 or more on [luchs](../luchs/README.md).
 
@@ -23,7 +23,8 @@ Each step works before the next one starts. It won't map rooms or know exactly w
 | Motors and wheels | Two of the four yellow gear motors on the old car, with their wheels. The other two are spares | Yes. Two turned on two AA batteries on 2027-01-02 |
 | Third support | A 3D-printed smooth foot at the back | Designed, to print |
 | Battery fuse | 3 A blade fuse in an inline holder, and a lever connector, in the LiPo's red wire | To buy |
-| Screws | The ones from the old car, as far as they fit | Yes, not counted or measured |
+| Battery lead | Short red and black wire with the plug that fits the LiPo's red plug | To buy. The owner has none |
+| Screws and nuts | M3. Counts and lengths are in the [findings](buy/findings/body_parts.md#6-m3-screws-and-nuts) | To buy. The old car doesn't have enough |
 | Motor driver | L298N, red board with a black heatsink, already on the car | Yes |
 | Motor battery | ZOP Power LiPo, 2 cells, 7.4 V, 900 mAh, 25C, red JST plug | Yes. Read 7.5 V on 2027-01-02, with about 3.75 V in each of its two cells: healthy and balanced |
 | Battery charger | SkyRC e3 Ver. 2, with a European plug | Yes |

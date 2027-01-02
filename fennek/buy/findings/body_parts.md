@@ -1,10 +1,10 @@
 # Small parts for fennek's body
 
-Prices are in RM, seen on 2027-01-02. Specs are sellers' claims, and nothing has been measured. Pages were opened unless marked "results only". **The owner agreed to the first choices on 2027-01-02, and they are on the [shopping list](../README.md).** The battery lead and the M3 screws are still "maybe".
+Prices are in RM, seen on 2027-01-02. Specs are sellers' claims, and nothing has been measured. Pages were opened unless marked "results only". **The owner agreed to the first choices on 2027-01-02, and they are on the [shopping list](../README.md).** The straps and cable ties came off it later that day. The battery lead, screws and nuts were added the same day.
 
 ## Short version
 
-**One Shopee shop, [Macam Macam DIY Pemborong](https://shopee.com.my/product/88779875/22620284115) in Perlis, has the fuse holder, fuses and battery lead**, for about RM 11 with free shipping, arriving 3 to 5 January. It sells in minimum quantities, so there will be spares.
+**One Shopee shop, [Macam Macam DIY Pemborong](https://shopee.com.my/product/88779875/22620284115) in Perlis, has the fuse holder, fuses and battery lead**, for about RM 12 with free shipping, arriving 3 to 5 January. It sells in minimum quantities, so there will be spares.
 
 The WSL session checked the parts against the model by calculation (2027-01-02). Its answers are included below.
 
@@ -13,11 +13,11 @@ The WSL session checked the parts against the model by calculation (2027-01-02).
 | Fuse holder | [Macam Macam](https://shopee.com.my/product/88779875/22620284115), "Mini", "18 AWG" | 2.15 each, 2 at least | The thicker wire is OK. **Measure the holder before printing the deck** |
 | 3 A fuses | [Macam Macam](https://shopee.com.my/product/88779875/19341177333), "3A (Mini)" | 0.13 each, 30 at least (3.90) | 998 in stock |
 | Lever connector | [Renew, Selangor](https://shopee.com.my/product/749265058/42758992776), "221-412 (2-Pole)" | 2.05 | The WAGO that the model is drawn for. Shipping fee not shown |
-| Battery lead, only if the old car has none | [Macam Macam](https://shopee.com.my/product/88779875/28805077086), "Male" or "Female" | about 0.38 each, 5 at least | Compare with the battery's plug first |
-| Straps | [MAGNET, Selangor](https://shopee.com.my/product/16894736/18552885447), "14.5mm x 1meter" | 2.00 | Cut two 30 cm pieces |
-| Cable ties | [Shopee](https://shopee.com.my/product/182116460/43205572707), "2.5mm x 150mm 100PCS", white | 1.45 at most, for 100 | Free shipping. 100 mm ones may be too short |
+| Battery lead | [Macam Macam](https://shopee.com.my/product/88779875/28805077086), "Male" or "Female" | about 0.38 each, 5 at least | The owner has none. Buy 5 of each, so one fits if the plug is a JST RCY |
+| Straps | [MAGNET, Selangor](https://shopee.com.my/product/16894736/18552885447), "14.5mm x 1meter" | 2.00 | **Not buying**: the owner uses rubber bands and string |
+| Cable ties | [Shopee](https://shopee.com.my/product/182116460/43205572707), "2.5mm x 150mm 100PCS", white | 1.45 at most, for 100 | **Not buying**: the owner uses rubber bands and string |
 | Alarm with a case | [RC Hopez, Perak](https://shopee.com.my/product/92575144/5611729806), "BB 1-8S With Case" | 8.79 | Same page as the bare one. **Chosen**, and on the shopping list |
-| M3 screws and nuts, maybe | [EM Tech, Lazada](https://www.lazada.com.my/products/-i2594948231.html) | 12.80 + 4.90 shipping | Without the two flat-headed screws |
+| M3 screws and nuts | [VIRAL DIY, KL](https://shopee.com.my/product/243397959/4057736472) | 8.20 + 5.19 shipping | All sizes, the flat-headed ones and the nuts from one shop |
 
 Macam Macam's prices for the holder and lead are "after voucher". The voucher takes at most RM 0.10 off, so they can be up to 0.10 higher each.
 
@@ -54,7 +54,7 @@ South Auto KL and Nice2U also list 3 A mini fuses, but the option is greyed out.
 
 The model is drawn for the WAGO, which is 8.3 mm high. The CT-212 is 6.4 mm higher, but also fits. It saves a shop, because the fuse holder comes from there too.
 
-## 3. Battery lead, only if the old car has none
+## 3. Battery lead
 
 - **[Macam Macam DIY](https://shopee.com.my/product/88779875/28805077086)**: about 0.38 each, 5 at least. 10 cm. The photo says 20 AWG and the text says 22 AWG. Male and female are separate options.
 - [HandsOn Technology, Johor, Lazada](https://www.lazada.com.my/products/-i4057372892.html): 1.80 + 4.90 shipping for a pair, so the right one is always included. 10, 15 or 20 cm. Sold as JST RCY, 3 A. 5.0★ from 6 ratings.
@@ -62,6 +62,8 @@ The model is drawn for the WAGO, which is 8.3 mm high. The CT-212 is 6.4 mm high
 Shops don't agree on which end is "male". Compare the photo with the battery's own plug, or buy both kinds. **Check with a meter that red meets red.**
 
 ## 4. Straps
+
+**Not buying: the owner uses rubber bands and string** (2027-01-02).
 
 | Option | Price | Notes |
 |---|---|---|
@@ -72,7 +74,9 @@ RC Hopez's 30 cm battery straps are 20 mm wide, so they're too wide for the slot
 
 ## 5. Cable ties
 
-They need to be **2.5 x 150 mm**. 100 mm may be too short to go round the fuse holder and under the deck.
+**Not buying: the owner uses rubber bands and string** (2027-01-02).
+
+They would need to be **2.5 x 150 mm**. 100 mm may be too short to go round the fuse holder and under the deck.
 
 | Option | Price | Notes |
 |---|---|---|
@@ -80,9 +84,9 @@ They need to be **2.5 x 150 mm**. 100 mm may be too short to go round the fuse h
 | [Colour cable ties, Selangor, Shopee](https://shopee.com.my/product/130979104/27337162228), "6\" 150mm x 2.5mm" | from 3.49 for 100 | 4.9★ from 1.2k ratings. Free shipping. Also in black |
 | [OK-IN, Selangor, Shopee](https://shopee.com.my/product/19774098/3845579428) | 1.50 for 50 | 5.0★ from 14 ratings. Free shipping. White only |
 
-## 6. M3 screws and nuts, maybe
+## 6. M3 screws and nuts
 
-Try the old car's screws first. The model uses:
+The model uses:
 
 | Screw | Count | Where |
 |---|---|---|
@@ -92,8 +96,25 @@ Try the old car's screws first. The model uses:
 | M3 x 10, **flat head** | 2 | Round foot |
 | M3 nut | 16 | |
 
-- **[EM Tech, Lazada](https://www.lazada.com.my/products/-i2594948231.html)**: packs of 10 round-head screws, 10 nuts and 10 washers. M3 x 12 is 3.60, x 16 is 4.00 and x 30 is 5.20. All three cost 12.80 + 4.90 shipping, and include 30 nuts. 5.0★ from 6 ratings.
-- **Flat-head M3 x 10:** [KL shop, Shopee](https://shopee.com.my/product/243397959/3758037442), M3 to DIN 7991, from 0.14 each. Results only: price and minimum for this length not checked.
+**Chosen: Screw, Bolts & Nuts Skru -VIRAL DIY, KL, Shopee.** All are 304 stainless steel:
+
+| Item | Price each | Minimum | On the list |
+|---|---|---|---|
+| [Round head, DIN 7380](https://shopee.com.my/product/243397959/4057736472), M3 x 12 | 0.21 | 6 | 10 |
+| The same, M3 x 16 | 0.24 | 6 | 6 |
+| The same, M3 x 30 | 0.33 | 6 | 6 |
+| [Flat head, DIN 7991](https://shopee.com.my/product/243397959/3758037442), M3 x 10 | 0.17 | 4 | 4 |
+| [Nut, DIN 934](https://shopee.com.my/product/243397959/6051514471), M3 | 0.10 | 6 | 20 |
+
+- 5.0★ from 3.2k, 2.4k and 6.8k ratings. More than 1,500 of every size in stock.
+- **Shipping is 5.19 to the door, by 5 January.** It is free to a collection point or locker, by 6 January. Seen on the flat-head and nut pages, not for a combined order.
+- The page doesn't say if the minimum of 6 is for each length or for the whole order, so the list has at least 6 of each.
+- The screws take a 2 mm hex key. No washers are included.
+
+**Other options:**
+
+- **[EM Tech, Lazada](https://www.lazada.com.my/products/-i2594948231.html)**: packs of 10 round-head screws, 10 nuts and 10 washers. M3 x 12 is 3.60, x 16 is 4.00 and x 30 is 5.20. All three cost 12.80 + 4.90 shipping, and include 30 nuts. 5.0★ from 6 ratings. 10 to 13 January. No flat-headed ones on that page.
+- **Flat-head M3 x 10 on Lazada:** [Bisofice](https://www.lazada.com.my/products/-i14935349380.html), 5.09 for 100 + 4.90 shipping, cross-head, 6 to 11 January. It costs more for shipping than two screws are worth.
 
 ## 7. Battery alarm with a case
 

@@ -2,9 +2,9 @@
 
 Updated 2027-01-02. Prices are in RM, seen on 2027-01-02. **Nothing has been bought.** Tick a box when you've ordered the part.
 
-**Total: about RM 81.** The pages for the USB plug, lever connector and strap showed no shipping fee, so check those at checkout. The others showed free shipping.
+**Total: about RM 94: RM 89 for the parts and RM 5.19 for shipping the screws and nuts.** That shipping is free if you pick them up at a Shopee collection point. The pages for the USB plug and lever connector showed no shipping fee, so check those at checkout. The others showed free shipping.
 
-Everything is on Shopee, from eight shops. Details and other options are in [parts.md](findings/parts.md) and [body_parts.md](findings/body_parts.md). What each part must do is in the [fennek spec](../README.md#parts).
+Everything is on Shopee, from seven shops. Details and other options are in [parts.md](findings/parts.md) and [body_parts.md](findings/body_parts.md). What each part must do is in the [fennek spec](../README.md#parts).
 
 | ✓ | Part | Qty | Price | Note |
 |---|---|---|---|---|
@@ -16,15 +16,14 @@ Everything is on Shopee, from eight shops. Details and other options are in [par
 | ☐ | [Fuse holder, Macam Macam DIY](https://shopee.com.my/product/88779875/22620284115) | 2, the minimum | 4.30 | Choose "Mini" and "18 AWG". One is a spare |
 | ☐ | [3 A fuses, Macam Macam DIY](https://shopee.com.my/product/88779875/19341177333) | 30, the minimum | 3.90 | Choose **"3A (Mini)"**, not "Medium". Same shop as the fuse holder |
 | ☐ | [Lever connector, WAGO 221-412, Renew](https://shopee.com.my/product/749265058/42758992776) | 1 | 2.05 | Choose "221-412 (2-Pole)" |
-| ☐ | [Hook-and-loop strap, MAGNET](https://shopee.com.my/product/16894736/18552885447) | 1 m | 2.00 | Choose "14.5mm x 1meter". Cut two 30 cm pieces |
-| ☐ | [Cable ties](https://shopee.com.my/product/182116460/43205572707) | 1 pack of 100 | 1.45 at most | Choose "2.5mm x 150mm 100PCS", white |
+| ☐ | [Battery lead, Macam Macam DIY](https://shopee.com.my/product/88779875/28805077086) | 5 "Male" and 5 "Female" | about 3.80 | Same shop as the fuse holder. Use the one that plugs into the LiPo's red plug. **Check with a meter that red meets red** |
+| ☐ | [M3 round-head screws, VIRAL DIY](https://shopee.com.my/product/243397959/4057736472) | 10 of 12 mm, 6 of 16 mm, 6 of 30 mm | 5.52 | Choose "M3 (Allen Key 2mm)", then each length. The car needs 8, 2 and 4 |
+| ☐ | [M3 flat-head screws, VIRAL DIY](https://shopee.com.my/product/243397959/3758037442) | 4 of 10 mm, the minimum | 0.68 | Choose "M3" and "10mm". The car needs 2, for the round foot |
+| ☐ | [M3 nuts, VIRAL DIY](https://shopee.com.my/product/243397959/6051514471) | 20 | 2.00 | Choose "M3 (Spanner - 5.5mm)". The car needs 16 |
+
+**Order the screws and nuts together**, so you pay that shop's shipping once. You need a 2 mm hex key for the screws.
 
 **Measure the fuse holder before printing the deck**, because no page gives its size.
-
-## Maybe: check the old car first
-
-- **Battery lead** that fits the battery's red plug: about RM 2 for 5, from the same shop as the fuse holder.
-- **M3 screws and nuts:** about RM 18 with shipping, without the two flat-headed ones. The sizes are in [body_parts.md](findings/body_parts.md#6-m3-screws-and-nuts-maybe).
 
 ## Making the power cable
 

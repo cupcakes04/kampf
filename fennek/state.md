@@ -4,7 +4,15 @@ What it is: [spec](README.md). What to buy: [shopping list](buy/README.md). The 
 
 ## Pick up here: the body is designed, and the test piece comes first
 
-**3D model:** https://claude.ai/artifact/Wkorkvbu2B4vWNf2ProdzE, version `1798863053-4234`, with Try it, Build it and three strength tests. A readable copy is in [model/](model/), the print files are in [print/](print/README.md), and the steps are in [build.md](build.md). **Nothing has been printed.** The owner isn't printing on 2027-01-02.
+**3D model:** https://claude.ai/artifact/Wkorkvbu2B4vWNf2ProdzE, version `1798864940-0475`, with Try it, Build it and three strength tests. A readable copy is in [model/](model/), the print files are in [print/](print/README.md), and the steps are in [build.md](build.md). **Nothing has been printed.** The owner isn't printing on 2027-01-02.
+
+**First, finish the shopping list.** The screws, nuts, flat-headed screws and battery lead are on it, all from Shopee: **about RM 94**, RM 89 for parts and RM 5.19 for the screws' delivery. Shopee works again. Still open, and with the Windows session:
+
+- **Delivery fees and fewer shops.** The fees for the USB plug and the lever connector aren't known. The owner prefers the same shop, because delivery costs money too.
+- **No hex key to buy:** the listed screws need a 2 mm one, and the owner has Allen keys (2027-01-02).
+- **The owner asked for the list to be put in the Shopee and Lazada carts, and for the delivery fees** (2027-01-02, by voice: "Just add to cart"). Only once the list is final, and **no ordering**. The job was sent to the Windows session, which needs the owner's yes in its own session before it touches a cart. The owner says they have sent it (2027-01-02).
+
+**Then, in this order:**
 
 1. **Owner looks at the model** and says what to change. The open choices are below.
 2. **Print the hole test piece:** [1-hole-test-piece.3mf](print/1-hole-test-piece.3mf), about 10 g. Try a motor and the L298N on it. Correct `hole_apart`, `hole_back` or `pitch` in the model if they don't line up.
@@ -19,7 +27,7 @@ What it is: [spec](README.md). What to buy: [shopping list](buy/README.md). The 
 **Safety check** (2027-01-02, by Claude, not a qualified person). It changed the build steps only. What is still open:
 
 - **A stuck wheel can overheat its motor** and soften the PLA, and the 3 A fuse probably won't blow. The program must keep both motors off at start-up and stop them if no command comes for 0.5 s. Test it with the wheels in the air.
-- **Battery wiring:** the deck now has four pairs of tie slots beside the fuse, added at the owner's request on 2027-01-02. They only help if the ties are fitted, as Build it says.
+- **Battery wiring:** the deck now has four pairs of tie slots beside the fuse, added at the owner's request on 2027-01-02. They only help if the wires are tied down with string or ties, as Build it says.
 - **The alarm** should be the one with a case. A bare one must be wrapped in tape. The model is drawn for the cased one.
 - The ESP32-CAM runs hot and sits in PLA. Feel it after 10 minutes of streaming.
 
@@ -39,29 +47,28 @@ What it is: [spec](README.md). What to buy: [shopping list](buy/README.md). The 
 
 - Whether the smooth printed foot, as drawn, is fine or should become a loose ball
 - Whether the camera head stays fixed, as drawn, or can be tilted
-- Which screws from the old car can be reused
 - Whether to add a power switch. The fuse is now in the design
 
 ## Where things stand
 
 - **Decided by the owner:** ESP32-CAM on the owner's power bank, LiPo for the motors only, two driven wheels, a printed body in PLA. The printer is a Bambu Lab A1, and the owner takes care of the filament.
-- **Nothing has been bought, as far as we know.** The [list](buy/README.md) is decided, about RM 81 in all, with the micro-USB cable and the small body parts (owner, 2027-01-02). The suggested ESP32-CAM had only 1 left. No plug adapter is needed: the owner has a travel adapter.
+- **Nothing has been bought, as far as we know.** The owner has decided on everything in the [list](buy/README.md), about RM 94 with the screws' delivery (2027-01-02). No straps or cable ties: the owner uses rubber bands and string. The suggested ESP32-CAM had only 1 left. No plug adapter is needed: the owner has a travel adapter.
 - **LiPo checked by the owner** on 2027-01-02: 7.5 V, with about 3.75 V in each cell, and not swollen or soft. It's fit to use and to charge.
 - **Two motors work.** The owner ran each on two AA batteries (about 3 V) on 2027-01-02, and both turned. How evenly they run wasn't compared, and they haven't run on the L298N yet. The other two are spares. None has an encoder, and fennek doesn't need one.
 - **No program has been written.** The wiring plan in the spec is untested.
 
 ## Waiting for the owner
 
-- Order the parts, and say which ESP32-CAM it is.
+- Order the parts, the ESP32-CAM first, and say which one it is.
+- Print the test piece, when they want to.
 - Take the old car apart: unplug the LiPo, photograph the wiring, and leave the wires on the motors. Keep the screws.
 - Say which side the power bank's USB-A port is on, and how long the LiPo's wires are. Neither holds up the layout.
 
-## After the body is printed
+## After that
 
-1. Put the car together, as Build it shows.
-2. When the owner says so, write the first program: video stream only. It needs only the ESP32-CAM, its USB base and the micro-USB cable.
-3. Make the power cable, and check its voltage before it touches the ESP32-CAM.
-4. Test the motors with the wheels off the table, then add driving and the automatic stop.
+1. When the owner says so, write the first program: video stream only. It needs only the ESP32-CAM, its USB base and the micro-USB cable, so it doesn't have to wait for the body.
+2. Put the car together, as [build.md](build.md) says. Check the power cable's voltage before it touches the ESP32-CAM, and check with the meter that red meets red on the battery lead.
+3. Add driving and the automatic stop, and test them with the wheels in the air.
 
 ## Open questions
 

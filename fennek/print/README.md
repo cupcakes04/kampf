@@ -1,6 +1,6 @@
 # Print files for fennek
 
-For the Bambu Lab A1, in PLA, from model version `1798863053-4234` (2027-01-02). Each file has its wall and infill settings in it, and is drawn to print without supports. **None has been printed yet.** Have someone qualified check the design before you use the car.
+For the Bambu Lab A1, in PLA, from model version `1798863053-4234`, whose parts are the same as in the latest one (2027-01-02). Each file has its wall and infill settings in it, and is drawn to print without supports. **None has been printed yet.** Have someone qualified check the design before you use the car.
 
 **Print them in this order.** The weights are estimates.
 

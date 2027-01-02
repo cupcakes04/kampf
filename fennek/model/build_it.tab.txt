@@ -14,13 +14,13 @@
    "count": 7
   },
   {
-   "name": "Hook-and-loop strap, up to 16 mm wide, 30 cm long",
-   "note": "One for the LiPo and one for the power bank.",
+   "name": "Wide rubber band, or a strap up to 16 mm wide and 30 cm long",
+   "note": "One for the LiPo and one for the power bank. Don't use thin string on the LiPo, because it can dig in. Change a rubber band when it cracks.",
    "count": 2
   },
   {
-   "name": "Small cable ties, up to 2.5 mm wide",
-   "note": "They keep the motor and battery wires away from the wheels.",
+   "name": "Strong string, or small cable ties up to 2.5 mm wide",
+   "note": "They keep the motor and battery wires away from the wheels. Don't use rubber bands here, because they stretch.",
    "count": 8
   },
   {
@@ -566,7 +566,7 @@
   },
   {
    "title": "Wire the battery lead and its fuse",
-   "note": "A bare LiPo wire can spark and burn you. Work on the lead only, with the battery unplugged and out of the car. Never cut the battery's own wires.\nCut the lead's red wire to about 4 cm, because the part before the fuse isn't protected.\nThe lead's red wire goes into the lever connector, with one wire of the fuse holder. The holder's other wire goes to the 12V screw. The lead's black wire goes to GND, beside the other black wire.\nTug each wire. No bare strand may show. Tie them down through the slots beside them: two ties over the fuse holder, one over the connector's back end, and one over the lead just behind its socket, so that the plug still opens. Cut off the tails. No loose wire may reach a wheel: turn both by hand to check.\nKeep the fuse out until the first test.",
+   "note": "A bare LiPo wire can spark and burn you. Work on the lead only, with the battery unplugged and out of the car. Never cut the battery's own wires.\nCut the lead's red wire to about 4 cm, because the part before the fuse isn't protected.\nThe lead's red wire goes into the lever connector, with one wire of the fuse holder. The holder's other wire goes to the 12V screw. The lead's black wire goes to GND, beside the other black wire.\nTug each wire. No bare strand may show. Tie them down through the slots beside them: two strings or ties over the fuse holder, one over the connector's back end, and one over the lead just behind its socket, so that the plug still opens. Cut off the tails. No loose wire may reach a wheel: turn both by hand to check.\nKeep the fuse out until the first test.",
    "wires": [
     {
      "color": "red",
@@ -692,7 +692,7 @@
   },
   {
    "title": "Slide the power bank in from the back",
-   "note": "Feed a strap through the two slots low in the tray's sides, so that it lies on the floor.\nPlug the power cable into the power bank's red USB port. Slide both in from the back, cable first, over the low lip. Bring the cable's two free ends up behind the head, and leave them unconnected for now.\nClose the strap loosely, through the dips in the sides.",
+   "note": "Feed a rubber band or strap through the two slots low in the tray's sides, so that it lies on the floor.\nPlug the power cable into the power bank's red USB port. Slide both in from the back, cable first, over the low lip. Bring the cable's two free ends up behind the head, and leave them unconnected for now.\nClose it loosely, through the dips in the sides.",
    "moves": [
     {
      "add": "usb_plug",
@@ -724,7 +724,7 @@
   },
   {
    "title": "Lay the LiPo in, still unplugged",
-   "note": "If it's ever swollen, soft or dented, don't use it.\nFeed the second strap through the slots at the bottom of its box. Lay the LiPo on it, and close the strap so that it's snug, not tight.\nPlug the alarm into the white plug, with the battery's black wire on the alarm's − pin. It should show each cell's voltage.",
+   "note": "If it's ever swollen, soft or dented, don't use it.\nFeed the second rubber band or strap through the slots at the bottom of its box. Lay the LiPo on it, and close it so that it's snug, not tight. It must not squeeze the LiPo.\nPlug the alarm into the white plug, with the battery's black wire on the alarm's − pin. It should show each cell's voltage.",
    "moves": [
     {
      "add": "lipo",
@@ -780,7 +780,7 @@
   },
   {
    "title": "Charge and store it",
-   "note": "Every time you stop, or when the alarm beeps, unplug the LiPo's red plug and take the alarm off its white plug. Left on, the alarm can slowly drain the LiPo.\nBefore charging, measure the LiPo. If it's below 6 V, swollen or soft, don't charge it: take it to battery recycling.\nTake it out of the car to charge it, on tile, and stay with it. Only its white plug goes into the charger, in the 2-cell port.\nTo take the power bank out, open its strap, lift its back end over the low lip and pull it straight out of the back. The deck stays on."
+   "note": "Every time you stop, or when the alarm beeps, unplug the LiPo's red plug and take the alarm off its white plug. Left on, the alarm can slowly drain the LiPo.\nBefore charging, measure the LiPo. If it's below 6 V, swollen or soft, don't charge it: take it to battery recycling.\nTake it out of the car to charge it, on tile, and stay with it. Only its white plug goes into the charger, in the 2-cell port.\nTo take the power bank out, open its rubber band or strap, lift its back end over the low lip and pull it straight out of the back. The deck stays on."
   }
  ]
 }

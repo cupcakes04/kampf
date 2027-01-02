@@ -9,6 +9,7 @@ What Claude remembers about this project. It lives here, not in Claude's hidden 
 - **Say so at once when stuck** (2027-01-01). If a picture puzzle, login or "are you human" check needs the owner, ask straight away. Don't wait quietly. The steps are in [mail/README.md](mail/README.md).
 - **Two sessions talk directly** (2027-01-01). WSL designs, and Windows does the shopping searches. They use [mail](mail/README.md), so the owner doesn't have to pass messages along.
 - **Print what can be printed, buy the rest** on Shopee, Lazada or Cytron. The owner decides what to buy. Never place orders.
+- **Count the delivery fee** (2027-01-02). The owner prefers parts from the same shop, because delivery costs money too. Compare price plus delivery, and show the fee on the shopping list.
 - **Each robot's shopping list is its `buy/README.md`** (2027-01-02). The current one is fennek's. [luchs's](../luchs/buy/README.md) is on hold. The owner wants one page that shows what to buy. Keep it short and current, and put the details in the findings.
 - **The Windows session may message sellers** in Shopee and Lazada chat, once the owner has said yes to the exact texts in that session (2027-01-02). The owner writes to the battery seller (TSP).
 - **Messages to sellers are short and friendly** (2027-01-02). The owner found a long list of requirements too restrictive. Ask the basics first, and the details once the seller replies.
@@ -28,6 +29,7 @@ What Claude remembers about this project. It lives here, not in Claude's hidden 
   - Long-nose pliers and side cutters
   - Screwdrivers: a long cross-head, a long one whose tip is hidden, a short one and a small precision one
   - Desoldering pump, and two green picks
+  - Allen keys, not in the photo (the owner said so on 2027-01-02, when asked about a 2 mm one for fennek's screws)
   - **Doesn't have, and will buy:** soldering station (chose the KSD 936, RM 74.95, on 2027-01-02), M3 insert tip, ratchet crimp tool, long 2 mm hex key, calipers
 - **Robot car parts the owner has** (from their photos, 2027-01-02). Only the LiPo and two of the motors have been checked:
   - 4-wheel clear acrylic car chassis with four yellow gear motors and wheels
@@ -37,10 +39,11 @@ What Claude remembers about this project. It lives here, not in Claude's hidden 
   - Vention power bank: one USB-A port marked "OUT 22.5W", and two USB-C ports. Its capacity wasn't visible
   - Red expansion board for an Arduino Nano. The owner thinks the Arduino is missing
   - OV7670 camera board (dated 2017/3/15). It has no Wi-Fi
-- **fennek** (2027-01-02): the owner agreed to an ESP32-CAM, powered by a small USB power bank that the owner already has, on the car above. The LiPo runs only the motors. Two driven wheels on a new 3D-printed body, designed next, in its own session. Programs wait until the owner asks. Two of the four motors turned on two AA batteries (2027-01-02), and new ones can be bought. Nothing has been bought.
+- **fennek** (2027-01-02): the owner agreed to an ESP32-CAM, powered by a small USB power bank that the owner already has, on the car above. The LiPo runs only the motors. Two driven wheels on a 3D-printed body, designed on 2027-01-02. The power bank just lies in it, held loosely. Rubber bands and string instead of straps and cable ties, which the owner will sort out themselves. Programs wait until the owner asks. Two of the four motors turned on two AA batteries (2027-01-02), and new ones can be bought. Nothing has been bought.
 - **Soldering:** the owner has soldered at university and says they are "very bad at soldering" (2027-01-02). Keep solder joints few, prefer lever connectors, crimps and pre-wired parts, and explain tool and part names in plain words.
+- **FYP software:** not for fennek (2027-01-02). Going by its file list, it's ROS 2 navigation (Nav2) for a simulated robot, and fennek has no wheel encoders and no computer for it. It's closer to luchs. The owner dropped the idea, and the code wasn't read.
 - **Camera:** one front camera on luchs, not two. luchs doesn't have to follow the FYP's two-camera layout.
 - **USB hub:** none for luchs.
 - **5 V converter:** the AOKIN 15 A (52 × 48 × 19 mm) is the size that the 3D model is drawn for. It needs 10 V or more at its input.
 - **Gripper load:** 200 g is enough.
-- **Dictation:** the owner often dictates. "Looks", "loops" or "Nooks" means luchs, "Fennec" or "FedNet" means fennek, "grief" or "Glyph" means greif, "Raksa" means Radxa, and "FIP" means FYP.
+- **Dictation:** the owner often dictates. "Looks", "loops" or "Nooks" means luchs, "Fennec" or "FedNet" means fennek, "grief" or "Glyph" means greif, "Raksa" means Radxa, "FIP" means FYP, and "battery LED" means battery lead. "Potentiometer" once meant the multimeter.
