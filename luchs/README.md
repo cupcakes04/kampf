@@ -4,6 +4,8 @@ AMR (autonomous mobile robot) that carries the [greif](../greif/README.md) arm: 
 
 **Build rule:** 3D print what can be printed, buy the rest online. Parts are bought by requirement, not by model name: see [To buy](#to-buy).
 
+**Where it stands and what's next:** see its [state](state.md).
+
 **What to buy:** see the [shopping list](buy/README.md), with links, prices and what to ask first.
 
 **Status:** proposed design, drawn in 3D. Nothing has been bought, printed or measured.

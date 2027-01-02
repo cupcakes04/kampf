@@ -6,6 +6,8 @@ Robot arm with 3 joints, a gripper and a camera, mounted on [luchs](../luchs/REA
 
 **Status:** proposed design, drawn in 3D. Nothing has been bought, printed or measured.
 
+**Where it stands and what's next:** see its [state](state.md).
+
 **On hold: luchs is built first.** Don't buy or print the arm's parts yet. The buying list below is kept for when its turn comes.
 
 **3D model:** [Greif robot arm](https://claude.ai/artifact/BRNozZQwzafar8JPqpgE7W), with the assembly steps and print files in its Build it tab.

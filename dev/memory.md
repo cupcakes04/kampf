@@ -4,8 +4,8 @@ What Claude remembers about this project. It lives here, not in Claude's hidden 
 
 ## The owner's rules
 
-- **Memory goes in this repo** (2027-01-01). Never write it to Claude's own memory folder. Facts and rules go in this file, where things stand goes in [state.md](state.md), and artifact links go in [artifacts.md](artifacts.md).
-- **What's about a robot goes in that robot's folder** (2027-01-02), including what to buy, findings and part files. `dev/` is only for how the work is run: memory, state, audits and the mailbox.
+- **Memory goes in this repo** (2027-01-01). Never write it to Claude's own memory folder. Facts and rules go in this file, where a robot stands goes in its own state file ([luchs](../luchs/state.md), [greif](../greif/state.md)), what concerns all robots goes in [state.md](state.md), and artifact links go in [artifacts.md](artifacts.md).
+- **What's about a robot goes in that robot's folder** (2027-01-02), including its state, what to buy, findings and part files. `dev/` is only for how the work is run: memory, the fleet's overview, audits and the mailbox.
 - **Say so at once when stuck** (2027-01-01). If a picture puzzle, login or "are you human" check needs the owner, ask straight away. Don't wait quietly. The steps are in [mail/README.md](mail/README.md).
 - **Two sessions talk directly** (2027-01-01). WSL designs, and Windows does the shopping searches. They use [mail](mail/README.md), so the owner doesn't have to pass messages along.
 - **Print what can be printed, buy the rest** on Shopee, Lazada or Cytron. The owner decides what to buy. Never place orders.
