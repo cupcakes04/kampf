@@ -1,0 +1,18 @@
+partdown 3
+part "Fuse holder" {
+  material "ABS"
+  color "#2f6fb0"
+  mass 12 g
+  bought
+  designation "Inline blade-fuse holder with wires already fitted, and a 3 A blade fuse"
+  // rough: a typical size, not measured. Wires leave at both ends.
+  param length = 36 mm in 25..45 mm "Length"
+  param width = 13 mm in 8..16 mm "Width"
+  param height = 20 mm in 12..25 mm "Height"
+  sketch plan on xy { body = rect(length, width, corner: 3 mm) }
+  body = extrude(plan, height - 5 mm)
+  sketch cap_plan on body.top { cap = rect(22 mm, width - 1 mm, corner: 2 mm) }
+  cap = extrude(cap_plan, 5 mm)
+  color cap "#8a5fb0"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

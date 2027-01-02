@@ -1,0 +1,86 @@
+partdown 3
+assembly "fennek" {
+  use tray = part("tub.part")
+  use left_motor = part("motor.part")
+  use right_motor = part("motor.part")
+  use left_shaft = part("motor_shaft.part")
+  use right_shaft = part("motor_shaft.part")
+  use left_wheel = part("wheel.part")
+  use right_wheel = part("wheel.part")
+  use power_bank = part("power_bank.part")
+  use usb_plug = part("usb_plug.part")
+  use lipo = part("lipo.part")
+  use deck = part("deck.part")
+  use driver = part("driver.part")
+  use alarm = part("alarm.part")
+  use head = part("head.part")
+  use camera = part("camera.part")
+  use camera_key = part("camera_key.part")
+  use fuse_holder = part("fuse_holder.part")
+  use lever = part("lever.part")
+  use foot = part("foot.part")
+
+  // The floor is at z = 0, and the front is toward -Y, so the car's own left is +X.
+  param clear = 14 mm in 12..18 mm "Gap under the tray"
+  frame ride = place(origin: [0, 0, clear], z: [0, 0, 1], x: [1, 0, 0])
+  joint stand = fixed(ride, tray.base, same_way: true)
+
+  // Drive.
+  joint left_motor_on = fixed(tray.left_motor, left_motor.face, same_way: true)
+  joint right_motor_on = fixed(tray.right_motor, right_motor.face, same_way: true)
+  joint left_drive = revolute(left_motor.shaft_end, left_shaft.outer, same_way: true, motor: left_motor)
+  joint right_drive = revolute(right_motor.shaft_end, right_shaft.outer, same_way: true, motor: right_motor)
+  joint left_wheel_on = fixed(left_shaft.outer, left_wheel.hub_face, same_way: true)
+  joint right_wheel_on = fixed(right_shaft.outer, right_wheel.hub_face, same_way: true)
+  joint foot_on = fixed(tray.foot_seat, foot.seat, same_way: true)
+
+  // The power bank is only laid in, and slides out of the back.
+  joint bank_in = fixed(tray.bank_seat, power_bank.seat, same_way: true)
+  joint plug_in = fixed(power_bank.port_seat, usb_plug.seat, same_way: true)
+
+  // Electronics.
+  joint deck_on = fixed(tray.deck_seat, deck.seat, same_way: true)
+  joint driver_on = fixed(deck.board_seat, driver.seat, same_way: true)
+  joint lipo_in = fixed(deck.pack_seat, lipo.seat, same_way: true)
+  joint fuse_on = fixed(deck.fuse_seat, fuse_holder.seat, same_way: true)
+  joint lever_on = fixed(deck.lever_seat, lever.seat, same_way: true)
+  joint alarm_on = fixed(deck.alarm_seat, alarm.seat, same_way: true)
+
+  // Camera head.
+  joint head_on = fixed(tray.head_seat, head.seat, same_way: true)
+  joint camera_in = fixed(head.board_seat, camera.seat, same_way: true)
+  joint key_in = fixed(head.seat, camera_key.seat, same_way: true)
+
+  // Screws and nuts, all M3.
+  use left_motor_screws = part("round_screw.part", length: 30 mm, copies: 2)
+  use right_motor_screws = part("round_screw.part", length: 30 mm, copies: 2)
+  use driver_screws = part("round_screw.part", length: 12 mm, copies: 4)
+  use deck_screws = part("round_screw.part", length: 12 mm, copies: 4)
+  use head_screws = part("round_screw.part", length: 16 mm, copies: 2)
+  use foot_screws = part("flat_screw.part", length: 10 mm, copies: 2)
+  joint s1 = fixed(left_motor.heads, left_motor_screws.head)
+  joint s2 = fixed(right_motor.heads, right_motor_screws.head)
+  joint s3 = fixed(driver.screws, driver_screws.head)
+  joint s4 = fixed(deck.screws, deck_screws.head)
+  joint s5 = fixed(tray.head_screw_a, head_screws[0].head, same_way: true)
+  joint s6 = fixed(tray.head_screw_b, head_screws[1].head, same_way: true)
+  joint s7 = fixed(tray.foot_right, foot_screws[0].head, same_way: true)
+  joint s8 = fixed(tray.foot_left, foot_screws[1].head, same_way: true)
+  use nuts = part("nut.part", copies: 16)
+  joint n0 = fixed(tray.left_nut_a, nuts[0].seat, same_way: true)
+  joint n1 = fixed(tray.left_nut_b, nuts[1].seat, same_way: true)
+  joint n2 = fixed(tray.right_nut_a, nuts[2].seat, same_way: true)
+  joint n3 = fixed(tray.right_nut_b, nuts[3].seat, same_way: true)
+  joint n4 = fixed(tray.deck_nut_a, nuts[4].seat, same_way: true)
+  joint n5 = fixed(tray.deck_nut_b, nuts[5].seat, same_way: true)
+  joint n6 = fixed(tray.deck_nut_c, nuts[6].seat, same_way: true)
+  joint n7 = fixed(tray.deck_nut_d, nuts[7].seat, same_way: true)
+  joint n8 = fixed(deck.nut_1, nuts[8].seat, same_way: true)
+  joint n9 = fixed(deck.nut_2, nuts[9].seat, same_way: true)
+  joint n10 = fixed(deck.nut_3, nuts[10].seat, same_way: true)
+  joint n11 = fixed(deck.nut_4, nuts[11].seat, same_way: true)
+  joint n12 = fixed(head.nut_a, nuts[12].seat, same_way: true)
+  joint n13 = fixed(head.nut_b, nuts[13].seat, same_way: true)
+  joint n14 = fixed(foot.nut_right, nuts[14].seat, same_way: true)
+  joint n15 = fixed(foot.nut_left, nuts[15].seat, same_way: true)
+}

@@ -1,0 +1,25 @@
+partdown 3
+part "Back foot" {
+  material "PLA"
+  color "#c96f43"
+  made by print(walls: 5, infill: 60)
+  or made by print(walls: 5, infill: 60), material "PETG"
+
+  param height = 14 mm in 12..18 mm "Height"
+  // z is 0 under the tray, and runs down to the floor at -height.
+  sketch flange_plan on xy { flange = slot(from: [-15 mm, 0], to: [15 mm, 0], width: 16 mm) }
+  flange = extrude(flange_plan, 6 mm, down: true)
+  // A polished ball shape slides over the floor.
+  sketch dome_half on xz { half = path([0, -3 mm], line([0, -height]), arc([10 mm, -height + 8 mm], radius: 10.25 mm, way: ccw), line([10 mm, -3 mm])) }
+  dome = revolve(dome_half, axis: y)
+  screws = hole(flange.start, at: [[15 mm, 0, 0], [-15 mm, 0, 0]], d: 3.4 mm)
+  sketch nut_plan on flange.end {
+    hex = ngon(6, across: 5.8 mm)
+    hexes = repeat(hex, at: [[15 mm, 0], [-15 mm, 0]])
+  }
+  nuts = cut(nut_plan, depth: 2.8 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame nut_right = place(origin: [15 mm, 0, -3.2 mm], z: [0, 0, -1])
+  frame nut_left = place(origin: [-15 mm, 0, -3.2 mm], z: [0, 0, -1])
+  frame print_bed = place(flange.start, at: [0, 0])
+}

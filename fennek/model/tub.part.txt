@@ -1,0 +1,171 @@
+partdown 3
+part "Tray" {
+  material "PLA"
+  color "#dcbf8f"
+  made by print(walls: 4, infill: 25)
+  or made by print(walls: 4, infill: 25), material "PETG"
+
+  use motor = part("motor.part")
+
+  param inner_w = 74 mm in 70..78 mm "Inside width"
+  param floor_t = 4 mm in 3..5 mm "Floor thickness"
+  param wall_t = 6 mm in 5..7 mm "Side walls, where the motors sit"
+  param bank_l = 106 mm in 102..112 mm "Power bank bay, length"
+  param axle_h = 18.5 mm in 18..20 mm "Axle height above the underside"
+  param tilt = 10 deg in 5..15 deg "Camera, tilted up"
+  // rough: room for the plug of the USB cable, on a guess that the port is on a short end of the power bank.
+  param stop_w = 7 mm in 5..12 mm "Front stops, width"
+
+  let half = inner_w / 2
+  let out = half + wall_t
+  let axle_y = -45 mm
+  let back_y = 80 mm
+  let screw_y = axle_y + motor.hole_back
+  let bank_y = -17 mm
+  let bank_end = bank_y + bank_l
+  let tail = bank_end + 4 mm
+  let foot_y = bank_end - 11 mm
+  let top_z = 34 mm
+  let nose = -68 mm
+  let lean = tan(tilt)
+
+  // The outside, as one block that is then hollowed.
+  sketch plan on xy {
+    block = rect(2 * out, tail + 74 mm, center: [0, (tail - 74 mm) / 2], corner: [14 mm, 14 mm, 4 mm, 4 mm])
+  }
+  block = extrude(plan, top_z)
+
+  // The front wall leans back, so that the flat camera head looks up a little.
+  sketch rake_plan on yz {
+    rake = polygon([[-90 mm, 0], [-74 mm, 0], [-74 mm + 60 mm * lean, 60 mm], [-90 mm, 60 mm]])
+  }
+  rake = cut(rake_plan)
+
+  // The bay for the power bank and its plug.
+  sketch bay_plan on yz {
+    bay = polygon([[nose, floor_t], [bank_end, floor_t], [bank_end, 60 mm], [nose + (60 mm - floor_t) * lean, 60 mm]])
+  }
+  bay = cut(bay_plan, depth: inner_w, both: true)
+
+  // The power bank slides out of the open back, over a low lip with a gap for a finger.
+  // why: the user wants the power bank just laid in, with nothing tight, and room for a slightly bigger one.
+  sketch door_plan on xz(-bank_end - 10 mm) {
+    door = rect(inner_w, 60 mm, center: [0, floor_t + 5 mm + 30 mm]) + rect(40 mm, 20 mm, center: [0, floor_t + 10 mm])
+  }
+  door = cut(door_plan, depth: 20 mm, both: true)
+
+  // A dip in each side wall, to reach the power bank and its strap.
+  sketch skyline_plan on yz {
+    sky = polygon([[35 mm, 60 mm], [35 mm, top_z], [47 mm, 15 mm], [61 mm, 15 mm], [72 mm, top_z], [72 mm, 60 mm]], corner: [0, 3 mm, 5 mm, 5 mm, 3 mm, 0])
+  }
+  skyline = cut(skyline_plan)
+
+  // A low bumper, in front of the wheels and the camera.
+  sketch bumper_plan on xy {
+    bumper = path([-out, -50 mm], line([out, -50 mm]), line([out, -60 mm]), arc([27 mm, -76 mm], radius: 17 mm, way: cw), arc([-27 mm, -76 mm], through: [0, -81 mm]), arc([-out, -60 mm], radius: 17 mm, way: cw))
+    clear = rect(inner_w, 30 mm, center: [0, nose + 15 mm])
+    lip = bumper - clear
+  }
+  bumper = extrude(bumper_plan, 10 mm)
+  soft_bumper = chamfer(edges(bumper.top, bumper.side(bumper.seg[2]) + bumper.side(bumper.seg[3]) + bumper.side(bumper.seg[4])), 2 mm)
+
+  // Two stops hold the power bank back from the motor screws, and leave the middle free for its plug.
+  sketch stop_plan on xy(floor_t) {
+    right_stop = rect(stop_w + 1 mm, 4 mm, center: [half - stop_w / 2 + 0.5 mm, bank_y - 2 mm])
+    stops = right_stop + mirror(right_stop, across: y)
+  }
+  stops = extrude(stop_plan, 12 mm)
+
+  // The wall is thicker at the motor screws.
+  // why: a stress test of a wheel hitting a door sill broke the thinner wall at the nuts.
+  param boss_t = 4 mm in 3..5 mm "Extra wall at the motor screws"
+  sketch boss_plan on xy {
+    right_boss = rect(boss_t + 1 mm, 22 mm, center: [half - boss_t / 2 + 0.5 mm, -28 mm])
+    bosses = right_boss + mirror(right_boss, across: y)
+  }
+  bosses = extrude(boss_plan, top_z)
+
+  // Four columns carry the deck's screws.
+  sketch column_plan on xy {
+    front_column = rect(11 mm, 10 mm, center: [half - 4.5 mm, -34.5 mm], corner: [2 mm, 0, 0, 2 mm])
+    back_column = rect(12 mm, 12 mm, center: [out + 3.5 mm, back_y], corner: [0, 4 mm, 4 mm, 0])
+    columns = front_column + mirror(front_column, across: y) + back_column + mirror(back_column, across: y)
+  }
+  columns = extrude(column_plan, top_z)
+  let deck_points = [[half - 5 mm, -34.5 mm], [5 mm - half, -34.5 mm], [out + 3.5 mm, back_y], [-out - 3.5 mm, back_y]]
+  deck_screws = hole(columns.top, at: deck_points, d: 3.4 mm, depth: 12 mm)
+
+  // A nut slides into each column from the side.
+  sketch nut_slot_plan on xy(29.6 mm) {
+    slot_a = rect(12 mm, 5.8 mm, center: [half - 7.8 mm, -34.5 mm])
+    slot_b = rect(12 mm, 5.8 mm, center: [out + 6.3 mm, back_y])
+    slots = slot_a + mirror(slot_a, across: y) + slot_b + mirror(slot_b, across: y)
+  }
+  nut_slots = cut(nut_slot_plan, depth: 2.8 mm)
+
+  // Each motor: one normal screw hole, one long one, and room for a second shaft end.
+  // why: the user asked for one normal and one larger hole, so small errors don't matter.
+  sketch motor_plan on yz {
+    shaft_way = circle(d: 9 mm, center: [axle_y, axle_h])
+    upper = circle(d: 3.4 mm, center: [screw_y, axle_h + motor.hole_apart / 2])
+    lower = slot(from: [screw_y, axle_h - motor.hole_apart / 2 - 1.2 mm], to: [screw_y, axle_h - motor.hole_apart / 2 + 1.2 mm], width: 3.4 mm)
+  }
+  motor_holes = cut(motor_plan)
+  sketch nut_plan on yz {
+    upper_nut = ngon(6, across: 5.8 mm)
+    upper_at = move(upper_nut, by: [screw_y, axle_h + motor.hole_apart / 2])
+    lower_nut = rect(5.8 mm, 9 mm, center: [screw_y, axle_h - motor.hole_apart / 2])
+  }
+  motor_nuts = cut(nut_plan, depth: inner_w - 2 * boss_t + 5.4 mm, both: true)
+  // rough: a small peg on one side of the motor, 11 behind its shaft, read from SunFounder's drawing.
+  sketch peg_plan on yz(out) { peg = circle(d: 7 mm, center: [axle_y + 11.2 mm, axle_h]) }
+  peg_room = cut(peg_plan, depth: 2.2 mm)
+  left_peg_room = mirror(peg_room, across: yz)
+
+  // Strap slots at floor level, for the power bank.
+  sketch strap_plan on yz {
+    bank_strap = rect(17 mm, 3.5 mm, center: [54 mm, floor_t + 1.75 mm])
+  }
+  strap_slots = cut(strap_plan)
+
+  // Openings that let the power bank cool, and save plastic.
+  sketch vent_plan on xy {
+    push = circle(d: 28 mm, center: [0, 42 mm])
+    vents = slot(from: [-20 mm, 14 mm], to: [20 mm, 14 mm], width: 10 mm)
+    vent_b = slot(from: [-20 mm, -4 mm], to: [20 mm, -4 mm], width: 10 mm)
+  }
+  vents = cut(vent_plan, depth: 20 mm, both: true)
+
+  // The foot's two screws are flush under the power bank.
+  foot_screws = hole(bay.wall(bay.edge[0]), at: [[15 mm, foot_y], [-15 mm, foot_y]], d: 3.4 mm, countersink_d: 6.6 mm)
+
+  // The camera head bolts to the back of the leaning front wall.
+  frame head_seat = place(origin: [0, nose, floor_t], z: [0, cos(tilt), -sin(tilt)], x: [-1, 0, 0])
+  sketch head_hole_plan on head_seat { pair = repeat(circle(d: 3.4 mm), at: [[10 mm, 18 mm], [-10 mm, 18 mm]]) }
+  head_holes = cut(head_hole_plan, depth: 9 mm)
+
+  edge_feet = chamfer(edges(block.bottom, block.sides), 0.6 mm)
+
+  // The car faces -Y, so its own left is +X.
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame left_motor = place(origin: [out, axle_y, axle_h], z: [1, 0, 0], x: [0, 1, 0])
+  frame right_motor = place(origin: [-out, axle_y, axle_h], z: [-1, 0, 0], x: [0, 1, 0])
+  frame bank_seat = place(origin: [0, bank_y + 51.5 mm, floor_t], z: [0, 0, 1], x: [1, 0, 0])
+  frame deck_seat = place(origin: [0, 0, top_z], z: [0, 0, 1], x: [1, 0, 0])
+  frame foot_seat = place(origin: [0, foot_y, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame foot_right = place(origin: [15 mm, foot_y, floor_t], z: [0, 0, -1], x: [1, 0, 0])
+  frame foot_left = place(origin: [-15 mm, foot_y, floor_t], z: [0, 0, -1], x: [1, 0, 0])
+  let up = motor.hole_apart / 2
+  frame left_nut_a = place(origin: [half - boss_t + 0.2 mm, screw_y, axle_h + up], z: [1, 0, 0], x: [0, 1, 0])
+  frame left_nut_b = place(origin: [half - boss_t + 0.2 mm, screw_y, axle_h - up], z: [1, 0, 0], x: [0, 0, 1])
+  frame right_nut_a = place(origin: [boss_t - half - 0.2 mm, screw_y, axle_h + up], z: [-1, 0, 0], x: [0, 1, 0])
+  frame right_nut_b = place(origin: [boss_t - half - 0.2 mm, screw_y, axle_h - up], z: [-1, 0, 0], x: [0, 0, 1])
+  frame deck_nut_a = place(origin: [half - 5 mm, -34.5 mm, 27 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame deck_nut_b = place(origin: [5 mm - half, -34.5 mm, 27 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame deck_nut_c = place(origin: [out + 3.5 mm, back_y, 27 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame deck_nut_d = place(origin: [-out - 3.5 mm, back_y, 27 mm], z: [0, 0, 1], x: [1, 0, 0])
+  let wall_n = (6 mm - floor_t * lean) * cos(tilt)
+  frame head_screw_a = place(origin: [10 mm, nose + 18 mm * sin(tilt) - wall_n * cos(tilt), floor_t + 18 mm * cos(tilt) + wall_n * sin(tilt)], z: [0, cos(tilt), -sin(tilt)], x: [-1, 0, 0])
+  frame head_screw_b = place(origin: [-10 mm, nose + 18 mm * sin(tilt) - wall_n * cos(tilt), floor_t + 18 mm * cos(tilt) + wall_n * sin(tilt)], z: [0, cos(tilt), -sin(tilt)], x: [-1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 0], z: [0, 0, -1])
+}

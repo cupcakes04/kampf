@@ -1,0 +1,21 @@
+partdown 3
+part "Power bank" {
+  material "Lithium cells" (density: 2000 kg/m3)
+  color "#3b4652"
+  mass 200 g
+  bought
+  designation "Vention power bank, the owner's"
+  // rough: 100 x 67 x 15 by the owner. Its weight, and where the ports are, aren't known. The USB-A port is a guess.
+  param length = 100 mm in 95..105 mm "Length"
+  param width = 67 mm in 60..70 mm "Width"
+  param height = 15 mm in 12..22 mm "Thickness"
+  param port_x = 0 mm in -18..18 mm "USB-A port, off the middle"
+  sketch plan on xy { body = rect(width, length, corner: 6 mm) }
+  body = extrude(plan, height)
+  soft = fillet(edges(body.top + body.bottom, body.sides), 2.5 mm)
+  sketch port_plan on body.front { port = rect(13.2 mm, 5.8 mm, center: [port_x, height / 2]) }
+  port = cut(port_plan, depth: 12 mm)
+  color port "#c0392b"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame port_seat = place(origin: [port_x, -length / 2, height / 2], z: [0, 0, 1], x: [1, 0, 0])
+}

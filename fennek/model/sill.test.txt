@@ -1,0 +1,49 @@
+{
+ "title": "Door sill",
+ "format": "5.163",
+ "target": 2,
+ "maxDeflection": "2 mm",
+ "body": "tray",
+ "inputs": [
+  "40 N * (left_wheel.xmax - left_wheel.xmin)",
+  "40 N * (left_wheel.xmin - tray.xmax)"
+ ],
+ "partMaterial": "PLA",
+ "madeFor": {
+  "loads": "source=d1m6tfif2166136261;axis=z;parts=1ujix,1,0 2exv5,2,2 7w25x,1,0 an870,1,1 cie9w,1,1 gzcab,16,14 kade3,14,14 khzcp,1,0 lslme,1,0 modrc,2,2 mqyj3,2,0 nd8a2,1,0 qb1be,1,1 sm1o6,1,0 tp2r7,1,1 xl76m,1,0 y7hi0,2,2 zco49,1,1;2exv5:contact=-52.5,52.5,-52.5,43,-43,52.5 -80.9,93,-61,-61,8.4,8.4 0,34,7.4,7.4,29.6,29.6;an870:contact=-52.5,52.5,-33.5,33.5 -80.9,93,-15.5,84.5 0,34,4,19;cie9w:contact=-52.5,52.5,-23,23 -80.9,93,68,88 0,34,0,0;gzcab:contact=-52.5,52.5,-49.7,-2.7,2.7,49.7 -80.9,93,-58,-11.4,-5.9,82.8 0,34,6.6,24.3,27.6,34;kade3:contact=-52.5,52.5,-52.5,-5,5,52.5 -80.9,93,-72.1,-13.4,-5.9,82.8 0,34,6.9,24,29.2,34;modrc:contact=-52.5,52.5,-17.9,12.1,-12.1,17.9 -80.9,93,75.1,75.1,80.9,80.9 0,34,0,0,4,4;qb1be:contact=-52.5,52.5,-28.6,28.6 -80.9,93,-66.4,-36.1 0,34,10.5,34;tp2r7:contact=-52.5,52.5,-52.5,52.5 -80.9,93,-40,93 0,34,34,34;y7hi0:contact=-52.5,52.5,-52.5,33.9,-33.9,52.5 -80.9,93,-47.7,-47.7,-42.3,-42.3 0,34,15.8,15.8,21.2,21.2;zco49:contact=-52.5,52.5,-8,8 -80.9,93,-43,-4 0,34,5,18;cie9w:material=PLA;modrc:material=304 stainless;40 N * (left_wheel.xmax - left_wheel.xmin) @ left_wheel.xmax:mm1:93.7 left_wheel.xmin:mm1:62.3 @ 40*(left_wheel.xmax-left_wheel.xmin)=1256;40 N * (left_wheel.xmin - tray.xmax) @ left_wheel.xmin:mm1:62.3 tray.xmax:mm1:52.5 @ 40*(left_wheel.xmin-tray.xmax)=392;mqyj3:layout=8450,78,0,-45,18.5,105,173.9,34;kade3:layout=1550,51.3,0,-9.6,29.4,105,173.9,34;#=14pfjkx",
+  "touches": "0=0;1=1;1:kade3=1",
+  "strength": "formed=",
+  "answer": "source=d1emeib52166136261;axis=z;solid=675232688;strength=992397643;up=[0,0,1];asked=812574313;seconds=13",
+  "edges": "1x8ouby=x -25~25 -52.5~52.5 middle min0:-14 max0:14,y -15~80 -81~92.4 near min0:28 max0:56|vents hole [0,0,-1] from [-14,28,0] to [14,56,4] 0t7z-lpm3-45-@4cw2;8g5t6c=x 79.7~79.7 35.7~43 near max:43 max:43,y -45~-45 -26.6~-23.2 near min:-26.6 min:-26.6,z -14~-14 8.55~28.95 near min:8.55 min:8.55"
+ },
+ "partBox": [
+  [-52.5,-81,0],
+  [52.5,93,34]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "loadDuration": "10 s",
+ "clamps": [
+  {
+   "name": "Battery weight",
+   "faces": [
+    "columns flat [0,0,-1] from [-52.5,-81,0] to [52.5,92.4,0] 0t7z-lpm3-71-@lbxk"
+   ],
+   "between": {
+    "x": ["-25 mm","25 mm"],
+    "y": ["-15 mm","80 mm"]
+   }
+  }
+ ],
+ "forces": [
+  {
+   "name": "Wheel knock",
+   "faces": [
+    "motor_holes hole [-1,0,0] from [35.7,-26.6,25.55] to [43,-23.2,28.95] 0t7z-f6c8-314-8g9x-054j-@rn49",
+    "motor_holes flat [0,1,0] from [35.7,-26.6,8.55] to [43,-26.6,10.95] 0t7z-s0yb-100-egmy-@96wb"
+   ],
+   "through": ["79.7 mm","-45 mm","-14 mm"],
+   "force": [0,"24 N","32 N"]
+  }
+ ]
+}

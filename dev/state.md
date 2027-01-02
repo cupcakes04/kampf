@@ -6,15 +6,16 @@ The overview, for the owner and for any Claude session. Each robot keeps its own
 
 | Robot | Now | Details |
 |---|---|---|
-| **luchs**, wheeled base | Designed, audited and safety-checked. Ready to start buying, with some parts waiting for sellers | [state](../luchs/state.md), [spec](../luchs/README.md), [shopping list](../luchs/buy/README.md) |
+| **fennek**, small car with a camera | **The current robot.** Started on 2027-01-02. Reuses parts of a car the owner has. Its body is [designed](https://claude.ai/artifact/Wkorkvbu2B4vWNf2ProdzE). **Next: print the small test piece.** [Shopping list](../fennek/buy/README.md) ready, about RM 81 | [state](../fennek/state.md), [spec](../fennek/README.md) |
+| **luchs**, wheeled base | **On hold** since 2027-01-02, while fennek shows what the owner wants. Designed, audited and safety-checked | [state](../luchs/state.md), [spec](../luchs/README.md), [shopping list](../luchs/buy/README.md) |
 | **greif**, 3-joint arm | On hold until luchs works | [state](../greif/state.md), [spec](../greif/README.md), [parts for later](../greif/buy/README.md) |
 
-Nothing has been bought, printed, wired or measured for either.
+Nothing has been bought for any of them, and nothing has been printed or wired. Only fennek's battery and two of its motors have been checked.
 
 ## Starting a session
 
 1. Start your side's mailbox watcher and handle what is waiting: see [mail](mail/README.md).
-2. Read the state file of the robot you're working on. For luchs, begin at "Pick up here" in its [working notes](../luchs/state.md#working-notes).
+2. Read the state file of the robot you're working on. For fennek, begin at [Pick up here](../fennek/state.md#pick-up-here-the-body-is-designed-and-the-test-piece-comes-first).
 
 ## Working notes
 

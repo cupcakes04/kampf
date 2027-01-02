@@ -1,0 +1,16 @@
+partdown 3
+part "Motor shaft" {
+  material "ABS"
+  color "#f4f1e8"
+  mass 1 g
+  bought
+  designation ""
+  use motor = part("motor.part")
+  // why: the user measured 60 across the motor with its wheel, which fits a motor with a shaft end on both sides.
+  // z is 0 at the motor's outer face, and runs toward the wheel.
+  sketch core_plan on xy { core = circle(d: 5.4 mm) }
+  core = extrude(core_plan, motor.body_t, down: true)
+  sketch end_plan on xy(-motor.body_t - 9.1 mm) { ends = circle(d: 5.4 mm) & rect(5.4 mm, 3.7 mm) }
+  ends = extrude(end_plan, motor.body_t + 18.2 mm)
+  frame outer = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

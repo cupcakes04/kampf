@@ -1,0 +1,112 @@
+partdown 3
+part "Top deck" {
+  material "PLA"
+  color "#c96f43"
+  made by print(walls: 4, infill: 30)
+  or made by print(walls: 4, infill: 30), material "PETG"
+
+  use tub = part("tub.part")
+  // rough: 37 is from other shops' boards of this type. Measure the real board.
+  param pitch = 37 mm in 35..40 mm "Driver board holes, apart"
+  param spare = 1.2 mm in 0..1.5 mm "Room for error at the larger holes"
+  param t = 4 mm in 3..5 mm "Thickness"
+  param post_h = 6.5 mm in 5..9 mm "Height of the board's posts"
+  param pack_w = 64 mm in 58..68 mm "LiPo box, inside width"
+  param pack_l = 34 mm in 32..38 mm "LiPo box, inside length"
+  param pack_h = 20 mm in 18..24 mm "LiPo box, height"
+  // rough: room for a common inline blade-fuse holder and a lever connector.
+  param lane = 20 mm in 18..22 mm "Lane for the fuse, width"
+  // rough: the cased alarm is 13.5 thick, by its seller. Measure it before printing the deck.
+  param alarm_room = 15 mm in 12.8..18 mm "Alarm's place, depth"
+  let h = pitch / 2
+  let out = tub.out
+  let wall = 5 mm
+  let lane_y = 34.5 mm
+  let pack_y = lane_y + lane + wall
+  let pack_end = pack_y + pack_l
+  let alarm_y = pack_end + wall + alarm_room / 2
+  let back = alarm_y + alarm_room / 2 + 3.1 mm
+
+  // z is 0 on top of the tray's walls.
+  sketch plan on xy {
+    middle = rect(2 * out, back + 24 mm, center: [0, (back - 24 mm) / 2], corner: [0, 0, 6 mm, 6 mm])
+    arm = rect(out - 24.5 mm, 20 mm, center: [(out + 24.5 mm) / 2, -30 mm], corner: 3 mm)
+    ear = rect(20 mm, 14 mm, center: [out, tub.back_y], corner: 4 mm)
+    window = rect(23 mm, 23 mm, corner: 5 mm)
+    outline = middle + arm + mirror(arm, across: y) + ear + mirror(ear, across: y) - window
+  }
+  deck = extrude(plan, t)
+  soft_top = chamfer(edges(deck.top, deck.sides), 0.6 mm)
+
+  sketch post_plan on deck.top { posts = repeat(circle(d: 9.5 mm), at: [[h, h], [-h, h], [h, -h], [-h, -h]]) }
+  posts = extrude(post_plan, post_h)
+
+  // One normal hole. The others are long, each toward where an error would push it.
+  // why: the user asked for this, so that the real board fits even if its holes are not exactly 37 apart.
+  sketch hole_plan on xy {
+    normal = circle(d: 3.4 mm, center: [-h, -h])
+    along_x = slot(from: [h - spare, -h], to: [h + spare, -h], width: 3.4 mm)
+    along_y = slot(from: [-h, h - spare], to: [-h, h + spare], width: 3.4 mm)
+    both_ways = slot(from: [h - 0.7 * spare, h - 0.7 * spare], to: [h + 0.7 * spare, h + 0.7 * spare], width: 3.4 mm)
+  }
+  board_holes = cut(hole_plan)
+  // Nuts sit in the underside, so nothing sticks out above the power bank.
+  sketch nut_plan on xy(2.8 mm) {
+    hex = ngon(6, across: 5.8 mm)
+    n1 = move(hex, by: [-h, -h])
+    n2 = rect(6.6 mm + 2 * spare, 5.8 mm, center: [h, -h])
+    n3 = rect(5.8 mm, 6.6 mm + 2 * spare, center: [-h, h])
+    n4 = rect(6.6 mm + 2 * spare, 5.8 mm, center: [h, h], turn: 45 deg)
+  }
+  nuts = cut(nut_plan, depth: 2.8 mm)
+
+  deck_screws = hole(deck.top, at: [[tub.half - 5 mm, -34.5 mm], [5 mm - tub.half, -34.5 mm], [out + 3.5 mm, tub.back_y], [-out - 3.5 mm, tub.back_y]], d: 3.6 mm)
+
+  // The LiPo's box. Its walls stand higher than the pack.
+  // why: the deck is meant to keep the power bank and every screw away from the LiPo, also in a fall.
+  sketch box_plan on deck.top {
+    outer = rect(pack_w + 2 * wall, pack_l + 2 * wall, center: [0, pack_y + pack_l / 2], corner: 7 mm)
+    inner = rect(pack_w, pack_l, center: [0, pack_y + pack_l / 2], corner: 4 mm)
+    box = outer - inner
+  }
+  box = extrude(box_plan, pack_h)
+  // The battery's wires leave here, toward the fuse, and over the back to the alarm.
+  sketch gate_plan on xz(-pack_y + 5 mm) { gate = rect(16 mm, 30 mm, center: [-20 mm, t + 7 mm + 15 mm], corner: 3 mm) }
+  gate = cut(gate_plan, depth: 20 mm)
+  // A strap goes through at floor level, and over the LiPo.
+  sketch strap_plan on yz { strap = rect(17 mm, 3.5 mm, center: [pack_y + pack_l / 2, t + 1.75 mm]) }
+  strap_slots = cut(strap_plan)
+
+  // The fuse and its connector lie here, next to the battery's plug.
+  sketch lane_plan on deck.top {
+    fence_a = rect(44 mm, 1.8 mm, center: [18 mm, lane_y - 0.9 mm])
+    fence_b = rect(12 mm, 1.8 mm, center: [-34 mm, lane_y - 0.9 mm])
+    alarm_fence = rect(36 mm, 1.8 mm, center: [0, alarm_y + alarm_room / 2 + 0.9 mm])
+    fences = fence_a + fence_b + alarm_fence
+  }
+  fences = extrude(lane_plan, 7 mm)
+
+  // Cable tie slots for the motor wires.
+  sketch tie_plan on xy { ties = repeat(slot(from: [0, -2 mm], to: [0, 2 mm], width: 3 mm), at: [[31 mm, 16 mm], [37 mm, 16 mm], [-31 mm, 16 mm], [-37 mm, 16 mm]]) }
+  ties = cut(tie_plan)
+
+  // Slots to tie down the battery wiring: two for the fuse holder, one for the lead and one for the connector.
+  // why: a loose battery wire could reach a wheel, or short.
+  let tie_front = lane_y + 2.1 mm
+  let tie_back = lane_y + lane - 2.1 mm
+  sketch battery_tie_plan on xy { battery_ties = repeat(rect(4 mm, 2.2 mm, corner: 0.8 mm), at: [[2 mm, tie_front], [2 mm, tie_back], [32 mm, tie_front], [32 mm, tie_back], [-10 mm, tie_front], [-10 mm, tie_back], [-23.5 mm, tie_front], [-23.5 mm, tie_back]]) }
+  battery_ties = cut(battery_tie_plan)
+
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame board_seat = place(origin: [0, 0, t + post_h], z: [0, 0, 1], x: [1, 0, 0])
+  frame alarm_seat = place(origin: [0, alarm_y, t], z: [0, 0, 1], x: [1, 0, 0])
+  frame pack_seat = place(origin: [3 mm, pack_y + pack_l / 2, t], z: [0, 0, 1], x: [1, 0, 0])
+  frame fuse_seat = place(origin: [17 mm, lane_y + lane / 2, t], z: [0, 0, 1], x: [1, 0, 0])
+  frame lever_seat = place(origin: [-29 mm, lane_y + lane / 2, t], z: [0, 0, 1], x: [1, 0, 0])
+  frame screws = axis(deck_screws, at: deck.top)
+  frame nut_1 = place(origin: [-h, -h, 0.2 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame nut_2 = place(origin: [h, -h, 0.2 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame nut_3 = place(origin: [-h, h, 0.2 mm], z: [0, 0, 1], x: [0, 1, 0])
+  frame nut_4 = place(origin: [h, h, 0.2 mm], z: [0, 0, 1], x: [1, 1, 0])
+  frame print_bed = place(origin: [0, 0, 0], z: [0, 0, -1])
+}

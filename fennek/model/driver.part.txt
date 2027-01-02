@@ -1,0 +1,45 @@
+partdown 3
+part "L298N driver" {
+  material "Circuit board" (density: 1900 kg/m3)
+  color "#b3261e"
+  mass 27 g
+  bought
+  designation "L298N motor driver, red board, from the old car"
+  // rough: 45 x 45 x 30 measured roughly by the owner. The places of the parts on it are typical.
+  param size = 45 mm in 42..48 mm "Board side"
+  param pitch = 37 mm in 35..40 mm "Holes, apart"
+  param height = 30 mm in 26..32 mm "Height"
+  let h = pitch / 2
+  sketch board_plan on xy { board = rect(size, size, corner: 1.5 mm) }
+  board = extrude(board_plan, 1.6 mm)
+  holes = hole(board.top, at: [[h, h], [-h, h], [h, -h], [-h, -h]], d: 3.2 mm)
+  // The heatsink faces forward. The battery's terminal faces back.
+  sketch sink_plan on xz(2 mm) {
+    back = rect(23 mm, height - 1.6 mm, center: [0, (height + 1.6 mm) / 2])
+  }
+  sink = extrude(sink_plan, 3 mm)
+  sketch fin_plan on board.top {
+    fins = repeat(rect(1.4 mm, 13 mm, center: [0, -11 mm]), at: row(from: [-10.8 mm, 0], to: [10.8 mm, 0], count: 7))
+  }
+  fins = extrude(fin_plan, height - 1.6 mm)
+  sketch chip_plan on board.top { chip = rect(19.6 mm, 4.8 mm, center: [0, 0.2 mm]) }
+  chip = extrude(chip_plan, 18 mm)
+  sketch terminal_plan on board.top {
+    power = rect(15 mm, 8 mm, center: [-7 mm, size / 2 - 4 mm])
+    side = rect(8 mm, 10 mm, center: [size / 2 - 4 mm, 3 mm])
+    terminals = power + side + mirror(side, across: y)
+  }
+  terminals = extrude(terminal_plan, 10 mm)
+  sketch can_plan on board.top { cans = repeat(circle(d: 7 mm), at: [[-5 mm, 9 mm], [6 mm, 9 mm]]) }
+  cans = extrude(can_plan, 11 mm)
+  sketch pin_plan on board.top { pins = repeat(rect(0.64 mm, 0.64 mm), at: row(from: [2.5 mm, 20 mm], to: [15.2 mm, 20 mm], count: 6)) }
+  pins = extrude(pin_plan, 8 mm)
+  color sink "#2f3133"
+  color fins "#2f3133"
+  color chip "#2f3133"
+  color terminals "#2f6fb0"
+  color cans "#c9ced3"
+  color pins "#e0c56a"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame screws = axis(holes, at: board.top)
+}

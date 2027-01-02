@@ -1,0 +1,82 @@
+partdown 3
+part "Camera head" {
+  material "PLA"
+  color "#e2c596"
+  made by print(walls: 5, infill: 50)
+  warning "Print this only once the real ESP32-CAM has been measured."
+  or made by print(walls: 5, infill: 50), material "PETG"
+
+  // rough: the board's size is from a shop's photo. Measure the real one before printing.
+  use camera = part("camera.part")
+  param t = 10 mm in 9..11 mm "Plate thickness"
+  param play = 0.6 mm in 0.4..1 mm "Gap round the board"
+  param ledge = 1.5 mm in 1.2..2 mm "Ledge in front of the board"
+  param skin = 3.2 mm in 2.6..3.6 mm "Thickness in front of the board"
+  param slope: ratio = 0.1 in 0.06..0.14 "Slope over the key"
+  param ear_h = 110 mm in 102..118 mm "Ear tips, above the floor of the tray"
+
+  let board_y = 34 mm
+  let board_top = board_y + camera.length
+  let side = camera.width / 2 + play
+  let high = board_top + 10 mm
+  let key_z = skin + 7 mm
+  let brow = high + 6 mm
+
+  // y runs up the leaning front wall, from the floor of the tray. z runs back.
+  sketch face_plan on xy {
+    face = rect(54 mm, brow - 9 mm, center: [0, (brow + 9 mm) / 2], corner: [9 mm, 9 mm, 8 mm, 8 mm])
+    ear = polygon([[4 mm, brow - 4 mm], [27 mm, brow - 20 mm], [29 mm, ear_h]], corner: [1 mm, 1 mm, 3 mm])
+    outline = face + ear + mirror(ear, across: y)
+  }
+  plate = extrude(face_plan, t)
+  // Thicker at the top, where the key goes through.
+  // why: a stress test of a thumb pushing the top of the head broke a thinner one here.
+  sketch brow_plan on xy { brow_bar = rect(54 mm, 27 mm, center: [0, brow - 14.5 mm], corner: 3 mm) }
+  brow_bar = extrude(brow_plan, key_z + 3.6 mm)
+
+  // The board drops in from the back, high, and then slides down behind two corner hooks, onto a ledge.
+  // why: the real board is not measured yet, so there is about 3 mm to spare on the way in.
+  sketch pocket_plan on xy(20 mm) {
+    pocket = polygon([[-side, board_y - 0.05 mm], [side, board_y - 0.05 mm], [side, high + slope * side], [-side, high - slope * side]])
+  }
+  pocket = cut(pocket_plan, depth: 20 mm - skin)
+  // The window is open down to the board's lower edge, in case the card slot reaches that far.
+  sketch window_plan on xy {
+    window = rect(camera.width - 2 * ledge, camera.length + 5 mm, center: [0, board_y - 0.5 mm + (camera.length + 5 mm) / 2], corner: 2 mm)
+  }
+  window = cut(window_plan)
+  sketch hook_plan on xy(skin + camera.board_t + 0.6 mm) {
+    hook = polygon([[side + 1 mm, board_y - 1 mm], [side - 5 mm, board_y - 1 mm], [side + 1 mm, board_y + 5 mm]])
+    hooks = hook + mirror(hook, across: y)
+  }
+  hooks = extrude(hook_plan, t - skin - camera.board_t - 0.6 mm)
+
+  // The key goes in from the side, above the board, through both edges of the head.
+  // why: here it clears the wheels and the tray, so it can be pulled out with the car put together.
+  sketch key_plan on xy(key_z) {
+    way = polygon([[-40 mm, high - slope * 40 mm], [40 mm, high + slope * 40 mm], [40 mm, board_top - 2.8 mm], [-40 mm, board_top - 2.8 mm]])
+  }
+  key_way = cut(key_plan, depth: key_z - skin)
+
+  // Screws to the tray's front wall. Their nuts sit in the back.
+  screws = hole(plate.start, at: [[10 mm, 18 mm, 0], [-10 mm, 18 mm, 0]], d: 3.6 mm)
+  sketch nut_plan on xy(t) {
+    hex = ngon(6, across: 5.8 mm)
+    hexes = repeat(hex, at: [[10 mm, 18 mm], [-10 mm, 18 mm]])
+  }
+  nut_seats = cut(nut_plan, depth: 2.6 mm)
+
+  // The hollows of the ears.
+  sketch ear_plan on xy(1 mm) {
+    inner = polygon([[13 mm, brow - 2 mm], [23.5 mm, brow - 8 mm], [26 mm, ear_h - 9 mm]], corner: [1 mm, 1 mm, 2 mm])
+    inners = inner + mirror(inner, across: y)
+  }
+  ear_hollows = cut(ear_plan, depth: 1 mm)
+  front_rim = chamfer(edges(plate.bottom, plate.sides), 0.6 mm)
+
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame board_seat = place(origin: [0, board_y, skin], z: [0, 0, 1], x: [1, 0, 0])
+  frame nut_a = place(origin: [10 mm, 18 mm, t - 2.5 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame nut_b = place(origin: [-10 mm, 18 mm, t - 2.5 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 0], z: [0, 0, -1])
+}

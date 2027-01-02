@@ -1,0 +1,14 @@
+partdown 3
+part "M3 round-head screw" {
+  material "304 stainless"
+  color "#b9bec2"
+  bought
+  designation "ISO 7380 M3 x {length:mm}"
+  param length = 12 mm in 6..30 mm "Length"
+  // z is 0 under the head, and runs into the work.
+  sketch half on xz { half = polygon([[0, -1.65 mm], [1.6 mm, -1.65 mm], [2.85 mm, -0.6 mm], [2.85 mm, 0], [1.48 mm, 0], [1.48 mm, length], [0, length]]) }
+  screw = revolve(half, axis: y)
+  sketch socket_plan on screw.bottom { socket = ngon(6, across: 2 mm) }
+  socket = cut(socket_plan, depth: 1 mm)
+  frame head = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

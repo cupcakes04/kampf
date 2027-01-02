@@ -1,0 +1,18 @@
+{"title":"Try it","about":"The car finds a ball and drives to it. Its sight here is ideal: the real program is still to be written.","show":"world","format":"4.163","physics":8,"result":"simulated","place":"living_room",
+"design":{"loose":["power_bank","lipo"],"hollow":["tray","deck"]},
+"joints":{"left_drive":{"sound":"motor"},"right_drive":{"sound":"motor"}},
+"props":{"ball":{"model":"tennis_ball","at":[0,"-240 mm",0]},
+"blocks":{"model":"toy_block","copies":[{"at":["-330 mm","60 mm",0],"color":"#d9a441"},{"at":["-385 mm","35 mm",0],"color":"#3f7f88","turn":[0,0,"20 deg"]}]}},
+"actors":{"cat":{"model":"cat","at":["-700 mm","-330 mm",0],"facing":"10 deg","pose":"sit"}},
+"grips":{"ball":{"kind":"claw","at":[0,0,"33 mm"],"from":[0.3,0,1]}},
+"camera":{"from":["52 deg","12 deg"],"at":["30 mm","-300 mm","70 mm"],"span":"900 mm"},
+"scenes":[
+{"title":"Follow the ball","duration":"16 s","expect":["design stays upright","power_bank on tray","lipo on deck","travel of design over 20 cm"],"inputs":["60 mm <= left_wheel.ysize <= 70 mm"],
+"electronics":{"sensors":{"spot":{"track":"ball","from":["tray",0,"-70 mm","45 mm"]}},
+"loop":{"side":"spot.x","ahead":"0 mm - spot.y","seen":"(ahead > 0 mm) * (abs(side) < 0.55 * ahead)","way":"if(seen, if(side > 0 mm, 1, -1), if(is(way, 0), 1, way))","near":"(spot < 20 cm) * seen",
+"go":"seen * not(near) * 85","spin":"if(near, 0, if(seen, 70 * side / spot, 32 * way))"},
+"outputs":[{"motor":"left_drive","speed":"(go - spin) * 1 rpm","most":"0.08 N·m"},{"motor":"right_drive","speed":"(0 - go - spin) * 1 rpm","most":"0.08 N·m"}]},
+"steps":[{"t":"0.1 s","actor":"cat","look":"ball"},
+{"t":"0.7 s","for":"1.1 s","carry":"ball","to":["330 mm","-430 mm","2 mm"],"button":"Move the ball"},
+{"t":"8 s","for":"1.2 s","carry":"ball","to":["-180 mm","-560 mm","2 mm"],"button":"Move it again"}]}
+]}

@@ -1,0 +1,33 @@
+partdown 3
+part "Hole test piece" {
+  material "PLA"
+  color "#dcbf8f"
+  made by print(walls: 3, infill: 20)
+
+  use motor = part("motor.part")
+  use deck = part("deck.part")
+  // Print this first. It has the tray's motor holes and the deck's driver board holes, in a thin plate.
+  param t = 3 mm in 2..4 mm "Thickness"
+  let up = motor.hole_apart / 2
+  let h = deck.pitch / 2
+  sketch plan on xy { plate = rect(92 mm, 48 mm, corner: 5 mm) }
+  plate = extrude(plan, t)
+  sketch motor_plan on xy {
+    shaft_way = circle(d: 9 mm, center: [-36 mm, 0])
+    peg_way = circle(d: 7 mm, center: [-24.8 mm, 0])
+    upper = circle(d: 3.4 mm, center: [-36 mm + motor.hole_back, up])
+    lower = slot(from: [-36 mm + motor.hole_back, -up - 1.2 mm], to: [-36 mm + motor.hole_back, -up + 1.2 mm], width: 3.4 mm)
+  }
+  motor_holes = cut(motor_plan)
+  sketch board_plan on xy {
+    normal = circle(d: 3.4 mm, center: [22 mm - h, -h])
+    along_x = slot(from: [22 mm + h - deck.spare, -h], to: [22 mm + h + deck.spare, -h], width: 3.4 mm)
+    along_y = slot(from: [22 mm - h, h - deck.spare], to: [22 mm - h, h + deck.spare], width: 3.4 mm)
+    both_ways = slot(from: [22 mm + h - 0.7 * deck.spare, h - 0.7 * deck.spare], to: [22 mm + h + 0.7 * deck.spare, h + 0.7 * deck.spare], width: 3.4 mm)
+  }
+  board_holes = cut(board_plan)
+  // Less plastic and time.
+  sketch open_plan on xy { open = rect(26 mm, 26 mm, center: [22 mm, 0], corner: 4 mm) }
+  opening = cut(open_plan)
+  frame print_bed = place(plate.bottom, at: [0, 0])
+}

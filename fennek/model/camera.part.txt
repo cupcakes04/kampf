@@ -1,0 +1,44 @@
+partdown 3
+part "ESP32-CAM" {
+  material "Circuit board" (density: 1900 kg/m3)
+  color "#26303a"
+  mass 10 g
+  bought
+  designation "ESP32-CAM with OV2640 camera, pins soldered"
+
+  // rough: length and width are from a shop's photo. Heights and the places of parts are typical ones, not measured.
+  param length = 40.5 mm in 39..42 mm "Board length"
+  param width = 27 mm in 26..28.5 mm "Board width"
+  param board_t = 1.6 mm in 1..2 mm "Board thickness"
+  param lens_h = 8 mm in 5..10 mm "Camera height, in front of the board"
+  param pin_l = 8.5 mm in 6..12 mm "Pins, behind the board"
+
+  param module_t = 3.1 mm in 2.5..3.6 mm "Radio module thickness"
+
+  // z is 0 on the front of the board, and runs back. y runs up.
+  sketch board_plan on xy { board = rect(width, length, center: [0, length / 2], corner: 0.8 mm) }
+  board = extrude(board_plan, board_t)
+  // rough: on some boards the card slot reaches the lower edge, so it is drawn that way.
+  sketch socket_plan on xy { card = rect(14.5 mm, 20.5 mm, center: [0, 10.25 mm]) }
+  card = extrude(socket_plan, 2 mm, down: true)
+  sketch lens_plan on xy { lens_box = rect(8 mm, 8 mm, center: [0, 17 mm], corner: 0.6 mm) }
+  lens_box = extrude(lens_plan, lens_h - 2.5 mm, down: true)
+  sketch barrel_plan on xy { barrel = circle(d: 7 mm, center: [0, 17 mm]) }
+  barrel = extrude(barrel_plan, lens_h, down: true)
+  sketch flash_plan on xy { flash = rect(3.5 mm, 3.5 mm, center: [-8 mm, 33 mm]) }
+  flash = extrude(flash_plan, 1 mm, down: true)
+  sketch module_plan on board.top { module = rect(16 mm, 24 mm, center: [0, length - 13 mm]) }
+  module = extrude(module_plan, module_t)
+  sketch header_plan on board.top { strip = rect(2.5 mm, 20.3 mm, center: [width / 2 - 2.1 mm, 14.5 mm]) }
+  headers = extrude(header_plan, 2.5 mm)
+  sketch pin_plan on board.top { pins = repeat(rect(0.64 mm, 0.64 mm), at: row(from: [width / 2 - 2.1 mm, 5.6 mm], to: [width / 2 - 2.1 mm, 23.4 mm], count: 8)) }
+  pins = extrude(pin_plan, pin_l)
+  other_side = mirror(headers + pins, across: yz)
+  color module "#b9bec2"
+  color card "#b9bec2"
+  color flash "#f7e27a"
+  color pins "#e0c56a"
+  color barrel "#14181c"
+
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

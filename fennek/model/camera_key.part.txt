@@ -1,0 +1,32 @@
+partdown 3
+part "Camera key" {
+  material "PLA"
+  color "#c96f43"
+  made by print(walls: 5, infill: 60)
+  warning "Print this only once the real ESP32-CAM has been measured."
+  or made by print(walls: 5, infill: 60), material "PETG"
+
+  use head = part("head.part")
+  use camera = part("camera.part")
+  // It is drawn in the head's own axes, pushed in as far as a board of the stated length needs.
+  // why: one wedge, pushed in by hand, holds the board. Pull it out and the board comes out for its USB base, with no screws to undo.
+  let low = head.board_top + 0.05 mm
+  let z0 = head.skin + 0.25 mm
+  let z1 = head.key_z - 0.35 mm
+  let gap = 0.15 mm
+
+  sketch body_plan on xy(z0) {
+    body = polygon([[-30 mm, low], [36 mm, low], [36 mm, head.high + head.slope * 36 mm - gap], [-30 mm, head.high - head.slope * 30 mm - gap]], corner: [1 mm, 0, 0, 1 mm])
+  }
+  body = extrude(body_plan, z1 - z0)
+  // rough: a lip behind the board's radio module, which is drawn 3.1 thick from typical boards.
+  let lip_z = head.skin + camera.board_t + camera.module_t + 0.4 mm
+  sketch lip_plan on xy(lip_z) { lip = polygon([[-28 mm, low - 2.4 mm], [36 mm, low - 2.4 mm], [36 mm, low + 1 mm], [-30 mm, low + 1 mm]]) }
+  lip = extrude(lip_plan, z1 - lip_z)
+  // The handle.
+  sketch grip_plan on xy(z0) { grip = rect(9 mm, 18 mm, center: [40 mm, low + 5.7 mm], corner: 3 mm) }
+  grip = extrude(grip_plan, z1 - z0)
+
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, z1], z: [0, 0, 1])
+}

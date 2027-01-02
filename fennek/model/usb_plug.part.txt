@@ -1,0 +1,16 @@
+partdown 3
+part "USB plug with screw terminals" {
+  material "ABS"
+  color "#3f8f5b"
+  mass 6 g
+  bought
+  designation "USB-A plug with two screw terminals"
+  // rough: typical size, not measured.
+  sketch body_plan on xy(-6.5 mm) { body = rect(16 mm, 27 mm, center: [0, -14 mm], corner: 1 mm) }
+  body = extrude(body_plan, 13 mm)
+  sketch tongue_plan on xy(-2.2 mm) { tongue = rect(12 mm, 13 mm, center: [0, 5 mm]) }
+  tongue = extrude(tongue_plan, 4.4 mm)
+  ways = hole(body.front, at: [[-3.5 mm, -2 mm], [3.5 mm, -2 mm]], d: 2.8 mm, depth: 7 mm)
+  color tongue "#c9ced3"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

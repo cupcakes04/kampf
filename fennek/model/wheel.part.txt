@@ -1,0 +1,42 @@
+partdown 3
+part "Wheel" {
+  material "ABS"
+  color "#f2c230"
+  mass 35 g
+  bought
+  designation "65 mm wheel for a TT gear motor, from the old car"
+
+  // rough: the owner measured about 65 across, and 25 to 30 wide.
+  param wheel_d = 65 mm in 63..67 mm "Diameter"
+  param wheel_w = 28 mm in 25..30 mm "Width"
+  param gap = 4 mm in 3..13 mm "Gap between motor and wheel"
+
+  // z runs outward along the axle, from the motor's face.
+  sketch tyre_half on xz {
+    tyre = rect(5.5 mm, wheel_w, center: [wheel_d / 2 - 2.75 mm, gap + wheel_w / 2], corner: [1 mm, 3 mm, 3 mm, 1 mm])
+  }
+  tyre = revolve(tyre_half, axis: y)
+  sketch rim_half on xz {
+    rim = rect(3 mm, wheel_w - 3 mm, center: [wheel_d / 2 - 6.5 mm, gap + wheel_w / 2])
+  }
+  rim = revolve(rim_half, axis: y)
+  sketch hub_plan on xy(0.6 mm) { hub = circle(d: 11 mm) }
+  hub = extrude(hub_plan, gap + 16 mm)
+  sketch spoke_plan on xy(gap + 9 mm) {
+    spoke = slot(from: [3 mm, 0], to: [26 mm, 0], width: 6 mm)
+    spokes = spin(spoke, count: 6)
+  }
+  spokes = extrude(spoke_plan, 4 mm)
+  // The tread.
+  sketch tread_plan on xy(-1 mm) {
+    groove = rect(3 mm, 2.4 mm, center: [wheel_d / 2, 0])
+    grooves = spin(groove, count: 36)
+  }
+  treads = cut(tread_plan, depth: wheel_w + 12 mm, both: true)
+  sketch bore_plan on xy { bore = circle(d: 5.6 mm) & rect(5.6 mm, 3.9 mm) }
+  bore = cut(bore_plan, depth: 20 mm, both: true)
+  color tyre "#2b2b2b"
+  color treads "#2b2b2b"
+
+  frame hub_face = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

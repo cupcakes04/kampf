@@ -1,0 +1,15 @@
+partdown 3
+part "Battery alarm" {
+  material "ABS"
+  color "#3a3f46"
+  mass 9 g
+  bought
+  designation "LiPo low-voltage alarm with a case, 1 to 8 cells, 40.5 x 28.8 x 13.5 mm"
+  // rough: outer size from its seller. The display and sounders are typical.
+  sketch plan on xy { body = rect(40.5 mm, 13.5 mm, corner: 1 mm) }
+  body = extrude(plan, 28.8 mm)
+  sketch show_plan on body.back { show = rect(22 mm, 9 mm, center: [0, 17 mm]) }
+  show = cut(show_plan, depth: 0.6 mm)
+  color show.floor "#d8402f"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
