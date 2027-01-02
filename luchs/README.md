@@ -192,7 +192,7 @@ Print: decks, posts, wheels, motor brackets, caster housings, battery box, the t
 
 For whoever does the shopping: **any model that meets the requirements is fine.** The examples only show what kind of part is meant. Nothing has been bought.
 
-**Status (2027-01-01):** the search is under way. Candidates and prices are in [findings](buy/findings/). Leave "Buy last" until the motors are chosen. Find and compare only: the owner decides what to buy.
+**Status (2027-01-02):** most parts are settled: see [Chosen parts](#chosen-parts). Other candidates and prices are in [findings](buy/findings/). Leave "Buy last" until the motors are chosen. Find and compare only: the owner decides what to buy.
 
 How to choose:
 1. Every "must have" has to be stated in the listing, or confirmed by the seller. If it isn't, skip it.
@@ -259,6 +259,22 @@ These match the 3D model as it is now. Buy them once the motors are chosen and m
 
 ### Chosen parts
 
-| Part | Chosen model and link | Real size | Full price (RM) |
+Settled up to 2027-01-02. **Nothing has been bought or measured yet:** the sizes are from sellers, makers or drawings, so correct them when the parts arrive. Prices are before shipping unless stated. What to choose on each page, and the small parts, are in the [shopping list](buy/README.md).
+
+| Part | Chosen model and link | Size, not measured yet | Price (RM) |
 |---|---|---|---|
-| Computer | Raspberry Pi 5 with active cooler, [Cytron](https://my.cytron.io/p-raspberry-pi-5-with-8gb-ram), 8 GB | 85 × 56 mm | 798.50 with the cooler, before shipping |
+| Computer | Raspberry Pi 5 with active cooler, [Cytron](https://my.cytron.io/p-raspberry-pi-5-with-8gb-ram), 8 GB | 85 × 56 mm | 798.50 with the cooler |
+| Wheel motors, 2 | [JGB37-520, 12 V, 110 rpm, with encoder](https://shopee.com.my/product/1079294791/29784895202) | 37 mm across, about 56 to 58 mm long (estimated), shaft 21 mm | 90.42 for both |
+| Lidar | [YDLIDAR X3](https://shopee.com.my/product/957629053/25964631043) | 94.08 × 66 × 40.5 mm, beam at 31.2 mm | 289.93 with shipping |
+| 5 V converter | [AOKIN, 12 V to 5 V, 15 A](https://www.lazada.com.my/products/i15044660756.html) | 52 × 48 × 19 mm | 34.73 with shipping |
+| Motor driver | [Cytron MDD3A](https://my.cytron.io/search?search=MDD3A) | | 39.06 |
+| ESP32 | [MakerHub, 30 pins, CH340 version](https://shopee.com.my/product/1165814930/22789260417) | Not stated | 25.16 |
+| Expansion board | [Grant Electronic, "Terminal Adapter"](https://shopee.com.my/product/35009139/24271431525) | 66 × 63 mm, about 19 mm tall with the ESP32 on it (estimated) | 10.00 |
+| Relay | [Bosch 0986AH0140](https://shopee.com.my/product/91836532/20513014003), with its tab cut off | Body 26.4 × 26.4 × 25 mm | 7.35 |
+| Stop button | [LA16-11ZS, TechMakers](https://www.lazada.com.my/products/pdp-i3048758180-s15153431058.html) | 16 mm hole, head about 23.6 mm, about 22 mm deep (another maker's figures) | 9.50 |
+| Start button | [12 mm flat head](https://www.lazada.com.my/products/i14980124888.html) | Head 13.8 mm, 19 mm deep to the pins | 5.80 |
+| Power switch | [LAFVIN, round](https://shopee.com.my/product/365942974/26957985280) | 20 mm hole, head 22.83 mm, 26.97 mm tall in all | 2.48 |
+| Main fuse holder | [DaierTek, in-line, "10A"](https://www.lazada.com.my/products/i3898587554.html) | Not stated | 10.98 for 5 |
+| Battery charger | [Mascot 3546, 3-cell](https://my.element14.com/mascot/3546135000/battery-charger-sm-3-cell-2-2a/dp/3267245), with its UK plug. Buy it once the battery's seller confirms charging at 2.4 A | Not part of the robot | 340.42 |
+
+**Not chosen yet:** the battery, the front camera and the charging connector wait for their sellers' answers. The parts under [Buy last](#buy-last) wait for the real motors.

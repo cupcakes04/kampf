@@ -42,7 +42,7 @@ The redesign of 2027-01-01 and the new wiring and layout of 2027-01-02 together.
 
 ## Next steps
 
-1. Settle the buying questions still open below, then put the owner's choices in "Chosen parts" in the luchs spec.
+1. Settle the buying questions still open below, then add those parts to [Chosen parts](README.md#chosen-parts) in the spec. The settled ones are there.
 2. The owner buys. **Don't place orders.**
 3. Measure the real parts. Update the 3D model and the spec.
 4. Print. First read the "Before printing anything" table in the luchs spec.
