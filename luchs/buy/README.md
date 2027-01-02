@@ -4,7 +4,7 @@ Updated 2027-01-02. Prices are in RM, from 2027-01-01 and 02, before most shippi
 
 **Total: about RM 2,150 to 2,650.** Parts 1, 2 and 5 add up to about RM 2,036. The battery, part 4, shipping and tax are an estimate. Tools and the greif arm aren't included.
 
-Details, other options and seller questions, by topic: [computer](findings/computer.md), [motor](findings/motor.md), [lidar](findings/lidar.md), [battery](findings/battery.md), [charger](findings/charger.md), [camera](findings/camera.md), [converter](findings/converter.md), [relay, buttons and switch](findings/relay-and-buttons.md), [small parts](findings/small-parts.md), [tools](findings/tools.md), and [greif](findings/greif.md) for later. What each part must do is in the [luchs spec](../../luchs/README.md#to-buy).
+Details, other options and seller questions, by topic: [computer](findings/computer.md), [motor](findings/motor.md), [lidar](findings/lidar.md), [battery](findings/battery.md), [charger](findings/charger.md), [camera](findings/camera.md), [converter](findings/converter.md), [relay, buttons and switch](findings/relay-and-buttons.md), [small parts](findings/small-parts.md), [tools](findings/tools.md), and [greif](../../greif/buy/README.md) for later. What each part must do is in the [luchs spec](../README.md#to-buy).
 
 ## 1. You can buy these now: about RM 1,077
 

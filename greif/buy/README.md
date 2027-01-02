@@ -1,6 +1,6 @@
 # Parts for the greif arm, for later
 
-Found on 2027-01-01, before the arm was put on hold. Prices will change. Requirements are in the [greif spec](../../../greif/README.md#to-buy-later-separately-from-luchs).
+Found on 2027-01-01, before the arm was put on hold. Prices will change. Requirements are in the [greif spec](../README.md#to-buy-later-separately-from-luchs).
 
 | Part | Candidate | Price | Notes |
 |---|---|---|---|

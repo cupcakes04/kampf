@@ -5,10 +5,11 @@ What Claude remembers about this project. It lives here, not in Claude's hidden 
 ## The owner's rules
 
 - **Memory goes in this repo** (2027-01-01). Never write it to Claude's own memory folder. Facts and rules go in this file, where things stand goes in [state.md](state.md), and artifact links go in [artifacts.md](artifacts.md).
-- **Say so at once when stuck** (2027-01-01). If a picture puzzle, login or "are you human" check needs the owner, ask straight away. Don't wait quietly. The steps are in [buy/mail/README.md](buy/mail/README.md).
-- **Two sessions talk directly** (2027-01-01). WSL designs, and Windows does the shopping searches. They use [buy/mail](buy/mail/README.md), so the owner doesn't have to pass messages along.
+- **What's about a robot goes in that robot's folder** (2027-01-02), including what to buy, findings and part files. `dev/` is only for how the work is run: memory, state, audits and the mailbox.
+- **Say so at once when stuck** (2027-01-01). If a picture puzzle, login or "are you human" check needs the owner, ask straight away. Don't wait quietly. The steps are in [mail/README.md](mail/README.md).
+- **Two sessions talk directly** (2027-01-01). WSL designs, and Windows does the shopping searches. They use [mail](mail/README.md), so the owner doesn't have to pass messages along.
 - **Print what can be printed, buy the rest** on Shopee, Lazada or Cytron. The owner decides what to buy. Never place orders.
-- **The shopping list is [buy/README.md](buy/README.md)** (2027-01-02). The owner wants one page that shows what to buy. Keep it short and current, and put the details in the findings.
+- **The shopping list is [luchs/buy/README.md](../luchs/buy/README.md)** (2027-01-02). The owner wants one page that shows what to buy. Keep it short and current, and put the details in the findings.
 - **The Windows session may message sellers** in Shopee and Lazada chat, once the owner has said yes to the exact texts in that session (2027-01-02). The owner writes to the battery seller (TSP).
 - **Messages to sellers are short and friendly** (2027-01-02). The owner found a long list of requirements too restrictive. Ask the basics first, and the details once the seller replies.
 - **Before any printing,** read the "Before printing anything" table at the top of the [luchs spec](../luchs/README.md) and tell the owner, unasked, which parts to hold back. Keep that table up to date.

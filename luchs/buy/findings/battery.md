@@ -1,6 +1,6 @@
 # Battery
 
-**Don't buy one yet: no pack found meets the safety requirements.** They are in the [luchs spec](../../../luchs/README.md#to-buy). Most likely to work: a custom pack, ordered against a written spec.
+**Don't buy one yet: no pack found meets the safety requirements.** They are in the [luchs spec](../../README.md#to-buy). Most likely to work: a custom pack, ordered against a written spec.
 
 Prices are in RM, seen on 2027-01-01, before shipping and tax unless stated. Specs are sellers' claims, and nothing has been measured. "Opened" means the product page was read. "Results only" means it was seen only in search results.
 

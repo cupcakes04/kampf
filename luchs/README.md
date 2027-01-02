@@ -4,7 +4,7 @@ AMR (autonomous mobile robot) that carries the [greif](../greif/README.md) arm: 
 
 **Build rule:** 3D print what can be printed, buy the rest online. Parts are bought by requirement, not by model name: see [To buy](#to-buy).
 
-**What to buy:** see the [shopping list](../dev/buy/README.md), with links, prices and what to ask first.
+**What to buy:** see the [shopping list](buy/README.md), with links, prices and what to ask first.
 
 **Status:** proposed design, drawn in 3D. Nothing has been bought, printed or measured.
 
@@ -186,11 +186,11 @@ Print: decks, posts, wheels, motor brackets, caster housings, battery box, the t
 
 ## To buy
 
-**To see what to buy, open the [shopping list](../dev/buy/README.md).** This section is the requirements behind it.
+**To see what to buy, open the [shopping list](buy/README.md).** This section is the requirements behind it.
 
 For whoever does the shopping: **any model that meets the requirements is fine.** The examples only show what kind of part is meant. Nothing has been bought.
 
-**Status (2027-01-01):** the search is under way. Candidates and prices are in [findings](../dev/buy/findings/). Leave "Buy last" until the motors are chosen. Find and compare only: the owner decides what to buy.
+**Status (2027-01-01):** the search is under way. Candidates and prices are in [findings](buy/findings/). Leave "Buy last" until the motors are chosen. Find and compare only: the owner decides what to buy.
 
 How to choose:
 1. Every "must have" has to be stated in the listing, or confirmed by the seller. If it isn't, skip it.
