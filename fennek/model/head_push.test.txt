@@ -4,18 +4,21 @@
  "target": 2,
  "maxDeflection": "4 mm",
  "body": "head",
- "inputs": ["50 N"],
+ "inputs": [
+  "50 N",
+  "head.foot_y"
+ ],
  "partMaterial": "PLA",
  "madeFor": {
-  "loads": "source=d1m6tfif2166136261;axis=z;parts=1ujix,1,1 2exv5,2,0 3x2p7,1,1 7w25x,1,1 an870,1,0 cie9w,1,0 gzcab,16,2 kade3,14,2 khzcp,1,0 lslme,1,0 modrc,2,0 mqyj3,2,0 nd8a2,1,0 sm1o6,1,0 tp2r7,1,0 xl76m,1,0 y7hi0,2,0 zco49,1,0;1ujix:contact=-28.6,28.6,-28.6,28.6 9,105.7,71.3,89.3 0,13.8,3.5,9.9;3x2p7:contact=-28.6,28.6,-28.6,28.6 9,105.7,9,57.5 0,13.8,0,13.8;7w25x:contact=-28.6,28.6,-13.5,13.5 9,105.7,34,74.5 0,13.8,0,13.3;gzcab:contact=-28.6,28.6,-13.2,6.8,-6.8,13.2 9,105.7,15.3,15.3,20.8,20.8 0,13.8,7.5,7.5,9.9,9.9;kade3:contact=-28.6,28.6,-12.8,7.2,-7.2,12.8 9,105.7,15.2,15.2,20.8,20.8 0,13.8,0,0,10.8,10.8;3x2p7:material=PLA;kade3:material=304 stainless;50 N @  @ 50=50;#=8jzpen",
-  "touches": "0=1;0:3x2p7=1;0:kade3=1;1=1;1:3x2p7=1;1:kade3=1;2=1;2:3x2p7=1;3=0",
+  "loads": "source=dbdpvi72166136261;axis=z;parts=00zoy,1,1 1ujix,1,1 2exv5,2,0 3x2p7,1,1 3zohk,1,0 7w25x,1,1 an870,1,0 cie9w,1,0 fa437,1,0 gzcab,16,2 kade3,14,2 khzcp,1,0 lslme,1,0 modrc,2,0 mqyj3,2,0 nd8a2,1,0 sm1o6,1,0 tp2r7,1,1 xl76m,1,0 y7hi0,2,0 yud2a,1,0 zco49,1,0;00zoy:contact=-28.6,28.6,-28.6,-25.9 2.5,117.7,39.4,55.1 0,13.8,12,13.8;1ujix:contact=-28.6,28.6,-28.6,28.6 2.5,117.7,83.3,101.3 0,13.8,3.5,9.9;3x2p7:contact=-28.6,28.6,-28.6,28.6 2.5,117.7,2.5,57.5 0,13.8,0,13.8;7w25x:contact=-28.6,28.6,-13.5,13.5 2.5,117.7,46,86.5 0,13.8,0,13.3;gzcab:contact=-28.6,28.6,-13.2,6.8,-6.8,13.2 2.5,117.7,15.3,15.3,20.8,20.8 0,13.8,8.5,8.5,10.9,10.9;kade3:contact=-28.6,28.6,-12.8,7.2,-7.2,12.8 2.5,117.7,15.2,15.2,20.8,20.8 0,13.8,0,0,11.8,11.8;tp2r7:contact=-28.6,28.6,-28.6,28.6 2.5,117.7,32.5,89.2 0,13.8,7.6,13.8;3x2p7:material=PLA;kade3:material=304 stainless;50 N @  @ 50=50;head.foot_y @ head.foot_y:mm1:2.5 @ head.foot_y=2.5;#=o0x26v",
+  "touches": "0=1;0:3x2p7=1;0:kade3=1;1=1;1:3x2p7=1;1:kade3=1;2=1;2:3x2p7=1;3=1;3:3x2p7=1;4=0",
   "strength": "formed=",
-  "answer": "source=d1m6tfif2166136261;axis=z;solid=2284306327;strength=4009154604;up=[0,0.985,-0.174];asked=412156151;seconds=10",
-  "edges": "1t8hbre=y 9.6~30 9.6~105.11 near max0:19.8 max0:19.8|screws hole [0,0,1] from [8.2,16.2,0] to [11.8,19.8,7.4] 0t7z-s0yb-314-xsjf-@p8lg;1n2un03=x 0~0 -28.02~28.02 middle max0:-10 min1:10,y 86~86 9.6~105.11 near min2:89.9 min3:79,z 0~0 0~0 near min:0 min:0|window concave [0,0,-1] from [-12,77,0] to [-10,79,3.2] 0t7z-bkrc-157-hf4g-txd8-@4igm|window concave [0,0,-1] from [10,77,0] to [12,79,3.2] 0t7z-seke-157-4mrx-vkof-@yjw5|front_rim flat [0,0.71,-0.71] from [-8.49,89.9,0] to [8.49,90.5,0.6] 0t7z-lpm3-139-@s8u0|window flat [0,-1,0] from [-10,79,0] to [10,79,3.2] 0t7z-lpm3-100-@t81p"
+  "answer": "source=dbdpvi72166136261;axis=z;solid=1606721720;strength=4009154604;up=[0,0.985,-0.174];asked=2161081128;seconds=11",
+  "edges": "popme7=y 3.1~23.5 3.1~117.11 median min0:16.2 max1:9.6,x 8~27 -28.02~28.02 middle max0:11.8 min2:23|screws hole [0,0,1] from [8.2,16.2,0] to [11.8,19.8,8.4] 0t7z-s0yb-314-xsjf-@p8lg|front_rim flat [0,-0.71,-0.71] from [-8.6,9,0] to [8.6,9.6,0.6] 0t7z-eww0-136-h62t-w3h0-@8roq|front_rim convex [0,0,1] from [23,2.5,0] to [27,6.5,0.6] 0t7z-a1gz-31-q62p-tjyw-@6g06;wleq4p=y 3.1~23.5 3.1~117.11 median min0:16.2 max1:9.6,x -27~-8 -28.02~28.02 middle min0:-11.8 max2:-23|screws hole [0,0,1] from [-11.8,16.2,0] to [-8.2,19.8,8.4] 0t7z-m3x4-314-slck-@qtuz|front_rim flat [0,-0.71,-0.71] from [-8.6,9,0] to [8.6,9.6,0.6] 0t7z-eww0-136-h62t-w3h0-@8roq|front_rim convex [0,0,1] from [-27,2.5,0] to [-23,6.5,0.6] 0t7z-qtca-31-tjyw-q62p-@8uyh;1k4k1ay=x 0~0 -28.02~28.02 middle max0:-10 min1:10,y 98~98 9.6~117.11 near min2:101.9 min3:91,z 0~0 0~0 near min:0 min:0|window concave [0,0,-1] from [-12,89,0] to [-10,91,3.2] 0t7z-bkrc-157-hce3-0hix-@4igm|window concave [0,0,-1] from [10,89,0] to [12,91,3.2] 0t7z-seke-157-y74i-d8r2-@yjw5|front_rim flat [0,0.71,-0.71] from [-8.49,101.9,0] to [8.49,102.5,0.6] 0t7z-lpm3-139-@s8u0|window flat [0,-1,0] from [-10,91,0] to [10,91,3.2] 0t7z-lpm3-100-@t81p"
  },
  "partBox": [
-  [-28.62,9,0],
-  [28.62,105.71,13.8]
+  [-28.62,2.5,0],
+  [28.62,117.71,13.8]
  ],
  "partUp": [0,0.985,-0.174],
  "down": [0,-1,0],
@@ -24,23 +27,35 @@
   {
    "name": "Right screw",
    "faces": [
-    "screws hole [0,0,1] from [8.2,16.2,0] to [11.8,19.8,7.4] 0t7z-s0yb-314-xsjf-@p8lg"
+    "screws hole [0,0,1] from [8.2,16.2,0] to [11.8,19.8,8.4] 0t7z-s0yb-314-xsjf-@p8lg"
    ]
   },
   {
    "name": "Left screw",
    "faces": [
-    "screws hole [0,0,1] from [-11.8,16.2,0] to [-8.2,19.8,7.4] 0t7z-m3x4-314-slck-@qtuz"
+    "screws hole [0,0,1] from [-11.8,16.2,0] to [-8.2,19.8,8.4] 0t7z-m3x4-314-slck-@qtuz"
    ]
   },
   {
-   "name": "Front wall",
+   "name": "Front wall, left",
    "faces": [
-    "plate flat [0,0,-1] from [-28.02,9.6,0] to [28.02,105.11,0] 0t7z-lpm3-61-@cva5"
+    "plate flat [0,0,-1] from [-28.02,3.1,0] to [28.02,117.11,0] 0t7z-lpm3-65-@cva5"
    ],
    "rests": true,
    "between": {
-    "y": ["9.6 mm","30 mm"]
+    "y": ["3.1 mm","23.5 mm"],
+    "x": ["8 mm","27 mm"]
+   }
+  },
+  {
+   "name": "Front wall, right",
+   "faces": [
+    "plate flat [0,0,-1] from [-28.02,3.1,0] to [28.02,117.11,0] 0t7z-lpm3-65-@cva5"
+   ],
+   "rests": true,
+   "between": {
+    "y": ["3.1 mm","23.5 mm"],
+    "x": ["-27 mm","-8 mm"]
    }
   }
  ],
@@ -48,9 +63,9 @@
   {
    "name": "Thumb",
    "faces": [
-    "plate flat [0,0,-1] from [-28.02,9.6,0] to [28.02,105.11,0] 0t7z-lpm3-61-@cva5"
+    "plate flat [0,0,-1] from [-28.02,3.1,0] to [28.02,117.11,0] 0t7z-lpm3-65-@cva5"
    ],
-   "spot": [0,"86 mm",0],
+   "spot": [0,"98 mm",0],
    "force": [0,0,"50 N"]
   }
  ]

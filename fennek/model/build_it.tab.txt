@@ -5,16 +5,22 @@
  "format": "4.163",
  "buy": [
   {
-   "name": "M3 screws from the old car",
-   "note": "Check these before you buy any. Any M3 screw of about the listed length will do."
-  },
-  {
    "name": "Jumper wires, female to female, 20 cm",
-   "note": "You cut one end off three of them: two for the power cable and one for the shared ground.",
-   "count": 7
+   "note": "You cut one end off four of them: three for the power cable and one for the shared ground.",
+   "count": 9
   },
   {
-   "name": "Wide rubber band, or a strap up to 16 mm wide and 30 cm long",
+   "name": "Old jumper wires with a pin on at least one end",
+   "note": "One goes to ground, and its other end is cut off. The other needs a pin on one end and a socket on the other. If yours have pins on both ends, push one into a female-to-female wire.",
+   "count": 2
+  },
+  {
+   "name": "1 kΩ resistors, 1/4 W, with wire legs",
+   "note": "They bring the distance sensor's 5 V signal down to about 3.3 V, so that it's meant not to harm the ESP32-CAM. Measure each one: 0.95 to 1.05 kΩ.",
+   "count": 3
+  },
+  {
+   "name": "Wide rubber band, or a strap up to 12 mm wide and 30 cm long",
    "note": "One for the LiPo and one for the power bank. Don't use thin string on the LiPo, because it can dig in. Change a rubber band when it cracks.",
    "count": 2
   },
@@ -25,12 +31,12 @@
   },
   {
    "name": "Battery lead with the socket that fits the LiPo's red plug",
-   "note": "The old car should already have one on its driver board. Buy a JST RCY (BEC) lead only if it doesn't. Its wire should be at least as thick as the fuse holder's, about 22 AWG or thicker.",
+   "note": "A short red and black lead, JST RCY type (also sold as BEC), about 20 to 22 AWG.",
    "count": 1
   },
   {
    "name": "Tape",
-   "note": "Electrical tape, to hold nuts in place and to wrap the alarm if it has no case."
+   "note": "Electrical tape, to hold nuts and the alarm in place, and to label the sensor's wires."
   },
   {
    "name": "Spare 3 A blade fuses, in the size that fits the holder",
@@ -40,7 +46,7 @@
  ],
  "tools": [
   "Bambu Lab A1 printer",
-  "2 mm hex key for the listed screws, or a small cross-head screwdriver for the old car's",
+  "2 mm hex key",
   "Small flat screwdriver for the terminals",
   "Long-nose pliers",
   "Wire stripper",
@@ -107,6 +113,32 @@
      }
     }
    ]
+  },
+  {
+   "parts": [
+    "snout.part"
+   ],
+   "inputs": [
+    "method = print"
+   ],
+   "steps": [
+    {
+     "title": "Measure the distance sensor",
+     "note": "The snout is drawn for a board of {sensor.width as length} by {sensor.height as length}, with eyes {sensor.eye_d as length} across and {sensor.eye_l as length} long. It should take a board up to 1 mm bigger.\nMeasure yours to half a millimetre. If it's bigger than that, have the snout changed first.",
+     "do": {
+      "tool": "ruler",
+      "does": "nothing",
+      "on": "all"
+     }
+    },
+    {
+     "title": "Print the snout",
+     "note": "Print it with the eyes down on the bed.",
+     "do": {
+      "tool": "printer_3d"
+     }
+    }
+   ]
   }
  ],
  "steps": [
@@ -131,7 +163,7 @@
      "on": "tray",
      "from": "+z",
      "slide": [
-      "-14 mm",
+      "-8 mm",
       0,
       0
      ],
@@ -155,7 +187,7 @@
      "on": "tray",
      "from": "+z",
      "slide": [
-      "14 mm",
+      "8 mm",
       0,
       0
      ],
@@ -329,9 +361,29 @@
    ]
   },
   {
-   "title": "Screw the head to the tray",
-   "note": "Press a nut into each six-sided pocket in the back of the head, and tape them.\nLower the head in behind the sloping front wall. The two screws go in from the front, through the wall and the head.",
+   "title": "Put the distance sensor in the snout",
+   "note": "Keep its four wires plugged on. The colours mislead, so label the loose ends with tape: orange is Vcc, white is Trig, black is Echo and yellow is Gnd. Check them against the names on the board.\nPush the eyes into the two holes from behind, with the wires pointing down.",
    "moves": [
+    {
+     "add": "sensor",
+     "on": "snout",
+     "from": "+y"
+    }
+   ]
+  },
+  {
+   "title": "Screw the snout and head to the tray",
+   "note": "Hold the snout against the front wall and lay the sensor's four wires in the slot, so that they come out inside, near the floor.\nPress a nut into each six-sided pocket in the back of the head, and tape them. Lower the head in behind the wall, with one foot on each side of the wires. Pull gently on each wire to check that none is pinched.\nTwo long screws (30 mm) go through the snout, the wall and the head. Stop when they're snug: the sensor's board must not be squeezed.",
+   "moves": [
+    {
+     "add": "snout",
+     "on": "tray",
+     "from": [
+      0,
+      -0.985,
+      0.174
+     ]
+    },
     {
      "add": [
       "nuts[12]",
@@ -513,12 +565,12 @@
       [
        "31 mm",
        "-14 mm",
-       "78 mm"
+       "86 mm"
       ],
       [
        "25 mm",
        "16 mm",
-       "86 mm"
+       "88 mm"
       ]
      ],
      "to": [
@@ -540,7 +592,7 @@
   },
   {
    "title": "Join the two grounds",
-   "note": "Cut one end off a black jumper wire, strip about 10 mm and fold the bare wire double.\nScrew it into the driver's GND. The other end goes on a free GND pin of the ESP32-CAM.\nLeave the driver's 5V screw empty. It must not feed the ESP32-CAM.",
+   "note": "Cut one end off a black jumper wire, strip about 10 mm and fold the bare wire double. Screw it into the driver's GND.\nThe other end goes on the GND pin between IO0 and VCC on the ESP32-CAM. Never use a pin marked GND/R: on some boards it's the reset. With nothing powered, check with the meter that your pin beeps to the GND beside 5V.\nLeave the small cap beside the driver's three screws on: it powers the driver's own chip. Leave its 5V screw empty. It must not feed the ESP32-CAM.",
    "wires": [
     {
      "color": "black",
@@ -552,7 +604,7 @@
      "from": [
       "camera",
       "11.4 mm",
-      "8.2 mm",
+      "15.8 mm",
       "10.1 mm"
      ],
      "to": [
@@ -566,7 +618,7 @@
   },
   {
    "title": "Wire the battery lead and its fuse",
-   "note": "A bare LiPo wire can spark and burn you. Work on the lead only, with the battery unplugged and out of the car. Never cut the battery's own wires.\nCut the lead's red wire to about 4 cm, because the part before the fuse isn't protected.\nThe lead's red wire goes into the lever connector, with one wire of the fuse holder. The holder's other wire goes to the 12V screw. The lead's black wire goes to GND, beside the other black wire.\nTug each wire. No bare strand may show. Tie them down through the slots beside them: two strings or ties over the fuse holder, one over the connector's back end, and one over the lead just behind its socket, so that the plug still opens. Cut off the tails. No loose wire may reach a wheel: turn both by hand to check.\nKeep the fuse out until the first test.",
+   "note": "A bare LiPo wire can spark and burn you. Work on the lead only, with the battery unplugged and out of the car. Never cut the battery's own wires.\nThe picture shows the battery's red plug already in its socket. Leave it unplugged until the first test.\nLay everything in place before you cut. The lead's red wire goes from its socket, round the front, into the lever connector: about 6 cm. Keep it short, because that piece isn't protected by the fuse, but leave a gentle bend.\nBeside it goes one wire of the fuse holder. The holder's other wire goes to the 12V screw. The lead's black wire goes to GND, beside the other black wire.\nTug each wire. No bare strand may show. Tie them down through the slots: two strings or ties over the fuse holder, one over the back of the connector, and one over the lead just in front of its socket, so that the plug still opens. Cut off the tails. No loose wire may reach a wheel: turn both by hand to check.\nKeep the fuse out until the first test.",
    "wires": [
     {
      "color": "red",
@@ -576,15 +628,15 @@
       "plug"
      ],
      "from": [
-      "lipo",
-      "-28.5 mm",
-      "6 mm",
-      "9 mm"
+      "red_plug",
+      "-1.5 mm",
+      "-14.3 mm",
+      "3 mm"
      ],
      "to": [
       "lever",
-      "3 mm",
-      "9.5 mm",
+      "-3 mm",
+      "10.5 mm",
       "4 mm"
      ]
     },
@@ -597,8 +649,8 @@
      ],
      "from": [
       "lever",
-      "-3 mm",
-      "9.5 mm",
+      "3 mm",
+      "10.5 mm",
       "4 mm"
      ],
      "to": [
@@ -636,10 +688,10 @@
       "screw"
      ],
      "from": [
-      "lipo",
-      "-28.5 mm",
-      "-6 mm",
-      "9 mm"
+      "red_plug",
+      "1.5 mm",
+      "-14.3 mm",
+      "3 mm"
      ],
      "to": [
       "driver",
@@ -659,17 +711,22 @@
      "add": "fuse_holder",
      "on": "deck",
      "from": "+z"
+    },
+    {
+     "add": "red_plug",
+     "on": "deck",
+     "from": "+z"
     }
    ]
   },
   {
    "title": "Make the power cable and check it",
-   "note": "Wires the wrong way round can destroy the ESP32-CAM.\nCut one end off a red and a black jumper wire, strip 10 mm and fold the bare wire double. Screw red into + and black into −, and tug both.\nPlug it into the power bank. With the meter's red probe on the red wire, it must read about +5 V. Then unplug it.",
+   "note": "Wires the wrong way round can destroy the ESP32-CAM.\nCut one end off two red and one black jumper wire, and off an old wire with a pin on its other end, which becomes the sensor's ground. Strip 10 mm and fold each bare end double.\nPut both reds under +, and the black and the old wire under −. Tug all four.\nPlug it into the power bank. With the meter's red probe on each red wire in turn, and the black probe on each − wire, it must read about +5 V. Then unplug it.",
    "show": "usb_plug"
   },
   {
    "title": "Screw the deck onto the tray",
-   "note": "Lower the deck about 6 mm behind its place, so that it clears the camera head, then slide it forward. Keep the wires out from under it. The motor wires pass its outer edges.\nPut all four screws in loosely before you tighten any.",
+   "note": "Lower the deck about 20 mm behind its place, so that it clears the camera head, then slide it forward. Keep the wires out from under it. The motor wires pass its outer edges.\nPut all four screws in loosely before you tighten any. One of them ends up under the breadboard.",
    "moves": [
     {
      "add": "deck",
@@ -677,7 +734,7 @@
      "from": "+z",
      "slide": [
       0,
-      "6 mm",
+      "20 mm",
       0
      ]
     },
@@ -692,7 +749,7 @@
   },
   {
    "title": "Slide the power bank in from the back",
-   "note": "Feed a rubber band or strap through the two slots low in the tray's sides, so that it lies on the floor.\nPlug the power cable into the power bank's red USB port. Slide both in from the back, cable first, over the low lip. Bring the cable's two free ends up behind the head, and leave them unconnected for now.\nClose it loosely, through the dips in the sides.",
+   "note": "Take the carrying strap off the power bank, or tuck it away.\nFeed a rubber band or strap through the two slots low in the tray's sides, so that it lies on the floor.\nLay the bank with its oval window up, so that the red USB port is at the front, on the car's left.\nPlug the power cable into that port. Slide both in from the back, cable first, over the low lip. Bring the four free ends up behind the head, and leave them unconnected for now.\nClose the band loosely, through the dips in the sides.",
    "moves": [
     {
      "add": "usb_plug",
@@ -706,14 +763,216 @@
      "slide": [
       0,
       0,
-      "6 mm"
+      "5.5 mm"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Wire the sensor on the breadboard",
+   "note": "The sensor's Echo wire gives 5 V, and the ESP32-CAM takes only 3.3 V. Never plug Echo straight into it.\nLay the breadboard on its shelf. The five holes of a short row are joined inside. Use four rows, A to D:\nA: black (Echo), and resistor 1.\nB: resistor 1, resistor 2, and the wire to pin 3 (U0R).\nC: resistor 2 and resistor 3.\nD: resistor 3, yellow (Gnd), and the old wire from the cable's −.\nWhite (Trig) goes through a jumper wire to pin 2. Orange (Vcc) goes into the cable's second red wire.\nWith nothing powered, measure: A to B must read about 1 kΩ, and B to D about 2 kΩ.",
+   "moves": [
+    {
+     "add": "breadboard",
+     "on": "deck",
+     "from": [
+      0,
+      0.6,
+      0.8
+     ],
+     "slide": [
+      0,
+      "2 mm",
+      "10 mm"
+     ]
+    }
+   ],
+   "wires": [
+    {
+     "color": "black",
+     "d": "1.2 mm",
+     "ends": [
+      "attached",
+      "plug"
+     ],
+     "from": [
+      "sensor",
+      "1.27 mm",
+      "4.1 mm",
+      "-26 mm"
+     ],
+     "to": [
+      "breadboard",
+      "-14 mm",
+      "-10.16 mm",
+      "8 mm"
+     ]
+    },
+    {
+     "color": "#f2c230",
+     "d": "1.2 mm",
+     "ends": [
+      "attached",
+      "plug"
+     ],
+     "from": [
+      "sensor",
+      "3.81 mm",
+      "4.1 mm",
+      "-26 mm"
+     ],
+     "to": [
+      "breadboard",
+      "-14 mm",
+      "10.16 mm",
+      "8 mm"
+     ]
+    },
+    {
+     "color": "#e9e4d8",
+     "d": "1.2 mm",
+     "ends": [
+      "attached",
+      "plug"
+     ],
+     "from": [
+      "sensor",
+      "-1.27 mm",
+      "4.1 mm",
+      "-26 mm"
+     ],
+     "to": [
+      "camera",
+      "-11.4 mm",
+      "8.2 mm",
+      "10.1 mm"
+     ]
+    },
+    {
+     "color": "orange",
+     "d": "1.2 mm",
+     "ends": [
+      "attached",
+      "attached"
+     ],
+     "from": [
+      "sensor",
+      "-3.81 mm",
+      "4.1 mm",
+      "-26 mm"
+     ],
+     "to": [
+      "usb_plug",
+      "-5 mm",
+      "-27.5 mm",
+      "0 mm"
+     ]
+    },
+    {
+     "color": "#8a8f98",
+     "d": "1.2 mm",
+     "ends": [
+      "plug",
+      "attached"
+     ],
+     "from": [
+      "breadboard",
+      "-8.9 mm",
+      "10.16 mm",
+      "8 mm"
+     ],
+     "to": [
+      "usb_plug",
+      "5 mm",
+      "-27.5 mm",
+      "0 mm"
+     ]
+    },
+    {
+     "color": "#3f8f5b",
+     "d": "1.2 mm",
+     "ends": [
+      "plug",
+      "plug"
+     ],
+     "from": [
+      "breadboard",
+      "-11.4 mm",
+      "-2.54 mm",
+      "8 mm"
+     ],
+     "to": [
+      "camera",
+      "11.4 mm",
+      "10.7 mm",
+      "10.1 mm"
+     ]
+    },
+    {
+     "color": "#d9b77e",
+     "d": "2 mm",
+     "ends": [
+      "plug",
+      "plug"
+     ],
+     "from": [
+      "breadboard",
+      "-3.8 mm",
+      "-10.16 mm",
+      "8 mm"
+     ],
+     "to": [
+      "breadboard",
+      "-3.8 mm",
+      "-2.54 mm",
+      "8 mm"
+     ]
+    },
+    {
+     "color": "#d9b77e",
+     "d": "2 mm",
+     "ends": [
+      "plug",
+      "plug"
+     ],
+     "from": [
+      "breadboard",
+      "-6.35 mm",
+      "-2.54 mm",
+      "8 mm"
+     ],
+     "to": [
+      "breadboard",
+      "-6.35 mm",
+      "5.08 mm",
+      "8 mm"
+     ]
+    },
+    {
+     "color": "#d9b77e",
+     "d": "2 mm",
+     "ends": [
+      "plug",
+      "plug"
+     ],
+     "from": [
+      "breadboard",
+      "-3.8 mm",
+      "5.08 mm",
+      "8 mm"
+     ],
+     "to": [
+      "breadboard",
+      "-3.8 mm",
+      "10.16 mm",
+      "8 mm"
      ]
     }
    ]
   },
   {
    "title": "Put the alarm on the deck",
-   "note": "If the alarm is a bare board, wrap it in electrical tape first, but leave its pins, numbers and sounder clear.\nStand it between the two low fences, with its numbers toward the back. Tape it down so that it can't fall out.",
+   "note": "Lay it on its back between the low fences, with its numbers up and its pins toward the LiPo. Tape it down so that it can't fall out.\nIf yours is a bare board, wrap it in electrical tape first, but leave its pins, numbers and sounder clear.",
    "moves": [
     {
      "add": "alarm",
@@ -724,18 +983,67 @@
   },
   {
    "title": "Lay the LiPo in, still unplugged",
-   "note": "If it's ever swollen, soft or dented, don't use it.\nFeed the second rubber band or strap through the slots at the bottom of its box. Lay the LiPo on it, and close it so that it's snug, not tight. It must not squeeze the LiPo.\nPlug the alarm into the white plug, with the battery's black wire on the alarm's − pin. It should show each cell's voltage.",
+   "note": "If it's ever swollen, soft or dented, don't use it.\nFeed the second rubber band or strap through the slots at the bottom of its box. Lay the LiPo on it, with its wires at the car's right, and close the band so that it's snug, not tight. It must not squeeze the LiPo.\nLead the white wires through the gap in the back wall and plug them onto the alarm, with the battery's black wire on the alarm's − pin. It should show each cell's voltage.\nLay the red plug in the front gap, beside its socket, still apart. Both leads should lie in a gentle bend, with no pull on the plugs.",
    "moves": [
     {
      "add": "lipo",
      "on": "deck",
      "from": "+z"
     }
+   ],
+   "wires": [
+    {
+     "color": [
+      "white",
+      "red",
+      "black"
+     ],
+     "d": "1 mm",
+     "ends": [
+      "attached",
+      "plug"
+     ],
+     "from": [
+      "lipo",
+      "-27.5 mm",
+      "4 mm",
+      "8 mm"
+     ],
+     "to": [
+      "alarm",
+      "-7.6 mm",
+      "-22 mm",
+      "6.75 mm"
+     ]
+    },
+    {
+     "color": [
+      "red",
+      "black"
+     ],
+     "d": "1.6 mm",
+     "ends": [
+      "attached",
+      "plug"
+     ],
+     "from": [
+      "lipo",
+      "-27.5 mm",
+      "-5 mm",
+      "8 mm"
+     ],
+     "to": [
+      "red_plug",
+      0,
+      "13 mm",
+      "3 mm"
+     ]
+    }
    ]
   },
   {
    "title": "First test, with the wheels in the air",
-   "note": "The wheels can start by themselves. Stand the car on a box so that both hang free, and keep fingers, hair and wires away.\nConnect the power cable to the ESP32-CAM: red on 5V, black on GND. Wait for the video.\nCheck the plug before you use it: with the meter on resistance, the lead's red wire must lead to the 12V screw and black to GND, and the LiPo's red wire must meet the red one. Then put the 3 A fuse in its holder, and plug in the LiPo's red plug.\nWith the wheels turning, switch off the laptop's Wi-Fi. Both wheels must stop within a second. If they don't, don't put the car on the floor.\nWhen you drive, let go if the wheels are stuck: a stuck motor gets hot within minutes and can soften the plastic. Never leave the car driving alone, and keep it away from stairs.\nIf anything smells, smokes or gets hot at once, pull the red plug.",
+   "note": "The wheels can start by themselves. Stand the car on a box so that both hang free, and keep fingers, hair and wires away.\nConnect the power cable to the ESP32-CAM: red on 5V, black on the GND beside it. Wait for the video.\nHold your hand in front of the sensor. The distance that the program shows must follow it.\nCheck the plug before you use it: with the meter on resistance, the lead's red wire must lead to the 12V screw and black to GND, and the LiPo's red wire must meet the red one. Bare ends of the LiPo's plug must never touch each other. Then put the 3 A fuse in its holder, and plug in the LiPo's red plug.\nWith the wheels turning, switch off the laptop's Wi-Fi. Both wheels must stop within a second. If they don't, don't put the car on the floor.\nIf the wheels are ever stuck, stop the motors: a stuck motor gets hot within minutes and can soften the plastic. Never leave the car driving alone, and keep it away from stairs.\nIf anything smells, smokes or gets hot at once, pull the red plug.",
    "wires": [
     {
      "color": [

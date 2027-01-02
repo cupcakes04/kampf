@@ -2,14 +2,18 @@ partdown 3
 part "Lever connector" {
   material "Polycarbonate" (density: 1200 kg/m3)
   color "#e9e4d8"
-  mass 2.3 g
+  mass 3 g
   bought
-  designation "2-way lever connector, for 0.2 to 4 mm2 wire (WAGO 221-412 type)"
-  // rough: typical size. Both wires go in from the front.
-  sketch plan on xy { body = rect(13 mm, 18.5 mm) }
-  body = extrude(plan, 8.3 mm)
-  sketch lever_plan on body.top { levers = repeat(rect(5 mm, 9 mm, corner: 1 mm), at: [[-3 mm, 3 mm], [3 mm, 3 mm]]) }
-  levers = extrude(lever_plan, 1 mm)
+  designation "2-way lever connector CT-212, for 0.08 to 4 mm2 wire, 12.9 x 21.1 x 14.7 mm"
+  // rough: outer size from its seller. Both wires go in from the front, which is +y here.
+  param length = 21.1 mm in 18..22 mm "Length"
+  param width = 12.9 mm in 12..14 mm "Width"
+  param height = 14.7 mm in 8..15 mm "Height"
+  sketch plan on xy { body = rect(width, length, corner: 0.8 mm) }
+  body = extrude(plan, height - 2 mm)
+  sketch lever_plan on body.top { levers = repeat(rect(5 mm, 12 mm, corner: 1 mm), at: [[-3 mm, 2 mm], [3 mm, 2 mm]]) }
+  levers = extrude(lever_plan, 2 mm)
+  ways = hole(body.back, at: [[-3 mm, 4 mm], [3 mm, 4 mm]], d: 3.6 mm, depth: 9 mm)
   color levers "#e07b28"
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
 }

@@ -11,10 +11,13 @@ part "Tray" {
   param floor_t = 4 mm in 3..5 mm "Floor thickness"
   param wall_t = 6 mm in 5..7 mm "Side walls, where the motors sit"
   param bank_l = 106 mm in 102..112 mm "Power bank bay, length"
+  // why: a stress test of a hard knock on the camera broke a thinner one beside the wire slot.
+  param front_t = 8 mm in 6..9 mm "Front wall, thickness"
   param axle_h = 18.5 mm in 18..20 mm "Axle height above the underside"
+  param chin_h = 18.6 mm in 15..19 mm "Step under the snout, height"
+  param corner_d = 11 mm in 8..12 mm "Front corners inside, depth"
   param tilt = 10 deg in 5..15 deg "Camera, tilted up"
-  // rough: room for the plug of the USB cable, on a guess that the port is on a short end of the power bank.
-  param stop_w = 7 mm in 5..12 mm "Front stops, width"
+  param stop_w = 7 mm in 6..8 mm "Front stops, width"
 
   let half = inner_w / 2
   let out = half + wall_t
@@ -27,17 +30,19 @@ part "Tray" {
   let foot_y = bank_end - 11 mm
   let top_z = 34 mm
   let nose = -68 mm
+  let face = nose - front_t
   let lean = tan(tilt)
+  let deck_x = half - 4 mm
 
   // The outside, as one block that is then hollowed.
   sketch plan on xy {
-    block = rect(2 * out, tail + 74 mm, center: [0, (tail - 74 mm) / 2], corner: [14 mm, 14 mm, 4 mm, 4 mm])
+    block = rect(2 * out, tail - face, center: [0, (tail + face) / 2], corner: [14 mm, 14 mm, 4 mm, 4 mm])
   }
   block = extrude(plan, top_z)
 
   // The front wall leans back, so that the flat camera head looks up a little.
   sketch rake_plan on yz {
-    rake = polygon([[-90 mm, 0], [-74 mm, 0], [-74 mm + 60 mm * lean, 60 mm], [-90 mm, 60 mm]])
+    rake = polygon([[-92 mm, 0], [face, 0], [face + 60 mm * lean, 60 mm], [-92 mm, 60 mm]])
   }
   rake = cut(rake_plan)
 
@@ -60,19 +65,35 @@ part "Tray" {
   }
   skyline = cut(skyline_plan)
 
-  // A low bumper, in front of the wheels and the camera.
+  // A low bumper, in front of the wheels, the camera and the distance sensor.
+  // why: it reaches about 6 mm past the sensor's eyes, so that it is meant to touch a wall first.
   sketch bumper_plan on xy {
-    bumper = path([-out, -50 mm], line([out, -50 mm]), line([out, -60 mm]), arc([27 mm, -76 mm], radius: 17 mm, way: cw), arc([-27 mm, -76 mm], through: [0, -81 mm]), arc([-out, -60 mm], radius: 17 mm, way: cw))
+    bumper = path([-out, -50 mm], line([out, -50 mm]), line([out, -60 mm]), arc([27 mm, face - 14 mm], radius: 26 mm, way: cw), arc([-27 mm, face - 14 mm], through: [0, face - 19 mm]), arc([-out, -60 mm], radius: 26 mm, way: cw))
     clear = rect(inner_w, 30 mm, center: [0, nose + 15 mm])
     lip = bumper - clear
   }
   bumper = extrude(bumper_plan, 10 mm)
   soft_bumper = chamfer(edges(bumper.top, bumper.side(bumper.seg[2]) + bumper.side(bumper.seg[3]) + bumper.side(bumper.seg[4])), 2 mm)
 
-  // Two stops hold the power bank back from the motor screws, and leave the middle free for its plug.
+  // A step under the snout makes the front wall thicker at the foot of the wire slot.
+  // why: a stress test of a hard crash on the camera broke the wall beside the slot, so the step goes as high as the snout lets it.
+  sketch chin_plan on xy { chin = rect(44 mm, 21 mm, center: [0, face - 1.5 mm], corner: 3 mm) - rect(inner_w, 30 mm, center: [0, nose + 15 mm]) - rect(12 mm, 40 mm, center: [0, face]) }
+  chin = extrude(chin_plan, chin_h)
+  // A round where the step meets the wall, so that a crash doesn't start a crack in a sharp corner.
+  chin_round = fillet(edges(chin.top, rake.walls), 1.8 mm)
+
+  // Thick inside corners, beside the camera head, tie the front wall to the side walls.
+  // why: a hard crash bends the front wall backward, and the side walls have to hold it.
+  sketch corner_plan on xy {
+    right_corner = polygon([[28.2 mm, nose - 2 mm], [half + 1 mm, nose - 2 mm], [half + 1 mm, nose + corner_d + 7 mm], [half - 2 mm, nose + corner_d + 7 mm], [28.2 mm, nose + corner_d]], corner: [0, 0, 0, 0, 2 mm])
+    corners = right_corner + mirror(right_corner, across: y)
+  }
+  corners = extrude(corner_plan, top_z)
+
+  // Two stops hold the power bank back from the motor screws.
+  // why: the red USB-A port is near the corner on the car's left, so its plug needs that side free. The bank's carrying strap is at the other corner.
   sketch stop_plan on xy(floor_t) {
-    right_stop = rect(stop_w + 1 mm, 4 mm, center: [half - stop_w / 2 + 0.5 mm, bank_y - 2 mm])
-    stops = right_stop + mirror(right_stop, across: y)
+    stops = repeat(rect(stop_w, 6 mm, corner: 1 mm), at: [[-21 mm, bank_y - 3 mm], [2 mm, bank_y - 3 mm]])
   }
   stops = extrude(stop_plan, 12 mm)
 
@@ -87,17 +108,25 @@ part "Tray" {
 
   // Four columns carry the deck's screws.
   sketch column_plan on xy {
-    front_column = rect(11 mm, 10 mm, center: [half - 4.5 mm, -34.5 mm], corner: [2 mm, 0, 0, 2 mm])
     back_column = rect(12 mm, 12 mm, center: [out + 3.5 mm, back_y], corner: [0, 4 mm, 4 mm, 0])
-    columns = front_column + mirror(front_column, across: y) + back_column + mirror(back_column, across: y)
+    columns = back_column + mirror(back_column, across: y)
   }
   columns = extrude(column_plan, top_z)
-  let deck_points = [[half - 5 mm, -34.5 mm], [5 mm - half, -34.5 mm], [out + 3.5 mm, back_y], [-out - 3.5 mm, back_y]]
-  deck_screws = hole(columns.top, at: deck_points, d: 3.4 mm, depth: 12 mm)
+  // The front two hang from the walls, above the USB plug, and slope so that they print without supports.
+  // why: the plug sits under one of them, and a full column was in its way.
+  // They run back past the motor screws, to stiffen the wall there.
+  sketch front_column_plan on xz(18 mm) {
+    left_column = polygon([[half - 8.5 mm, top_z - 8.6 mm], [half - 8.5 mm, top_z], [half + 1 mm, top_z], [half + 1 mm, top_z - 18.1 mm]])
+    front_columns = left_column + mirror(left_column, across: y)
+  }
+  front_columns = extrude(front_column_plan, 21.5 mm)
+  let deck_points = [[deck_x, -34.5 mm], [-deck_x, -34.5 mm], [out + 3.5 mm, back_y], [-out - 3.5 mm, back_y]]
+  frame top_face = place(origin: [0, 0, top_z], z: [0, 0, 1], x: [1, 0, 0])
+  deck_screws = hole(top_face, at: deck_points, d: 3.4 mm, depth: 9 mm)
 
   // A nut slides into each column from the side.
   sketch nut_slot_plan on xy(29.6 mm) {
-    slot_a = rect(12 mm, 5.8 mm, center: [half - 7.8 mm, -34.5 mm])
+    slot_a = rect(12 mm, 5.8 mm, center: [deck_x - 2.6 mm, -34.5 mm])
     slot_b = rect(12 mm, 5.8 mm, center: [out + 6.3 mm, back_y])
     slots = slot_a + mirror(slot_a, across: y) + slot_b + mirror(slot_b, across: y)
   }
@@ -124,7 +153,7 @@ part "Tray" {
 
   // Strap slots at floor level, for the power bank.
   sketch strap_plan on yz {
-    bank_strap = rect(17 mm, 3.5 mm, center: [54 mm, floor_t + 1.75 mm])
+    bank_strap = rect(15 mm, 3.5 mm, center: [54 mm, floor_t + 1.75 mm], corner: 1.6 mm)
   }
   strap_slots = cut(strap_plan)
 
@@ -135,6 +164,16 @@ part "Tray" {
     vent_b = slot(from: [-20 mm, -4 mm], to: [20 mm, -4 mm], width: 10 mm)
   }
   vents = cut(vent_plan, depth: 20 mm, both: true)
+
+  // The distance sensor's plugs sit in this slot, and its wires go through it, under the camera head.
+  // why: it is open at the top, so that the wires can be laid in with their plugs on.
+  sketch notch_plan on xz(2 mm - face) { notch = rect(12 mm, 40 mm, center: [0, floor_t + 20 mm]) }
+  notch = cut(notch_plan, depth: front_t + 10 mm)
+  // Two small pads hold the sensor's board in the snout, by its lower corners.
+  // rough: there are about 2 to 3 mm between the corners and the chips, read from the owner's photo.
+  sketch pad_plan on yz(21.2 mm) { pad = polygon([[face + 6.1 mm, 28.6 mm], [face + 5 mm, 28.6 mm], [face + 1.8 mm, 31.8 mm], [face + 1.8 mm, 33 mm], [face + 2.8 mm, top_z], [face + 6.5 mm, top_z]]) }
+  left_pad = extrude(pad_plan, 1.7 mm)
+  right_pad = mirror(left_pad, across: yz)
 
   // The foot's two screws are flush under the power bank.
   foot_screws = hole(bay.wall(bay.edge[0]), at: [[15 mm, foot_y], [-15 mm, foot_y]], d: 3.4 mm, countersink_d: 6.6 mm)
@@ -160,11 +199,11 @@ part "Tray" {
   frame left_nut_b = place(origin: [half - boss_t + 0.2 mm, screw_y, axle_h - up], z: [1, 0, 0], x: [0, 0, 1])
   frame right_nut_a = place(origin: [boss_t - half - 0.2 mm, screw_y, axle_h + up], z: [-1, 0, 0], x: [0, 1, 0])
   frame right_nut_b = place(origin: [boss_t - half - 0.2 mm, screw_y, axle_h - up], z: [-1, 0, 0], x: [0, 0, 1])
-  frame deck_nut_a = place(origin: [half - 5 mm, -34.5 mm, 27 mm], z: [0, 0, 1], x: [1, 0, 0])
-  frame deck_nut_b = place(origin: [5 mm - half, -34.5 mm, 27 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame deck_nut_a = place(origin: [deck_x, -34.5 mm, 27 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame deck_nut_b = place(origin: [-deck_x, -34.5 mm, 27 mm], z: [0, 0, 1], x: [1, 0, 0])
   frame deck_nut_c = place(origin: [out + 3.5 mm, back_y, 27 mm], z: [0, 0, 1], x: [1, 0, 0])
   frame deck_nut_d = place(origin: [-out - 3.5 mm, back_y, 27 mm], z: [0, 0, 1], x: [1, 0, 0])
-  let wall_n = (6 mm - floor_t * lean) * cos(tilt)
+  let wall_n = (front_t - floor_t * lean) * cos(tilt)
   frame head_screw_a = place(origin: [10 mm, nose + 18 mm * sin(tilt) - wall_n * cos(tilt), floor_t + 18 mm * cos(tilt) + wall_n * sin(tilt)], z: [0, cos(tilt), -sin(tilt)], x: [-1, 0, 0])
   frame head_screw_b = place(origin: [-10 mm, nose + 18 mm * sin(tilt) - wall_n * cos(tilt), floor_t + 18 mm * cos(tilt) + wall_n * sin(tilt)], z: [0, cos(tilt), -sin(tilt)], x: [-1, 0, 0])
   frame print_bed = place(origin: [0, 0, 0], z: [0, 0, -1])

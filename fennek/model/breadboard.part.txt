@@ -1,0 +1,25 @@
+partdown 3
+part "Mini breadboard" {
+  material "ABS"
+  color "#f1efe8"
+  mass 14 g
+  bought
+  designation "Mini breadboard, 170 holes, the owner's, about 45 x 35 x 8 mm"
+  // rough: measured roughly by the owner. Typical ones are about 47 x 35 x 8.5, and the shelf has room for those too.
+  param length = 45 mm in 44..47 mm "Length"
+  param width = 35 mm in 34..36 mm "Width"
+  param height = 8 mm in 7..10 mm "Height"
+  // The long side runs along y.
+  sketch plan on xy { body = rect(width, length, corner: 1 mm) }
+  body = extrude(plan, height)
+  sketch groove_plan on body.top { groove = rect(3 mm, length - 2 mm) }
+  groove = cut(groove_plan, depth: 2 mm)
+  // Two halves of 17 rows. The five holes of a row in one half are joined inside.
+  sketch hole_plan on body.top at [0, 0, height] {
+    near_half = repeat(rect(1.2 mm, 1.2 mm), at: grid(center: [-8.89 mm, 0], count: [5, 17], step: [2.54 mm, 2.54 mm]))
+    far_half = repeat(rect(1.2 mm, 1.2 mm), at: grid(center: [8.89 mm, 0], count: [5, 17], step: [2.54 mm, 2.54 mm]))
+  }
+  holes = cut(hole_plan, depth: 1.5 mm)
+  color holes "#55585c"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

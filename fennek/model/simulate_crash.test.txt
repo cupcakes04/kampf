@@ -1,0 +1,143 @@
+{
+ "title": "Simulate crash",
+ "format": "5.163",
+ "target": 2,
+ "body": "tray",
+ "inputs": [
+  "tray.mass + deck.mass + head.mass + power_bank.mass + lipo.mass + driver.mass + 2 * left_motor.mass + 2 * left_wheel.mass",
+  "left_wheel.ysize",
+  "head.zmin",
+  "head.zmax",
+  "head.t",
+  "main.clear"
+ ],
+ "partMaterial": "PLA",
+ "madeFor": {
+  "loads": "source=dbdpvi72166136261;axis=z;parts=00zoy,1,0 1ujix,1,0 2exv5,2,2 3zohk,1,0 7w25x,1,0 an870,1,1 cie9w,1,1 fa437,1,1 gzcab,16,14 kade3,14,14 khzcp,1,0 lslme,1,0 modrc,2,2 mqyj3,2,0 nd8a2,1,0 qb1be,1,1 sm1o6,1,0 tp2r7,1,1 xl76m,1,0 y7hi0,2,2 yud2a,1,1 zco49,1,1;2exv5:contact=-52.5,52.5,-52.5,43,-43,52.5 -95,93,-61,-61,8.4,8.4 0,34,7.4,7.4,29.6,29.6;an870:contact=-52.5,52.5,-33.5,33.5 -95,93,-15.5,84.5 0,34,4,19;cie9w:contact=-52.5,52.5,-23,23 -95,93,68,88 0,34,0,0;fa437:contact=-52.5,52.5,-27,27 -95,93,-89,-66.9 0,34,19,34;gzcab:contact=-52.5,52.5,-49.7,-2.7,2.7,49.7 -95,93,-57,-11.3,-5.7,82.8 0,34,6.6,24.3,27.5,34;kade3:contact=-52.5,52.5,-52.5,-5,5,52.5 -95,93,-84.9,-15.2,-5.7,82.8 0,34,6.9,24,29.5,34;modrc:contact=-52.5,52.5,-17.9,12.1,-12.1,17.9 -95,93,75.1,75.1,80.9,80.9 0,34,0,0,4,4;qb1be:contact=-52.5,52.5,-28.6,28.6 -95,93,-67.6,-34 0,34,4.1,34;tp2r7:contact=-52.5,52.5,-52.5,52.5 -95,93,-50.8,93 0,34,34,34;y7hi0:contact=-52.5,52.5,-52.5,33.9,-33.9,52.5 -95,93,-47.7,-47.7,-42.3,-42.3 0,34,15.8,15.8,21.2,21.2;yud2a:contact=-52.5,52.5,-22.5,22.5 -95,93,-89,-70.6 0,34,12.7,34;zco49:contact=-52.5,52.5,13.5,29.5 -95,93,-43,-4 0,34,5,18;kade3:material=304 stainless;tray.mass + deck.mass + head.mass + power_bank.mass + lipo.mass + driver.mass + 2 * left_motor.mass + 2 * left_wheel.mass @ tray.mass:g1:115.254 deck.mass:g1:73.47886 head.mass:g1:41.55892 power_bank.mass:g1:200 lipo.mass:g1:52 driver.mass:g1:27 left_motor.mass:g1:29 left_wheel.mass:g1:35 @ tray.mass+deck.mass+head.mass+power_bank.mass+lipo.mass+driver.mass+2*left_motor.mass+2*left_wheel.mass=637.2918;left_wheel.ysize @ left_wheel.ysize:mm1:65 @ left_wheel.ysize=65;head.zmin @ head.zmin:mm1:18.55189 @ head.zmin=18.55189;head.zmax @ head.zmax:mm1:133.8096 @ head.zmax=133.8096;head.t @ head.t:mm1:11 @ head.t=11;main.clear @ main.clear:mm1:14 @ main.clear=14;2exv5:layout=3100,53.1,0,-26.3,18.5,105,188,34;mqyj3:layout=8450,78,0,-45,18.5,105,188,34;an870:layout=6700,0,0,34.5,11.5,105,188,34;sm1o6:layout=1650,0,3,76.5,45.5,105,188,34;tp2r7:layout=22200,0,5.1,44.4,46,105,188,34;xl76m:layout=2030,0,0,0,59.5,105,188,34;qb1be:layout=6600,0,0,-50.8,62,105,188,34;fa437:layout=1760,0,0,-78,35.3,105,188,34;yud2a:layout=1620,0,0,-79.8,30.7,105,188,34;kade3:layout=1700,52.1,0,-10.4,29.6,105,188,34;making=1cmjx5i;weighed=ime7yp,1pwshzv 1hplicp,3xya6z ism2dn,3xya6z 1qx2m9d,qhhciq sij1tr,qhhciq 1tlksrx,1pwshzv t8v6v3,qhhciq qhyjx7,1pwshzv;#=10bfytt",
+  "touches": "0=1;0:kade3=1;1=1;1:kade3=1;2=1;2:fa437=1;2:yud2a=1;2:kade3=1;3=1;3:fa437=1;3:yud2a=1;3:kade3=1;4=1;4:fa437=1;4:yud2a=1;5=1;5:fa437=1;5:yud2a=1;6=1;6:fa437=1;6:yud2a=1;6:kade3=1;7=1;7:fa437=1;7:yud2a=1;7:kade3=1;8=1;8:fa437=1;8:yud2a=1;9=1;9:fa437=1;9:yud2a=1;10=1;10:qb1be=1;11=1;11:qb1be=1;12=1;12:qb1be=1;13=1;13:qb1be=1",
+  "strength": "formed=",
+  "answer": "source=dbdpvi72166136261;axis=z;solid=3384602779;strength=297223144;up=[0,0,1];asked=2353885190;seconds=18",
+  "edges": "1jo1qe4=x 12~12 6~40.49 near max0:11.7 min1:22,y -72.56~-72.56 -74.24~-70 near min:-74.24 max:-70,z 19.53~19.53 10~34 near min0:20.05 min2:18.6|head_holes hole [0,-0.98,0.17] from [8.3,-72.24,20.05] to [11.7,-64.58,24.65] 0t7z-s0yb-217-2l2u-@vohd|chin flat [1,0,0] from [22,-85,10] to [22,-72.46,20.09] 0t7z-lpm3-79-@fy7h|chin flat [0,0,1] from [6,-88,18.6] to [22,-74.23,18.6] 0t7z-s0yb-99-0oea-@mkpe;7yhi1=x 12~12 6~40.49 near max0:11.7 min1:21.2,y -71.34~-71.34 -74.24~-70 near max:-70 min:-74.24,z 26.42~26.42 10~34 near max0:24.65 max:34|head_holes hole [0,-0.98,0.17] from [8.3,-72.24,20.05] to [11.7,-64.58,24.65] 0t7z-s0yb-217-2l2u-@vohd|left_pad flat [-1,0,0] from [21.2,-74.2,28.6] to [21.2,-70,34] 0t7z-lpm3-64-@kauw;1nsjxsf=x 19~19 6~40.49 near min0:22 max1:11.7,y -72.56~-72.56 -74.24~-70 near min:-74.24 max:-70,z 19.53~19.53 10~34 near min2:18.6 min1:20.05|chin flat [1,0,0] from [22,-85,10] to [22,-72.46,20.09] 0t7z-lpm3-79-@fy7h|head_holes hole [0,-0.98,0.17] from [8.3,-72.24,20.05] to [11.7,-64.58,24.65] 0t7z-s0yb-217-2l2u-@vohd|chin flat [0,0,1] from [6,-88,18.6] to [22,-74.23,18.6] 0t7z-s0yb-99-0oea-@mkpe;1qlv4ey=x 19~19 6~40.49 near min0:21.2 max1:11.7,y -71.34~-71.34 -74.24~-70 near max:-70 min:-74.24,z 26.42~26.42 10~34 near min2:28.6 max1:24.65|left_pad flat [-1,0,0] from [21.2,-74.2,28.6] to [21.2,-70,34] 0t7z-lpm3-64-@kauw|head_holes hole [0,-0.98,0.17] from [8.3,-72.24,20.05] to [11.7,-64.58,24.65] 0t7z-s0yb-217-2l2u-@vohd|left_pad flat [0,-0.71,-0.71] from [21.2,-74.2,28.6] to [22.9,-71,31.8] 0t7z-lpm3-75-@hut7;c68xbi=x -12~-12 -40.49~-6 near min0:-11.7 min1:-22,y -72.56~-72.56 -74.24~-70 near min:-74.24 max:-70,z 19.53~19.53 10~34 near min0:20.05 min2:18.6|head_holes hole [0,-0.98,0.17] from [-11.7,-72.24,20.05] to [-8.3,-64.58,24.65] 0t7z-m3x4-217-3obt-@iyv6|chin flat [-1,0,0] from [-22,-85,10] to [-22,-72.46,20.09] 0t7z-lpm3-79-@z3j0|chin flat [0,0,1] from [-22,-88,18.6] to [-6,-74.23,18.6] 0t7z-m3x4-99-1ykv-@mkpe;1d21rz3=x -12~-12 -40.49~-6 near min0:-11.7 min1:-21.2,y -71.34~-71.34 -74.24~-70 near max:-70 min:-74.24,z 26.42~26.42 10~34 near max0:24.65 max:34|head_holes hole [0,-0.98,0.17] from [-11.7,-72.24,20.05] to [-8.3,-64.58,24.65] 0t7z-m3x4-217-3obt-@iyv6|right_pad flat [1,0,0] from [-21.2,-74.2,28.6] to [-21.2,-70,34] 0t7z-lpm3-64-@mvfm;1tonz5x=x -19~-19 -40.49~-6 near min0:-22 min1:-11.7,y -72.56~-72.56 -74.24~-70 near min:-74.24 max:-70,z 19.53~19.53 10~34 near min2:18.6 min1:20.05|chin flat [-1,0,0] from [-22,-85,10] to [-22,-72.46,20.09] 0t7z-lpm3-79-@z3j0|head_holes hole [0,-0.98,0.17] from [-11.7,-72.24,20.05] to [-8.3,-64.58,24.65] 0t7z-m3x4-217-3obt-@iyv6|chin flat [0,0,1] from [-22,-88,18.6] to [-6,-74.23,18.6] 0t7z-m3x4-99-1ykv-@mkpe;as6k0s=x -19~-19 -40.49~-6 near min0:-21.2 min1:-11.7,y -71.34~-71.34 -74.24~-70 near max:-70 min:-74.24,z 26.42~26.42 10~34 near min2:28.6 max1:24.65|right_pad flat [1,0,0] from [-21.2,-74.2,28.6] to [-21.2,-70,34] 0t7z-lpm3-64-@mvfm|head_holes hole [0,-0.98,0.17] from [-11.7,-72.24,20.05] to [-8.3,-64.58,24.65] 0t7z-m3x4-217-3obt-@iyv6|right_pad flat [0,-0.71,-0.71] from [-22.9,-74.2,28.6] to [-21.2,-71,31.8] 0t7z-lpm3-75-@adtp;9cj76j=x 18~18 6~28.2 middle max:28.2 min:6,y -67.13~-67.13 -68~-62.71 near min:-68 max:-62.71,z 8.92~8.92 4~34 near min:4 max0:10|soft_bumper convex [0,0,-1] from [26.28,-90,8] to [43.62,-60,10] 0t7z-xghk-17-cp48-jwmg-@mwy3;1duvxkg=x 11~11 6~28.2 near min:6 max0:11.7,y -67.13~-67.13 -68~-62.71 near min:-68 max:-62.71,z 8.92~8.92 4~34 near min:4 min0:20.05|head_holes hole [0,-0.98,0.17] from [8.3,-72.24,20.05] to [11.7,-64.58,24.65] 0t7z-s0yb-217-2l2u-@vohd;kxcmnm=x -11~-11 -28.2~-6 near max:-6 min0:-11.7,y -67.13~-67.13 -68~-62.71 near min:-68 max:-62.71,z 8.92~8.92 4~34 near min:4 min0:20.05|head_holes hole [0,-0.98,0.17] from [-11.7,-72.24,20.05] to [-8.3,-64.58,24.65] 0t7z-m3x4-217-3obt-@iyv6;1sivuph=x -18~-18 -28.2~-6 middle min:-28.2 max:-6,y -67.13~-67.13 -68~-62.71 near min:-68 max:-62.71,z 8.92~8.92 4~34 near min:4 max0:10|soft_bumper convex [0,0,-1] from [-43.62,-90,8] to [-26.28,-60,10] 0t7z-nq4e-17-cp48-o1id-@o25m"
+ },
+ "partBox": [
+  [-52.5,-95,0],
+  [52.5,93,34]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "loadDuration": 0,
+ "clamps": [
+  {
+   "name": "Left motor",
+   "faces": [
+    "motor_holes hole [-1,0,0] from [35.7,-26.6,25.55] to [43,-23.2,28.95] 0t7z-f6c8-314-8g9x-054j-@rn49",
+    "motor_holes flat [0,1,0] from [35.7,-26.6,8.55] to [43,-26.6,10.95] 0t7z-s0yb-100-egmy-@96wb"
+   ]
+  },
+  {
+   "name": "Right motor",
+   "faces": [
+    "motor_holes hole [-1,0,0] from [-43,-26.6,25.55] to [-35.7,-23.2,28.95] 0t7z-qbwx-314-8g9x-054j-@rn49",
+    "motor_holes flat [0,1,0] from [-43,-26.6,8.55] to [-35.7,-26.6,10.95] 0t7z-m3x4-100-2x01-@96wb"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Snout left 12 14.5",
+   "faces": [
+    "rake flat [0,-0.98,0.17] from [6,-74.24,10] to [40.49,-70,34] 0t7z-s0yb-74-06h9-@ebnc"
+   ],
+   "spot": ["12 mm","-72.46 mm","20.09 mm"],
+   "force": [0,"76 N","-13.4 N"]
+  },
+  {
+   "name": "Snout left 12 21.5",
+   "faces": [
+    "rake flat [0,-0.98,0.17] from [6,-74.24,10] to [40.49,-70,34] 0t7z-s0yb-74-06h9-@ebnc"
+   ],
+   "spot": ["12 mm","-71.34 mm","26.42 mm"],
+   "force": [0,"76 N","-13.4 N"]
+  },
+  {
+   "name": "Snout left 19 14.5",
+   "faces": [
+    "rake flat [0,-0.98,0.17] from [6,-74.24,10] to [40.49,-70,34] 0t7z-s0yb-74-06h9-@ebnc"
+   ],
+   "spot": ["19 mm","-72.46 mm","20.09 mm"],
+   "force": [0,"76 N","-13.4 N"]
+  },
+  {
+   "name": "Snout left 19 21.5",
+   "faces": [
+    "rake flat [0,-0.98,0.17] from [6,-74.24,10] to [40.49,-70,34] 0t7z-s0yb-74-06h9-@ebnc"
+   ],
+   "spot": ["19 mm","-71.34 mm","26.42 mm"],
+   "force": [0,"76 N","-13.4 N"]
+  },
+  {
+   "name": "Snout right 12 14.5",
+   "faces": [
+    "rake flat [0,-0.98,0.17] from [-40.49,-74.24,10] to [-6,-70,34] 0t7z-m3x4-74-qv0g-@ebnc"
+   ],
+   "spot": ["-12 mm","-72.46 mm","20.09 mm"],
+   "force": [0,"76 N","-13.4 N"]
+  },
+  {
+   "name": "Snout right 12 21.5",
+   "faces": [
+    "rake flat [0,-0.98,0.17] from [-40.49,-74.24,10] to [-6,-70,34] 0t7z-m3x4-74-qv0g-@ebnc"
+   ],
+   "spot": ["-12 mm","-71.34 mm","26.42 mm"],
+   "force": [0,"76 N","-13.4 N"]
+  },
+  {
+   "name": "Snout right 19 14.5",
+   "faces": [
+    "rake flat [0,-0.98,0.17] from [-40.49,-74.24,10] to [-6,-70,34] 0t7z-m3x4-74-qv0g-@ebnc"
+   ],
+   "spot": ["-19 mm","-72.46 mm","20.09 mm"],
+   "force": [0,"76 N","-13.4 N"]
+  },
+  {
+   "name": "Snout right 19 21.5",
+   "faces": [
+    "rake flat [0,-0.98,0.17] from [-40.49,-74.24,10] to [-6,-70,34] 0t7z-m3x4-74-qv0g-@ebnc"
+   ],
+   "spot": ["-19 mm","-71.34 mm","26.42 mm"],
+   "force": [0,"76 N","-13.4 N"]
+  },
+  {
+   "name": "Post foot, left",
+   "faces": [
+    "bay flat [0,0.98,-0.17] from [6,-68,4] to [28.2,-62.71,34] 0t7z-s0yb-100-yp9m-@186m"
+   ],
+   "spot": ["18 mm","-67.13 mm","8.92 mm"],
+   "force": [0,"-149 N","26.4 N"]
+  },
+  {
+   "name": "Post foot, inner left",
+   "faces": [
+    "bay flat [0,0.98,-0.17] from [6,-68,4] to [28.2,-62.71,34] 0t7z-s0yb-100-yp9m-@186m"
+   ],
+   "spot": ["11 mm","-67.13 mm","8.92 mm"],
+   "force": [0,"-75 N","13.2 N"]
+  },
+  {
+   "name": "Post foot, inner right",
+   "faces": [
+    "bay flat [0,0.98,-0.17] from [-28.2,-68,4] to [-6,-62.71,34] 0t7z-m3x4-100-bguj-@186m"
+   ],
+   "spot": ["-11 mm","-67.13 mm","8.92 mm"],
+   "force": [0,"-75 N","13.2 N"]
+  },
+  {
+   "name": "Post foot, right",
+   "faces": [
+    "bay flat [0,0.98,-0.17] from [-28.2,-68,4] to [-6,-62.71,34] 0t7z-m3x4-100-bguj-@186m"
+   ],
+   "spot": ["-18 mm","-67.13 mm","8.92 mm"],
+   "force": [0,"-149 N","26.4 N"]
+  }
+ ]
+}

@@ -4,7 +4,7 @@ part "ESP32-CAM" {
   color "#26303a"
   mass 10 g
   bought
-  designation "ESP32-CAM with OV2640 camera, pins soldered"
+  designation "ESP32-CAM with its camera (OV2640, OV3660 or OV5640), pins soldered"
 
   // rough: length and width are from a shop's photo. Heights and the places of parts are typical ones, not measured.
   param length = 40.5 mm in 39..42 mm "Board length"

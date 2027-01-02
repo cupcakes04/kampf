@@ -1,0 +1,78 @@
+partdown 3
+part "Snout" {
+  material "PLA"
+  color "#e2c596"
+  made by print(walls: 4, infill: 40)
+  warning "Print this only once the real distance sensor has been measured."
+  or made by print(walls: 4, infill: 40), material "PETG"
+
+  use tray = part("tub.part")
+  use sensor = part("sensor.part")
+  use head = part("head.part")
+  param play = 0.55 mm in 0.3..0.8 mm "Gap round the sensor's board"
+  param eye_play = 0.4 mm in 0.2..0.5 mm "Gap round the eyes"
+  param eye_h = 38.7 mm in 38..39.5 mm "Middle of the eyes, above the tray's underside"
+  param screw_l = 30 mm in 28..30 mm "Length of the two screws"
+
+  // It is drawn in the tray's own axes. The sensor looks straight ahead.
+  let board_y = -tray.face
+  let front = board_y + sensor.eye_l
+  let low = eye_h - sensor.height / 2 - play
+  let high = eye_h + sensor.height / 2 + play
+  let side = sensor.width / 2 + play
+  let top = high + 2.3 mm
+  let lean = tan(tray.tilt)
+
+  // A muzzle that narrows to a chin above the step in the tray.
+  sketch face_plan on xz(front) {
+    face = polygon([[-27 mm, tray.chin_h + 8.4 mm], [-19 mm, tray.chin_h + 0.4 mm], [19 mm, tray.chin_h + 0.4 mm], [27 mm, tray.chin_h + 8.4 mm], [27 mm, top], [-27 mm, top]], corner: [5 mm, 3 mm, 3 mm, 5 mm, 5 mm, 5 mm])
+  }
+  block = extrude(face_plan, 30 mm, down: true)
+  // The back lies flat against the tray's sloping front wall.
+  sketch back_plan on yz { behind = polygon([[tray.face, 0], [tray.face + 60 mm * lean, 60 mm], [-40 mm, 60 mm], [-40 mm, 0]]) }
+  back = cut(back_plan)
+  // Room for the round between the tray's step and its wall.
+  let low_z = tray.chin_h + 0.4 mm
+  let wall_y = tray.face + low_z * lean
+  sketch relief_plan on yz { relief = polygon([[wall_y - 2.6 mm, low_z - 2 mm], [wall_y + 2 mm, low_z - 2 mm], [wall_y + 2 mm, low_z + 2.4 mm], [wall_y, low_z + 2.4 mm], [wall_y - 2.6 mm, low_z]]) }
+  relief = cut(relief_plan)
+  // The top slopes down to the front.
+  // why: so that the snout stays below what the camera sees.
+  sketch brow_plan on yz { above = polygon([[-front - 4 mm, top - 2.5 mm], [-board_y, top], [-board_y, top + 20 mm], [-front - 4 mm, top + 20 mm]]) }
+  brow = cut(brow_plan)
+  front_rim = chamfer(edges(block.start, block.sides), 1.2 mm)
+
+  // The sensor goes in from the back, before the snout is screwed on.
+  sketch board_plan on xz(board_y) { pocket = rect(2 * side, high - low, center: [0, eye_h], corner: 0.6 mm) }
+  board_pocket = cut(board_plan, depth: 30 mm)
+  sketch eye_plan on xz {
+    eye = circle(d: sensor.eye_d + 2 * eye_play, center: [sensor.eye_x, eye_h])
+    eyes = eye + mirror(eye, across: y)
+  }
+  eye_ways = cut(eye_plan)
+  // Room for the crystal and the solder points between the eyes.
+  sketch crystal_plan on xz(board_y + 5 mm) { crystal_room = rect(14 mm, high - low, center: [0, eye_h]) }
+  crystal_room = cut(crystal_plan, depth: 5.5 mm)
+  // The sensor's plugs and wires go down here.
+  sketch wire_plan on xz(board_y - 0.8 mm) { way = rect(13 mm, 40 mm, center: [0, low - 19 mm]) }
+  wire_way = cut(wire_plan, depth: 30 mm)
+
+  // Two long screws hold the snout, the tray's front wall and the camera head together.
+  // why: the owner has two M3 x 30 to spare, so nothing more has to be bought.
+  let reach = screw_l - head.t - tray.front_t
+  let c = cos(tray.tilt)
+  let s = sin(tray.tilt)
+  let wall_n = (tray.front_t - tray.floor_t * lean) * c
+  let seat_y = tray.nose + 18 mm * s - (wall_n + reach) * c
+  let seat_z = tray.floor_t + 18 mm * c + (wall_n + reach) * s
+  frame way_a = place(origin: [10 mm, seat_y, seat_z], z: [0, -c, s], x: [1, 0, 0])
+  frame way_b = place(origin: [-10 mm, seat_y, seat_z], z: [0, -c, s], x: [1, 0, 0])
+  screw_a = hole(way_a, at: [0, 0], d: 3.6 mm, counterbore_d: 6.8 mm, counterbore_depth: 0.05 mm)
+  screw_b = hole(way_b, at: [0, 0], d: 3.6 mm, counterbore_d: 6.8 mm, counterbore_depth: 0.05 mm)
+
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame sensor_seat = place(origin: [0, -board_y, eye_h], z: [0, 0, 1], x: [1, 0, 0])
+  frame head_a = place(origin: [10 mm, seat_y, seat_z], z: [0, c, -s], x: [-1, 0, 0])
+  frame head_b = place(origin: [-10 mm, seat_y, seat_z], z: [0, c, -s], x: [-1, 0, 0])
+  frame print_bed = place(origin: [0, -front, 0], z: [0, -1, 0], x: [1, 0, 0])
+}

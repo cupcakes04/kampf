@@ -18,7 +18,11 @@ assembly "fennek" {
   use camera_key = part("camera_key.part")
   use fuse_holder = part("fuse_holder.part")
   use lever = part("lever.part")
+  use red_plug = part("red_plug.part")
   use foot = part("foot.part")
+  use snout = part("snout.part")
+  use sensor = part("sensor.part")
+  use breadboard = part("breadboard.part")
 
   // The floor is at z = 0, and the front is toward -Y, so the car's own left is +X.
   param clear = 14 mm in 12..18 mm "Gap under the tray"
@@ -44,7 +48,13 @@ assembly "fennek" {
   joint lipo_in = fixed(deck.pack_seat, lipo.seat, same_way: true)
   joint fuse_on = fixed(deck.fuse_seat, fuse_holder.seat, same_way: true)
   joint lever_on = fixed(deck.lever_seat, lever.seat, same_way: true)
+  joint red_plug_on = fixed(deck.red_plug_seat, red_plug.seat, same_way: true)
+  joint breadboard_on = fixed(deck.shelf_seat, breadboard.seat, same_way: true)
   joint alarm_on = fixed(deck.alarm_seat, alarm.seat, same_way: true)
+
+  // Distance sensor, in the snout.
+  joint snout_on = fixed(tray.base, snout.seat, same_way: true)
+  joint sensor_in = fixed(snout.sensor_seat, sensor.seat, same_way: true)
 
   // Camera head.
   joint head_on = fixed(tray.head_seat, head.seat, same_way: true)
@@ -56,14 +66,14 @@ assembly "fennek" {
   use right_motor_screws = part("round_screw.part", length: 30 mm, copies: 2)
   use driver_screws = part("round_screw.part", length: 12 mm, copies: 4)
   use deck_screws = part("round_screw.part", length: 12 mm, copies: 4)
-  use head_screws = part("round_screw.part", length: 16 mm, copies: 2)
+  use head_screws = part("round_screw.part", length: 30 mm, copies: 2)
   use foot_screws = part("flat_screw.part", length: 10 mm, copies: 2)
   joint s1 = fixed(left_motor.heads, left_motor_screws.head)
   joint s2 = fixed(right_motor.heads, right_motor_screws.head)
   joint s3 = fixed(driver.screws, driver_screws.head)
   joint s4 = fixed(deck.screws, deck_screws.head)
-  joint s5 = fixed(tray.head_screw_a, head_screws[0].head, same_way: true)
-  joint s6 = fixed(tray.head_screw_b, head_screws[1].head, same_way: true)
+  joint s5 = fixed(snout.head_a, head_screws[0].head, same_way: true)
+  joint s6 = fixed(snout.head_b, head_screws[1].head, same_way: true)
   joint s7 = fixed(tray.foot_right, foot_screws[0].head, same_way: true)
   joint s8 = fixed(tray.foot_left, foot_screws[1].head, same_way: true)
   use nuts = part("nut.part", copies: 16)

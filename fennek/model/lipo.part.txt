@@ -5,7 +5,7 @@ part "LiPo battery" {
   mass 52 g
   bought
   designation "ZOP Power LiPo, 2 cells, 7.4 V, 900 mAh, the owner's"
-  // rough: 55 x 30 x 15 measured roughly by the owner. Its weight and the length of its wires aren't known.
+  // rough: 55 x 30 x 15 measured roughly by the owner. Its weight isn't known. Its red lead is about 50 long and its white one about 67, by the owner.
   param length = 55 mm in 50..60 mm "Length"
   param width = 30 mm in 28..33 mm "Width"
   param height = 15 mm in 12..18 mm "Thickness"

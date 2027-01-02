@@ -5,11 +5,13 @@ part "Power bank" {
   mass 200 g
   bought
   designation "Vention power bank, the owner's"
-  // rough: 100 x 67 x 15 by the owner. Its weight, and where the ports are, aren't known. The USB-A port is a guess.
+  // rough: 100 x 67 x 15 by the owner. Its weight isn't known.
+  // why: the owner measured 12 mm from the side edge to the middle of the red USB-A port, on a short end.
   param length = 100 mm in 95..105 mm "Length"
   param width = 67 mm in 60..70 mm "Width"
   param height = 15 mm in 12..22 mm "Thickness"
-  param port_x = 0 mm in -18..18 mm "USB-A port, off the middle"
+  param port_edge = 12 mm in 9..16 mm "USB-A port, from the side edge"
+  let port_x = width / 2 - port_edge
   sketch plan on xy { body = rect(width, length, corner: 6 mm) }
   body = extrude(plan, height)
   soft = fillet(edges(body.top + body.bottom, body.sides), 2.5 mm)

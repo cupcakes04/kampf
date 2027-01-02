@@ -8,25 +8,31 @@ part "Camera head" {
 
   // rough: the board's size is from a shop's photo. Measure the real one before printing.
   use camera = part("camera.part")
-  param t = 10 mm in 9..11 mm "Plate thickness"
+  param t = 11 mm in 10..11.5 mm "Plate thickness"
   param play = 0.6 mm in 0.4..1 mm "Gap round the board"
   param ledge = 1.5 mm in 1.2..2 mm "Ledge in front of the board"
   param skin = 3.2 mm in 2.6..3.6 mm "Thickness in front of the board"
   param slope: ratio = 0.1 in 0.06..0.14 "Slope over the key"
-  param ear_h = 110 mm in 102..118 mm "Ear tips, above the floor of the tray"
+  // why: the user saw the snout in front of the camera. This height is meant to keep the snout out of the picture, also with a wide lens, without tilting the camera.
+  param board_y = 46 mm in 44..50 mm "Camera board, above the floor of the tray"
+  param foot_y = 2.5 mm in 2.2..9 mm "Feet, above the floor of the tray"
+  param ears = 35.5 mm in 27..43 mm "Ear tips, above the board"
 
-  let board_y = 34 mm
   let board_top = board_y + camera.length
   let side = camera.width / 2 + play
   let high = board_top + 10 mm
   let key_z = skin + 7 mm
   let brow = high + 6 mm
+  let ear_h = board_top + ears
 
   // y runs up the leaning front wall, from the floor of the tray. z runs back.
+  // Two feet reach almost to the floor of the tray, on either side of the sensor's wires.
+  // why: a hard crash tips the head back about its foot. A lower foot gives the two screws a longer arm, so they pull less on the front wall.
   sketch face_plan on xy {
     face = rect(54 mm, brow - 9 mm, center: [0, (brow + 9 mm) / 2], corner: [9 mm, 9 mm, 8 mm, 8 mm])
     ear = polygon([[4 mm, brow - 4 mm], [27 mm, brow - 20 mm], [29 mm, ear_h]], corner: [1 mm, 1 mm, 3 mm])
-    outline = face + ear + mirror(ear, across: y)
+    foot = rect(19 mm, 20 mm, center: [17.5 mm, foot_y + 10 mm], corner: [2 mm, 4 mm, 0, 0])
+    outline = face + ear + mirror(ear, across: y) + foot + mirror(foot, across: y)
   }
   plate = extrude(face_plan, t)
   // Thicker at the top, where the key goes through.

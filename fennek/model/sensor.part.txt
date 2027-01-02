@@ -1,0 +1,48 @@
+partdown 3
+part "Distance sensor" {
+  material "Circuit board" (density: 1900 kg/m3)
+  color "#2f6fb5"
+  mass 9 g
+  bought
+  designation "HC-SR04 ultrasonic distance sensor, the owner's, with four wires plugged on"
+
+  // rough: 45 x 20, with eyes about 13 long, by the owner. The rest is typical of this type. Measure it to 0.5 mm before printing the snout.
+  param width = 45 mm in 44..46 mm "Board width"
+  param height = 20 mm in 19..21 mm "Board height"
+  param board_t = 1.6 mm in 1..1.8 mm "Board thickness"
+  param eye_d = 16 mm in 15.5..16.5 mm "Eyes, diameter"
+  param eye_l = 13 mm in 11.5..14 mm "Eyes, length"
+  param eye_x = 13 mm in 12.5..13.5 mm "Eyes, from the middle"
+
+  // y is 0 on the front of the board. The eyes look toward -Y, and the pins point down.
+  sketch board_plan on xz { board = rect(width, height, corner: 0.5 mm) }
+  board = extrude(board_plan, board_t, down: true)
+  sketch eye_plan on xz {
+    eye = circle(d: eye_d, center: [eye_x, 0])
+    eyes = eye + mirror(eye, across: y)
+  }
+  eyes = extrude(eye_plan, eye_l)
+  // The mesh of the eyes lies a little deeper than their rims.
+  sketch mesh_plan on xz(eye_l) {
+    mesh = circle(d: eye_d - 3 mm, center: [eye_x, 0])
+    meshes = mesh + mirror(mesh, across: y)
+  }
+  meshes = cut(mesh_plan, depth: 1 mm)
+  sketch crystal_plan on xz { crystal = rect(11 mm, 4.5 mm, center: [0, height / 2 - 2.5 mm], corner: 1.5 mm) }
+  crystal = extrude(crystal_plan, 3.6 mm)
+  // rough: the chips, read from the owner's photos.
+  sketch chip_plan on xz(-board_t) { chips = repeat(rect(4 mm, 8.7 mm), at: [[-16.5 mm, 1 mm], [0, 2 mm], [15 mm, 1 mm]]) }
+  chips = extrude(chip_plan, 1.7 mm, down: true)
+  // The plugs of the four wires, behind and below the board.
+  sketch header_plan on xz(-board_t) { header = rect(10.2 mm, 3.5 mm, center: [0, 0.75 mm - height / 2]) }
+  header = extrude(header_plan, 3.8 mm, down: true)
+  sketch plug_plan on xz(-board_t - 1.2 mm) { plugs = rect(10.2 mm, 16 mm, center: [0, -height / 2 - 8 mm]) }
+  plugs = extrude(plug_plan, 2.6 mm, down: true)
+  color eyes "#c9ced3"
+  color crystal "#c9ced3"
+  color meshes.floor "#4a4d50"
+  color chips "#2f3133"
+  color header "#2f3133"
+  color plugs "#2f3133"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

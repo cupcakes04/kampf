@@ -5,11 +5,15 @@ part "Battery alarm" {
   mass 9 g
   bought
   designation "LiPo low-voltage alarm with a case, 1 to 8 cells, 40.5 x 28.8 x 13.5 mm"
-  // rough: outer size from its seller. The display and sounders are typical.
-  sketch plan on xy { body = rect(40.5 mm, 13.5 mm, corner: 1 mm) }
-  body = extrude(plan, 28.8 mm)
-  sketch show_plan on body.back { show = rect(22 mm, 9 mm, center: [0, 17 mm]) }
+  // rough: outer size from its seller. The display, and the place and length of the pins, are typical.
+  sketch plan on xy { body = rect(40.5 mm, 28.8 mm, corner: 1 mm) }
+  body = extrude(plan, 13.5 mm)
+  sketch show_plan on body.top { show = rect(22 mm, 9 mm, center: [0, 3 mm]) }
   show = cut(show_plan, depth: 0.6 mm)
+  // It lies on its back. The nine pins point forward, to the LiPo.
+  sketch pin_plan on body.front { pins = repeat(rect(0.64 mm, 0.64 mm), at: row(from: [-10.16 mm, 6.75 mm], to: [10.16 mm, 6.75 mm], count: 9)) }
+  pins = extrude(pin_plan, 6 mm)
   color show.floor "#d8402f"
+  color pins "#e0c56a"
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

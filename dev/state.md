@@ -6,11 +6,11 @@ The overview, for the owner and for any Claude session. Each robot keeps its own
 
 | Robot | Now | Details |
 |---|---|---|
-| **fennek**, small car with a camera | **The current robot.** Started on 2027-01-02. Reuses parts of a car the owner has. Its body is [designed](https://claude.ai/artifact/Wkorkvbu2B4vWNf2ProdzE). **Next: finish the [shopping list](../fennek/buy/README.md), about RM 94, then print the small test piece** | [state](../fennek/state.md), [spec](../fennek/README.md) |
+| **fennek**, small car with a camera | **The current robot.** Started on 2027-01-02. Reuses parts of a car the owner has. Its body is [designed](https://claude.ai/artifact/Wkorkvbu2B4vWNf2ProdzE). The [parts](../fennek/buy/README.md) are paid, RM 107.32, and due by 12 January. The distance sensor is in the model. **Next: print the small test piece** | [state](../fennek/state.md), [spec](../fennek/README.md) |
 | **luchs**, wheeled base | **On hold** since 2027-01-02, while fennek shows what the owner wants. Designed, audited and safety-checked | [state](../luchs/state.md), [spec](../luchs/README.md), [shopping list](../luchs/buy/README.md) |
 | **greif**, 3-joint arm | On hold until luchs works | [state](../greif/state.md), [spec](../greif/README.md), [parts for later](../greif/buy/README.md) |
 
-Nothing has been bought for any of them, and nothing has been printed or wired. Only fennek's battery and two of its motors have been checked.
+Only fennek's parts have been bought, and nothing has been printed or wired. Only fennek's battery and two of its motors have been checked.
 
 ## Starting a session
 

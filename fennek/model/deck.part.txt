@@ -16,24 +16,37 @@ part "Top deck" {
   param pack_h = 20 mm in 18..24 mm "LiPo box, height"
   // rough: room for a common inline blade-fuse holder and a lever connector.
   param lane = 20 mm in 18..22 mm "Lane for the fuse, width"
-  // rough: the cased alarm is 13.5 thick, by its seller. Measure it before printing the deck.
-  param alarm_room = 15 mm in 12.8..18 mm "Alarm's place, depth"
+  // rough: the cased alarm is 40.5 x 28.8 x 13.5, by its seller. Measure it before printing the deck.
+  param alarm_room = 29.6 mm in 28.5..32 mm "Alarm's place, front to back"
+  param alarm_w = 41.3 mm in 40..44 mm "Alarm's place, width"
+  param plug_room = 9 mm in 8..14 mm "Room for the alarm's plug"
   let h = pitch / 2
   let out = tub.out
   let wall = 5 mm
   let lane_y = 34.5 mm
   let pack_y = lane_y + lane + wall
   let pack_end = pack_y + pack_l
-  let alarm_y = pack_end + wall + alarm_room / 2
-  let back = alarm_y + alarm_room / 2 + 3.1 mm
+  let alarm_y = pack_end + wall + plug_room + alarm_room / 2
+  let shelf_x = 43.4 mm
+  // why: the LiPo's red lead is only about 50 mm long and its white one about 67, by the owner, so both plugs sit close to the end where they come out. The layout is meant to work for leads 10 mm shorter than that.
+  let gate_x = -25 mm
+  let alarm_x = -19 mm
+  let shelf_y = -25.45 mm
+  let back = alarm_y + alarm_room / 2 + 2.6 mm
 
   // z is 0 on top of the tray's walls.
   sketch plan on xy {
-    middle = rect(2 * out, back + 24 mm, center: [0, (back - 24 mm) / 2], corner: [0, 0, 6 mm, 6 mm])
-    arm = rect(out - 24.5 mm, 20 mm, center: [(out + 24.5 mm) / 2, -30 mm], corner: 3 mm)
+    middle = rect(2 * out, back + 24 mm, center: [0, (back - 24 mm) / 2], corner: [0, 0, 6 mm, 3 mm])
+    arm = rect(out - 24.5 mm, 20 mm, center: [-(out + 24.5 mm) / 2, -30 mm], corner: 3 mm)
+    shelf = rect(39 mm, 50.7 mm, center: [42.8 mm, -25.45 mm], corner: 3 mm)
     ear = rect(20 mm, 14 mm, center: [out, tub.back_y], corner: 4 mm)
+    // The back corner that carries nothing is cut off.
+    spare_corner = polygon([[10 mm, back + 1 mm], [out + 1 mm, pack_end + 12 mm], [out + 20 mm, pack_end + 12 mm], [out + 20 mm, back + 1 mm]])
     window = rect(23 mm, 23 mm, corner: 5 mm)
-    outline = middle + arm + mirror(arm, across: y) + ear + mirror(ear, across: y) - window
+    shelf_tab = rect(6 mm, 10 mm, center: [60.3 mm, -5.1 mm], corner: 1.5 mm)
+    // Set back a little behind the camera head, so that they don't rub.
+    head_room = rect(12 mm, 4 mm, center: [22.6 mm, -51.3 mm])
+    outline = middle + arm + shelf + shelf_tab + ear + mirror(ear, across: y) - window - spare_corner - head_room
   }
   deck = extrude(plan, t)
   soft_top = chamfer(edges(deck.top, deck.sides), 0.6 mm)
@@ -60,29 +73,48 @@ part "Top deck" {
   }
   nuts = cut(nut_plan, depth: 2.8 mm)
 
-  deck_screws = hole(deck.top, at: [[tub.half - 5 mm, -34.5 mm], [5 mm - tub.half, -34.5 mm], [out + 3.5 mm, tub.back_y], [-out - 3.5 mm, tub.back_y]], d: 3.6 mm)
+  deck_screws = hole(deck.top, at: [[tub.deck_x, -34.5 mm], [-tub.deck_x, -34.5 mm], [out + 3.5 mm, tub.back_y], [-out - 3.5 mm, tub.back_y]], d: 3.6 mm)
+
+  // The mini breadboard lies here, on two rails that clear the deck's screw, behind low fences.
+  // why: it stays open on the side of the wheel, which needs the room.
+  // rough: the owner's board is about 45 x 35 x 8. There is room here for 47 x 36.
+  sketch rail_plan on deck.top {
+    rails = repeat(rect(2.4 mm, 46 mm), at: [[shelf_x - 16.2 mm, shelf_y], [shelf_x + 12 mm, shelf_y]])
+  }
+  rails = extrude(rail_plan, 2.5 mm)
+  sketch shelf_fence_plan on deck.top {
+    inner_fence = rect(1.6 mm, 45 mm, center: [shelf_x - 18.9 mm, shelf_y + 1.25 mm])
+    front_fence = rect(26 mm, 1.6 mm, center: [shelf_x + 4 mm, shelf_y - 24.55 mm])
+    back_fence = rect(22 mm, 1.6 mm, center: [shelf_x + 6 mm, shelf_y + 24.55 mm])
+    outer_fence = rect(1.6 mm, 9 mm, center: [shelf_x + 18.9 mm, shelf_y + 20.85 mm])
+    shelf_fences = inner_fence + front_fence + back_fence + outer_fence
+  }
+  shelf_fences = extrude(shelf_fence_plan, 7 mm)
 
   // The LiPo's box. Its walls stand higher than the pack.
   // why: the deck is meant to keep the power bank and every screw away from the LiPo, also in a fall.
   sketch box_plan on deck.top {
     outer = rect(pack_w + 2 * wall, pack_l + 2 * wall, center: [0, pack_y + pack_l / 2], corner: 7 mm)
     inner = rect(pack_w, pack_l, center: [0, pack_y + pack_l / 2], corner: 4 mm)
-    box = outer - inner
+    // why: both gaps for the wires leave this wall standing alone, so it is thicker.
+    strong_wall = rect(13 mm, pack_l + 2 * wall, center: [-34.5 mm, pack_y + pack_l / 2], corner: [6 mm, 0, 0, 6 mm])
+    box = outer + strong_wall - inner
   }
   box = extrude(box_plan, pack_h)
-  // The battery's wires leave here, toward the fuse, and over the back to the alarm.
-  sketch gate_plan on xz(-pack_y + 5 mm) { gate = rect(16 mm, 30 mm, center: [-20 mm, t + 7 mm + 15 mm], corner: 3 mm) }
+  // The battery's red lead leaves here, toward the fuse, and its white one through the back, to the alarm.
+  sketch gate_plan on xz(-pack_y + 5 mm) { gate = rect(14 mm, 30 mm, center: [gate_x, t + 7 mm + 15 mm], corner: 3 mm) }
   gate = cut(gate_plan, depth: 20 mm)
+  sketch back_gate_plan on xz(2 mm - pack_end) { back_gate = rect(20 mm, 30 mm, center: [-17 mm, t + 7 mm + 15 mm], corner: 3 mm) }
+  back_gate = cut(back_gate_plan, depth: 10 mm)
   // A strap goes through at floor level, and over the LiPo.
-  sketch strap_plan on yz { strap = rect(17 mm, 3.5 mm, center: [pack_y + pack_l / 2, t + 1.75 mm]) }
+  sketch strap_plan on yz { strap = rect(14 mm, 3.5 mm, center: [pack_y + pack_l / 2, t + 1.75 mm], corner: 1.6 mm) }
   strap_slots = cut(strap_plan)
 
   // The fuse and its connector lie here, next to the battery's plug.
   sketch lane_plan on deck.top {
-    fence_a = rect(44 mm, 1.8 mm, center: [18 mm, lane_y - 0.9 mm])
-    fence_b = rect(12 mm, 1.8 mm, center: [-34 mm, lane_y - 0.9 mm])
-    alarm_fence = rect(36 mm, 1.8 mm, center: [0, alarm_y + alarm_room / 2 + 0.9 mm])
-    fences = fence_a + fence_b + alarm_fence
+    fence_a = rect(38 mm, 1.8 mm, center: [22 mm, lane_y - 0.9 mm])
+    alarm_fence = rect(alarm_w + 3 mm, alarm_room + 3 mm, center: [alarm_x, alarm_y]) - rect(alarm_w, alarm_room + 6 mm, center: [alarm_x, alarm_y - 3 mm])
+    fences = fence_a + alarm_fence
   }
   fences = extrude(lane_plan, 7 mm)
 
@@ -94,15 +126,20 @@ part "Top deck" {
   // why: a loose battery wire could reach a wheel, or short.
   let tie_front = lane_y + 2.1 mm
   let tie_back = lane_y + lane - 2.1 mm
-  sketch battery_tie_plan on xy { battery_ties = repeat(rect(4 mm, 2.2 mm, corner: 0.8 mm), at: [[2 mm, tie_front], [2 mm, tie_back], [32 mm, tie_front], [32 mm, tie_back], [-10 mm, tie_front], [-10 mm, tie_back], [-23.5 mm, tie_front], [-23.5 mm, tie_back]]) }
+  sketch battery_tie_plan on xy { battery_ties = repeat(rect(4 mm, 2.2 mm, corner: 0.8 mm), at: [[7 mm, tie_front], [7 mm, tie_back], [37 mm, tie_front], [37 mm, tie_back]]) }
   battery_ties = cut(battery_tie_plan)
+  sketch lead_tie_plan on xy { lead_ties = repeat(rect(2.2 mm, 4 mm, corner: 0.8 mm), at: [[gate_x - 7 mm, 31 mm], [gate_x + 3 mm, 31 mm], [-22 mm, 49 mm], [-6 mm, 49 mm]]) }
+  lead_ties = cut(lead_tie_plan)
 
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   frame board_seat = place(origin: [0, 0, t + post_h], z: [0, 0, 1], x: [1, 0, 0])
-  frame alarm_seat = place(origin: [0, alarm_y, t], z: [0, 0, 1], x: [1, 0, 0])
+  frame alarm_seat = place(origin: [alarm_x, alarm_y, t], z: [0, 0, 1], x: [1, 0, 0])
   frame pack_seat = place(origin: [3 mm, pack_y + pack_l / 2, t], z: [0, 0, 1], x: [1, 0, 0])
-  frame fuse_seat = place(origin: [17 mm, lane_y + lane / 2, t], z: [0, 0, 1], x: [1, 0, 0])
-  frame lever_seat = place(origin: [-29 mm, lane_y + lane / 2, t], z: [0, 0, 1], x: [1, 0, 0])
+  frame fuse_seat = place(origin: [22 mm, lane_y + lane / 2, t], z: [0, 0, 1], x: [1, 0, 0])
+  // why: the connector sits between the battery's socket and the fuse, with its wire holes to the front, so that both wires bend gently into it.
+  frame lever_seat = place(origin: [-14 mm, lane_y + lane - 11 mm, t], z: [0, 0, 1], x: [0, -1, 0])
+  frame red_plug_seat = place(origin: [gate_x - 2 mm, lane_y + 12.5 mm, t + 7 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame shelf_seat = place(origin: [shelf_x, shelf_y, t + 2.5 mm], z: [0, 0, 1], x: [1, 0, 0])
   frame screws = axis(deck_screws, at: deck.top)
   frame nut_1 = place(origin: [-h, -h, 0.2 mm], z: [0, 0, 1], x: [1, 0, 0])
   frame nut_2 = place(origin: [h, -h, 0.2 mm], z: [0, 0, 1], x: [1, 0, 0])

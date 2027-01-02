@@ -2,9 +2,11 @@
 
 Prices are in RM, seen on 2027-01-02. Specs are sellers' claims, and nothing has been measured. Pages were opened unless marked "results only". **The owner agreed to the first choices on 2027-01-02, and they are on the [shopping list](../README.md).** The straps and cable ties came off it later that day. The battery lead, screws and nuts were added the same day.
 
+**"Free shipping" below means free pickup at a locker or collection point.** Delivery to the door cost RM 5.19 per shop at all five shops on the list, and at HF Craft Tech (2027-01-02).
+
 ## Short version
 
-**One Shopee shop, [Macam Macam DIY Pemborong](https://shopee.com.my/product/88779875/22620284115) in Perlis, has the fuse holder, fuses and battery lead**, for about RM 12 with free shipping, arriving 3 to 5 January. It sells in minimum quantities, so there will be spares.
+**One Shopee shop, [Macam Macam DIY Pemborong](https://shopee.com.my/product/88779875/22620284115) in Perlis, has the fuse holder, fuses, lever connector and battery lead**, for RM 15.00 plus delivery, arriving 3 to 5 January. It sells in minimum quantities, so there will be spares.
 
 The WSL session checked the parts against the model by calculation (2027-01-02). Its answers are included below.
 
@@ -12,14 +14,14 @@ The WSL session checked the parts against the model by calculation (2027-01-02).
 |---|---|---|---|
 | Fuse holder | [Macam Macam](https://shopee.com.my/product/88779875/22620284115), "Mini", "18 AWG" | 2.15 each, 2 at least | The thicker wire is OK. **Measure the holder before printing the deck** |
 | 3 A fuses | [Macam Macam](https://shopee.com.my/product/88779875/19341177333), "3A (Mini)" | 0.13 each, 30 at least (3.90) | 998 in stock |
-| Lever connector | [Renew, Selangor](https://shopee.com.my/product/749265058/42758992776), "221-412 (2-Pole)" | 2.05 | The WAGO that the model is drawn for. Shipping fee not shown |
+| Lever connector | [Macam Macam](https://shopee.com.my/product/88779875/28231757951), "1 IN 1 OUT [CT-212]" | 0.39 each, 5 at least (1.95) | **Chosen** over the WAGO from Renew (2.05), because it saves a delivery fee of 5.19. It fits the deck |
 | Battery lead | [Macam Macam](https://shopee.com.my/product/88779875/28805077086), "Male" or "Female" | about 0.38 each, 5 at least | The owner has none. Buy 5 of each, so one fits if the plug is a JST RCY |
 | Straps | [MAGNET, Selangor](https://shopee.com.my/product/16894736/18552885447), "14.5mm x 1meter" | 2.00 | **Not buying**: the owner uses rubber bands and string |
 | Cable ties | [Shopee](https://shopee.com.my/product/182116460/43205572707), "2.5mm x 150mm 100PCS", white | 1.45 at most, for 100 | **Not buying**: the owner uses rubber bands and string |
 | Alarm with a case | [RC Hopez, Perak](https://shopee.com.my/product/92575144/5611729806), "BB 1-8S With Case" | 8.79 | Same page as the bare one. **Chosen**, and on the shopping list |
 | M3 screws and nuts | [VIRAL DIY, KL](https://shopee.com.my/product/243397959/4057736472) | 8.20 + 5.19 shipping | All sizes, the flat-headed ones and the nuts from one shop |
 
-Macam Macam's prices for the holder and lead are "after voucher". The voucher takes at most RM 0.10 off, so they can be up to 0.10 higher each.
+Macam Macam's prices for the holder and lead are "after voucher". In the cart, without the voucher, the holder is 2.25, the lead 0.48 (male) or 0.45 (female) and the CT-212 0.39.
 
 ## 1. Fuse holder and fuses
 

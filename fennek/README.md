@@ -1,6 +1,6 @@
 # fennek
 
-**Shopping list:** [buy/README.md](buy/README.md), about RM 94 with the screws' delivery (2027-01-02).
+**Shopping list:** [buy/README.md](buy/README.md), all paid on 2027-01-02, RM 107.32 with delivery.
 
 A small, cheap robot car that drives around and streams live video. It reuses parts of an old car that the owner already has, on a new 3D-printed body. It is for finding out what the owner wants from a robot before spending about RM 2,150 or more on [luchs](../luchs/README.md).
 
@@ -28,8 +28,8 @@ Each step works before the next one starts. It won't map rooms or know exactly w
 | Motor driver | L298N, red board with a black heatsink, already on the car | Yes |
 | Motor battery | ZOP Power LiPo, 2 cells, 7.4 V, 900 mAh, 25C, red JST plug | Yes. Read 7.5 V on 2027-01-02, with about 3.75 V in each of its two cells: healthy and balanced |
 | Battery charger | SkyRC e3 Ver. 2, with a European plug | Yes |
-| Distance sensor | Ultrasonic, two silver "eyes". For later | Yes |
-| Brain and camera | ESP32-CAM with an OV2640 camera, its pins already soldered, and its USB programming base (ESP32-CAM-MB) | To buy |
+| Distance sensor | HC-SR04, older 5 V type, in the snout. With three 1 kΩ resistors on a mini breadboard | Yes, all of it |
+| Brain and camera | ESP32-CAM with its camera (OV2640, OV3660 or OV5640: the shop picks), its pins already soldered, and its USB programming base (ESP32-CAM-MB) | To buy |
 | Power for the ESP32-CAM | Vention power bank. Use its **red USB-A port**, marked "OUT 22.5W". The power cable has no data wires, so the port should stay at 5 V | Yes. Size and weight not measured |
 | Power cable | USB-A plug with screw terminals and two cut jumper wires: [how to make it](buy/README.md#making-the-power-cable) | To buy |
 | Jumper wires | Female to female, about 20 cm | To buy, unless the ones on the car fit |
@@ -87,6 +87,16 @@ The programming base covers all of the ESP32-CAM's pins, so it can't stay on whi
 | 12 | IN4 | Right wheel |
 | GND | GND | Shared ground |
 
+| ESP32-CAM pin | Distance sensor (HC-SR04) |
+|---|---|
+| 2 | Trig, the **white** wire |
+| 3 (U0R) | Echo, the **black** wire, **only through the resistors** |
+
+The sensor gives 5 V on Echo, and the ESP32-CAM takes only 3.3 V. On the mini breadboard, Echo goes through 1 kΩ to pin 3, and two more 1 kΩ in a row go from there to ground. Its orange wire (Vcc) and yellow wire (Gnd) go to the power cable. Steps are in [build.md](build.md).
+
+
+- **For ground, never use an ESP32-CAM pin marked GND/R.** On some boards it is wired to reset. With everything unpowered, check with the meter that the chosen GND pin beeps to the GND beside 5V.
+- The L298N's 5 V regulator jumper, near its screw terminals, stays on. It powers the driver's own logic from the LiPo.
 - The L298N's ENA and ENB jumpers stay on. Speed is set through the IN pins.
 - These pins are shared with the memory card slot, so leave that slot empty.
 - Pin 12 must be low while the board starts, or it won't start. If that happens, unplug the wire from pin 12 and start it again.

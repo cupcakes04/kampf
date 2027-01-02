@@ -2,6 +2,8 @@
 
 Prices are in RM, seen on 2027-01-02. Specs are sellers' claims, and nothing has been measured. All pages were opened unless marked "results only".
 
+**"Free shipping" below means free pickup at a locker or collection point.** Delivery to the door cost RM 5.19 per shop (2027-01-02), so the list now takes the ESP32-CAM from RobotEdu, where the cable and jumper wires come from.
+
 ## ESP32-CAM set
 
 Needed: ESP32-CAM, OV2640 camera and the ESP32-CAM-MB USB base, with the pins soldered on. All the boards below show soldered pins in their photos.
@@ -61,3 +63,19 @@ It's used with two cut jumper wires from the set below. Those wires are thin, so
 | [Tolus Hardware, Selangor](https://shopee.com.my/product/1544097918/50407997031) | 3.85 | **"SIRIM Certified: No"** | 4.9★, 60k+ sold, built-in fuse. Cheapest, but not certified |
 
 Check that the charger's round pins fit before relying on it.
+
+## 1 kΩ resistors, not buying
+
+Needed: 3 of 1 kΩ, 1/4 W, with wire legs. They protect the ESP32-CAM from the distance sensor's 5 V signal. **Not buying: the owner has five** (2027-01-02). Seen on 2027-01-02, with delivery to the door in Kuala Lumpur.
+
+| Option | Price | Delivery | Total | Arrives |
+|---|---|---|---|---|
+| **[BCDelectronic.my, China, Shopee](https://shopee.com.my/product/133036903/3936291018)**, 100 pieces, 1% | 2.63 | Free by sea | **2.63** | 15 to 27 January |
+| The same | 2.63 | 5.19 | 7.82 | 8 to 9 January |
+| [TechMakers, Penang, Lazada](https://www.lazada.com.my/products/-i2623074045.html), "1K", 10 pieces, 1% | 1.00 | 4.90 | 5.90 | 11 to 13 January |
+| [kedai elektronik, Selangor, Shopee](https://shopee.com.my/product/161803224/6446269028), 10 pieces, 5%, 2 packs at least | 2.00 | 5.19 | 7.19 | By 6 January |
+
+- All three show resistors with wire legs in the photo. 4.9★ from 37 ratings, 5★ from 66 and 5.0★ from 21.
+- The Lazada price was shown for the "10" option. The "1K" option wasn't clicked.
+- For the free delivery, choose "Doorstep Delivery (International Sea Shipping)" at checkout.
+- Macam Macam DIY has them too, from 0.10 each, but 40 at least, and delivery would be paid again.

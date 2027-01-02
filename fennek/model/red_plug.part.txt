@@ -1,0 +1,16 @@
+partdown 3
+part "Battery plug in its socket" {
+  material "ABS"
+  color "#c0392b"
+  mass 2 g
+  bought
+  designation ""
+  // rough: a typical JST RCY pair, pushed together. It comes with the LiPo and its lead. Not measured.
+  param length = 26 mm in 20..32 mm "Length, together"
+  // It runs along y. The LiPo's half is at +y.
+  sketch plan on xy { socket = rect(8 mm, length * 0.55, center: [0, -length * 0.225], corner: 0.8 mm) }
+  socket = extrude(plan, 6 mm)
+  sketch plug_plan on xy(0.5 mm) { plug = rect(7 mm, length * 0.5, center: [0, length * 0.25], corner: 0.8 mm) }
+  plug = extrude(plug_plan, 5 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
